@@ -13,6 +13,7 @@ import {
   Pill,
   Plus,
   SkipForward,
+  Stethoscope,
   Trash2,
   Volume2,
   VolumeX,
@@ -69,9 +70,19 @@ interface RemindersPageProps {
   onCancelTestReminder: () => void;
   onQuickAction: (alert: ActiveReminderAlert, status: ReminderActionStatus) => void;
   onNavigate: (page: PageId) => void;
+  doctorQuestions: string[];
+  onAddDoctorQuestion: (question: string) => Promise<void> | void;
+  onRemoveDoctorQuestion: (index: number) => Promise<void> | void;
 }
 
 const PRE_REMINDER_PRESETS = [5, 10, 15, 30];
+const MAX_DOCTOR_QUESTIONS = 30;
+const MAX_DOCTOR_QUESTION_LENGTH = 240;
+const SUGGESTED_DOCTOR_QUESTIONS = [
+  'What side effects from my medicines should I watch for?',
+  'Can my morning medicines be taken together after breakfast?',
+  'When can I safely return to normal daily activities?',
+];
 
 export function RemindersPage({
   summary,
@@ -93,6 +104,9 @@ export function RemindersPage({
   onCancelTestReminder,
   onQuickAction,
   onNavigate,
+  doctorQuestions,
+  onAddDoctorQuestion,
+  onRemoveDoctorQuestion,
 }: RemindersPageProps) {
   const [draft, setDraft] = useState<ReminderScheduleRecord | null>(schedule);
   const [dirty, setDirty] = useState(false);
@@ -103,6 +117,10 @@ export function RemindersPage({
   const [calendarMissingPrompt, setCalendarMissingPrompt] = useState(false);
   const [calendarNotice, setCalendarNotice] = useState<string | null>(null);
   const [calendarError, setCalendarError] = useState<string | null>(null);
+  const [questionInput, setQuestionInput] = useState('');
+  const [questionFeedback, setQuestionFeedback] = useState<string | null>(null);
+  const [addingQuestion, setAddingQuestion] = useState(false);
+  const [removingQuestionIdx, setRemovingQuestionIdx] = useState<number | null>(null);
 
   useEffect(() => {
     if (!dirty) {
@@ -264,6 +282,42 @@ export function RemindersPage({
     handleCalendarDownloaded(result);
   };
 
+  const atQuestionLimit = doctorQuestions.length >= MAX_DOCTOR_QUESTIONS;
+
+  const submitDoctorQuestion = async (rawText: string) => {
+    const cleaned = rawText.trim().slice(0, MAX_DOCTOR_QUESTION_LENGTH);
+    if (!cleaned) {
+      setQuestionFeedback('Please enter a question or note to ask your doctor.');
+      return;
+    }
+    if (atQuestionLimit) {
+      setQuestionFeedback('You can keep up to 30 questions. Delete one to add another.');
+      return;
+    }
+    if (doctorQuestions.some((q) => q.trim().toLowerCase() === cleaned.toLowerCase())) {
+      setQuestionFeedback('This question is already on your consultation list.');
+      return;
+    }
+    setQuestionFeedback(null);
+    setAddingQuestion(true);
+    try {
+      await onAddDoctorQuestion(cleaned);
+      setQuestionInput('');
+    } finally {
+      setAddingQuestion(false);
+    }
+  };
+
+  const handleRemoveQuestionClick = async (idx: number) => {
+    setQuestionFeedback(null);
+    setRemovingQuestionIdx(idx);
+    try {
+      await onRemoveDoctorQuestion(idx);
+    } finally {
+      setRemovingQuestionIdx(null);
+    }
+  };
+
   return (
     <div className="space-y-8">
       {/* Closed-Tab Pop Alert Status Notice */}
@@ -317,10 +371,150 @@ export function RemindersPage({
             Medicine &amp; Follow-Up Reminders
           </h1>
           <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#334155]">
-            Set exact times for each confirmed medicine and follow-up visit. Each active reminder sends a pre-reminder and an exact-time alert with Taken, Snooze, and Skipped actions.
+            Set exact times for each confirmed medicine and follow-up visit, and keep a consultation checklist of questions to ask your doctor.
           </p>
         </div>
       </header>
+
+      {/* Consultation Questions Checklist */}
+      <section
+        aria-labelledby="doctor-questions-heading"
+        className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6 space-y-5"
+      >
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <Stethoscope className="h-5 w-5 shrink-0 text-[#1652A8]" aria-hidden="true" />
+              <h2
+                id="doctor-questions-heading"
+                className="font-display text-base font-semibold text-[#0F172A]"
+              >
+                Things to Ask Your Doctor
+              </h2>
+            </div>
+            <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#64748B]">
+              Write down symptoms, medication doubts, or recovery questions so nothing gets forgotten during your next consultation.
+            </p>
+          </div>
+          <span className="font-mono text-xs font-semibold tabular-nums text-[#64748B] shrink-0 sm:pt-0.5">
+            {doctorQuestions.length} / {MAX_DOCTOR_QUESTIONS}
+          </span>
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void submitDoctorQuestion(questionInput);
+          }}
+          className="space-y-2"
+        >
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <label htmlFor="doctor-consultation-question" className="sr-only">
+              Add a question to ask your doctor
+            </label>
+            <input
+              id="doctor-consultation-question"
+              type="text"
+              maxLength={MAX_DOCTOR_QUESTION_LENGTH}
+              disabled={atQuestionLimit || addingQuestion}
+              value={questionInput}
+              onChange={(e) => {
+                setQuestionInput(e.target.value);
+                if (questionFeedback) setQuestionFeedback(null);
+              }}
+              placeholder={
+                atQuestionLimit
+                  ? 'List limit reached (30 questions)'
+                  : 'e.g., Should I continue this medicine after my follow-up?'
+              }
+              className="min-h-[44px] flex-1 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] transition-colors focus:border-[#1652A8] focus:outline-none focus:ring-2 focus:ring-[#1652A8]/15 disabled:bg-[#F8FAFC] disabled:text-[#64748B]"
+            />
+            <button
+              type="submit"
+              disabled={atQuestionLimit || addingQuestion || !questionInput.trim()}
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#1652A8] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#103F85] disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap cursor-pointer"
+            >
+              {addingQuestion ? (
+                <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />
+              ) : (
+                <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
+              Add question
+            </button>
+          </div>
+
+          {(questionFeedback || questionInput.length >= 180) && (
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              {questionFeedback ? (
+                <p role="alert" className="font-medium text-[#B91C1C]">
+                  {questionFeedback}
+                </p>
+              ) : (
+                <span />
+              )}
+              {questionInput.length >= 180 && (
+                <span className="font-mono tabular-nums text-[#64748B]">
+                  {questionInput.length} / {MAX_DOCTOR_QUESTION_LENGTH}
+                </span>
+              )}
+            </div>
+          )}
+        </form>
+
+        {doctorQuestions.length === 0 ? (
+          <div className="border-t border-[#EDF2F8] pt-4 space-y-3">
+            <p className="text-sm text-[#64748B]">
+              Your consultation list is empty. Type a question above or add a common prompt:
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {SUGGESTED_DOCTOR_QUESTIONS.map((suggestion) => (
+                <button
+                  key={suggestion}
+                  type="button"
+                  disabled={addingQuestion}
+                  onClick={() => void submitDoctorQuestion(suggestion)}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-left text-xs font-medium text-[#334155] transition-colors hover:border-[#1652A8] hover:bg-[#EAF2FC] hover:text-[#1652A8] disabled:opacity-50 cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5 shrink-0 text-[#1652A8]" aria-hidden="true" />
+                  <span>{suggestion}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <ul className="divide-y divide-[#EDF2F8] border-t border-[#EDF2F8]">
+            {doctorQuestions.map((question, idx) => (
+              <li
+                key={`${idx}-${question.slice(0, 24)}`}
+                className="flex items-start justify-between gap-3 py-3 first:pt-3.5 last:pb-0"
+              >
+                <div className="flex min-w-0 items-start gap-3">
+                  <span className="font-mono text-xs font-semibold tabular-nums text-[#64748B] pt-0.5 shrink-0">
+                    {String(idx + 1).padStart(2, '0')}.
+                  </span>
+                  <p className="text-sm leading-relaxed text-[#0F172A] break-words">
+                    {question}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={removingQuestionIdx === idx}
+                  onClick={() => void handleRemoveQuestionClick(idx)}
+                  aria-label={`Delete question: ${question}`}
+                  className="inline-flex min-h-[38px] min-w-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[#64748B] transition-colors hover:bg-[#FEF2F2] hover:text-[#DC2626] disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                >
+                  {removingQuestionIdx === idx ? (
+                    <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />
+                  ) : (
+                    <Trash2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  )}
+                  <span className="hidden sm:inline">Delete</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       {/* Confirmed Summary Gate */}
       {!hasConfirmedSummary || !draft ? (

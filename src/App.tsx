@@ -2019,6 +2019,9 @@ export default function App() {
           onCancelTestReminder={handleCancelTestReminder}
           onQuickAction={handleReminderAction}
           onNavigate={navigate}
+          doctorQuestions={doctorQuestions}
+          onAddDoctorQuestion={handleAddDoctorQuestion}
+          onRemoveDoctorQuestion={handleRemoveDoctorQuestion}
         />
       );
     }
