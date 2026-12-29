@@ -39,7 +39,7 @@ export function SampleNotice({
         <p className="text-xs sm:text-sm leading-snug break-words">
           <strong
             className={`font-semibold ${
-              nightMode ? 'text-[#EBF4F7]' : 'text-[#0F172A]'
+              nightMode ? 'text-[#F1F8FA]' : 'text-[#0F172A]'
             }`}
           >
             {copy.prefix}
@@ -55,7 +55,7 @@ export function SampleNotice({
           onClick={onUploadClick}
           className={`inline-flex min-h-[34px] shrink-0 items-center justify-center rounded-lg px-3 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
             nightMode
-              ? 'text-[#5EEAD4] hover:bg-[#132D42]'
+              ? 'text-[#5EEAD4] hover:bg-[#132942]'
               : 'text-[#1652A8] hover:bg-[#EAF2FC]'
           }`}
         >

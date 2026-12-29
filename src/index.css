@@ -5,7 +5,7 @@
   --font-sans: "DM Sans", "Noto Sans Telugu", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Alpine Porcelain & Ocean Sapphire Palette */
+  /* Alpine Porcelain & Ocean Sapphire Blue Palette */
   --color-canvas: #F5F7FB;
   --color-sheet: #FFFFFF;
   --color-surface-subtle: #EDF2F8;
@@ -63,6 +63,16 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
+  background-image: radial-gradient(
+    ellipse 85% 38% at 50% -6%,
+    rgba(22, 82, 168, 0.07),
+    rgba(96, 165, 250, 0.03) 48%,
+    transparent 74%
+  );
+  background-repeat: no-repeat;
 }
 
 .font-display {
@@ -260,6 +270,12 @@ html.dark-mode {
 
 html.dark-mode body {
   background-color: #09111E;
+  background-image: radial-gradient(
+    ellipse 85% 38% at 50% -6%,
+    rgba(59, 130, 246, 0.14),
+    rgba(29, 78, 216, 0.06) 48%,
+    transparent 74%
+  );
   color: #F8FAFC;
 }
 
@@ -279,6 +295,7 @@ html.dark-mode .bg-\[\#FFFFFF\],
 html.dark-mode .bg-\[\#FFFFFF\]\/60,
 html.dark-mode .bg-white,
 html.dark-mode .bg-\[\#FAFBFA\],
+html.dark-mode .bg-\[\#F8FAFC\],
 html.dark-mode .bg-\[\#FFFBF2\] {
   background-color: #111C2E;
 }

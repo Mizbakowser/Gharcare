@@ -470,6 +470,46 @@ export async function saveSummaryToFirestore(
   }
 }
 
+export async function updateSummaryMedications(
+  patientId: string,
+  summaryId: string,
+  medications: DischargeSummary['medications']
+): Promise<void> {
+  const safeSummaryId = safeId(summaryId, 'sum');
+  const path = `patients/${patientId}/summaries/${safeSummaryId}`;
+  const sanitized = JSON.parse(
+    JSON.stringify(
+      medications.slice(0, 40).map((m) => ({
+        ...m,
+        supplyRemaining:
+          typeof m.supplyRemaining === 'number' && Number.isFinite(m.supplyRemaining)
+            ? Math.min(999, Math.max(0, Math.round(m.supplyRemaining)))
+            : undefined,
+        lowSupplyThreshold:
+          typeof m.lowSupplyThreshold === 'number' && Number.isFinite(m.lowSupplyThreshold)
+            ? Math.min(99, Math.max(1, Math.round(m.lowSupplyThreshold)))
+            : undefined,
+        supplyUnit:
+          typeof m.supplyUnit === 'string' && m.supplyUnit.trim()
+            ? m.supplyUnit.trim().slice(0, 24)
+            : undefined,
+      }))
+    )
+  ) as DischargeSummary['medications'];
+
+  try {
+    const summaryRef = doc(db, 'patients', patientId, 'summaries', safeSummaryId);
+    const snap = await getDoc(summaryRef);
+    if (!snap.exists()) return;
+    await updateDoc(summaryRef, {
+      medications: sanitized,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
 export async function fetchPatientSummary(
   patientId: string,
   summaryId?: string

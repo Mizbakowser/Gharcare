@@ -205,7 +205,7 @@ export function CalendarExportModal({
 
           {/* Global Start Date */}
           {draft.medicines.length > 0 && (
-            <div className="flex flex-col gap-2 rounded-xl border border-[#E2E8F0] bg-[#F9FCFB] p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-2 rounded-xl border border-[#E2E8F0] bg-[#F5F7FB] p-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <label
                   htmlFor="ics-start-date"
@@ -345,7 +345,7 @@ export function CalendarExportModal({
               <h3 className="font-display text-sm font-semibold text-[#0F172A]">
                 Medicines with confirmed end dates ({confirmedEndDateItems.length})
               </h3>
-              <ul className="divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0] bg-[#F9FCFB]">
+              <ul className="divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0] bg-[#F5F7FB]">
                 {confirmedEndDateItems.map((item) => (
                   <li key={item.reminder.id} className="p-3.5 space-y-2">
                     <div className="flex flex-wrap items-start justify-between gap-2">
@@ -408,7 +408,7 @@ export function CalendarExportModal({
               <h3 className="font-display text-sm font-semibold text-[#0F172A]">
                 Confirmed follow-up visits ({draft.followUps.length})
               </h3>
-              <ul className="divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0] bg-[#F9FCFB]">
+              <ul className="divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0] bg-[#F5F7FB]">
                 {draft.followUps.map((item) => (
                   <li
                     key={item.reminder.id}

@@ -136,7 +136,7 @@ export function FamilyChatDrawer({
                   onClose();
                   onOpenCaregiverHub();
                 }}
-                className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#2A4870] bg-[#162A45] px-2.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#1E385C] whitespace-nowrap cursor-pointer"
+                className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#2A4870] bg-[#1B3252] px-2.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#182E4C] whitespace-nowrap cursor-pointer"
               >
                 {drawerCopy.fullView}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -145,7 +145,7 @@ export function FamilyChatDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close Family Care Chat"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#2A4870] bg-[#162A45] text-[#F8FAFC] hover:bg-[#1E385C] cursor-pointer"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#2A4870] bg-[#1B3252] text-[#F8FAFC] hover:bg-[#182E4C] cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

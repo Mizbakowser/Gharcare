@@ -17,6 +17,7 @@ import {
   type AskBeforeLeavingCategory,
   type AskBeforeLeavingItem,
   type DischargeSummary,
+  type EmergencyContact,
   type PageId,
   type TimeSlot,
 } from '../types/gharcare';
@@ -25,6 +26,11 @@ import { ReadAloudButton } from '../components/ReadAloudButton';
 import { ErrorState } from '../components/StatePanels';
 import { AskBeforeLeavingPanel } from '../components/AskBeforeLeavingPanel';
 import { MedicationTimeline } from '../components/MedicationTimeline';
+import {
+  countLowSupplyMedications,
+  MedicationRefillTracker,
+  type MedicationSupplyPatch,
+} from '../components/MedicationRefillTracker';
 import {
   AnimatedCheckmark,
   useJustCheckedKeys,
@@ -67,6 +73,13 @@ interface CarePlanPageProps {
   ) => Promise<void> | void;
   onNavigate: (page: PageId) => void;
   onOpenReportProblem?: () => void;
+  contacts?: EmergencyContact[];
+  onAddContact?: (entry: Omit<EmergencyContact, 'id' | 'createdBy'>) => Promise<void> | void;
+  onUpdateMedicationSupply?: (
+    medicationId: string,
+    patch: MedicationSupplyPatch
+  ) => Promise<void> | void;
+  onPostRefillToChat?: (message: string) => Promise<void> | void;
 }
 
 export function CarePlanPage({
@@ -85,6 +98,10 @@ export function CarePlanPage({
   onClarifyAskBeforeLeaving,
   onNavigate,
   onOpenReportProblem,
+  contacts = [],
+  onAddContact,
+  onUpdateMedicationSupply,
+  onPostRefillToChat,
 }: CarePlanPageProps) {
   const [activeTab, setActiveTab] = useState<CarePlanSectionTab>('schedule');
   const [selectedDay, setSelectedDay] = useState<number>(1);
@@ -108,6 +125,10 @@ export function CarePlanPage({
   const unresolvedAskCount = useMemo(
     () => summaryAskItems.filter((item) => item.status === 'unresolved').length,
     [summaryAskItems]
+  );
+  const lowSupplyCount = useMemo(
+    () => countLowSupplyMedications(summary.medications),
+    [summary.medications]
   );
 
   const syncCachedTranslation = useMemo(
@@ -587,6 +608,29 @@ export function CarePlanPage({
           )}
         </section>
 
+        {/* Subtle Low-Supply Refill Cue when any medicine is running low */}
+        {lowSupplyCount > 0 && (
+          <div className="no-print flex flex-col gap-3 rounded-xl border border-[#F3D8A8] bg-[#FEF7E8] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-2.5 text-sm text-[#78350F]">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309]" aria-hidden="true" />
+              <p>
+                <strong className="font-semibold">
+                  {lowSupplyCount} {lowSupplyCount === 1 ? 'medicine is' : 'medicines are'} running low.
+                </strong>{' '}
+                Review remaining supply and quick-order refills in the Medicines tab.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setActiveTab('medicines')}
+              className="inline-flex min-h-[38px] self-start sm:self-auto items-center gap-1.5 rounded-lg bg-[#1652A8] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#103F85] whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Open Refill Tracker
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
         {/* Day-by-Day Interactive Checklist */}
         <section aria-labelledby="day-by-day-heading" className="space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -988,6 +1032,18 @@ export function CarePlanPage({
             )}
           </div>
         </section>
+
+        {onUpdateMedicationSupply && (
+          <MedicationRefillTracker
+            headingId="care-plan-refill-tracker-heading"
+            patientName={summary.patientName}
+            medications={summary.medications}
+            contacts={contacts}
+            onUpdateSupply={onUpdateMedicationSupply}
+            onAddContact={onAddContact}
+            onPostRefillToChat={onPostRefillToChat}
+          />
+        )}
 
         {summary.glossary.length > 0 && (
           <section aria-labelledby="glossary-heading" className="print-break-inside-avoid space-y-3">

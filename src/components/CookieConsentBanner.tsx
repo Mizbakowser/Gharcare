@@ -114,7 +114,7 @@ export function CookieConsentBanner({
               type="button"
               onClick={onCloseForceOpen}
               aria-label="Close cookie preferences"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A] cursor-pointer"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F5F7FB] hover:text-[#0F172A] cursor-pointer"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -144,7 +144,7 @@ export function CookieConsentBanner({
 
             <label
               className={`rounded-lg border border-[#E2E8F0] p-3 ${
-                isMinorLocked ? 'bg-[#F1F5F9] opacity-75' : 'bg-[#FFFFFF] cursor-pointer'
+                isMinorLocked ? 'bg-[#F5F7FB] opacity-75' : 'bg-[#FFFFFF] cursor-pointer'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -164,7 +164,7 @@ export function CookieConsentBanner({
 
             <label
               className={`rounded-lg border border-[#E2E8F0] p-3 ${
-                isMinorLocked ? 'bg-[#F1F5F9] opacity-75' : 'bg-[#FFFFFF] cursor-pointer'
+                isMinorLocked ? 'bg-[#F5F7FB] opacity-75' : 'bg-[#FFFFFF] cursor-pointer'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -198,7 +198,7 @@ export function CookieConsentBanner({
             <button
               type="button"
               onClick={handleEssentialOnly}
-              className="inline-flex min-h-[40px] items-center justify-center rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer"
+              className="inline-flex min-h-[40px] items-center justify-center rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#0F172A] hover:bg-[#F5F7FB] cursor-pointer"
             >
               Essential only
             </button>

@@ -99,7 +99,7 @@ export function AskBeforeLeavingPanel({
       aria-labelledby="ask-before-leaving-heading"
       className={`rounded-xl border p-5 sm:p-6 space-y-5 ${
         nightMode
-          ? 'border-[#1E3750] bg-[#0F2237] text-[#EBF4F7]'
+          ? 'border-[#1E3750] bg-[#0F2237] text-[#F1F8FA]'
           : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]'
       }`}
     >
@@ -147,7 +147,7 @@ export function AskBeforeLeavingPanel({
           maxLength={280}
           className={`min-h-[44px] min-w-0 flex-1 rounded-lg border px-3.5 text-[0.95rem] ${
             nightMode
-              ? 'border-[#274663] bg-[#081320] text-[#F1F8FA] placeholder:text-[#7C9BB5]'
+              ? 'border-[#25415C] bg-[#081320] text-[#F1F8FA] placeholder:text-[#7E99B0]'
               : 'border-[#CBD5E1] bg-[#F5F7FB] text-[#0F172A] focus:bg-[#FFFFFF]'
           }`}
         />
@@ -156,7 +156,7 @@ export function AskBeforeLeavingPanel({
           disabled={submittingNew || !newQuestion.trim()}
           className={`inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg px-4 text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer disabled:cursor-not-allowed ${
             nightMode
-              ? 'bg-[#2DD4BF] text-[#081320] hover:bg-[#5EEAD4] disabled:bg-[#1E3750] disabled:text-[#7C9BB5]'
+              ? 'bg-[#2DD4BF] text-[#081320] hover:bg-[#5EEAD4] disabled:bg-[#1E3750] disabled:text-[#7E99B0]'
               : 'bg-[#1652A8] text-white hover:bg-[#103F85] disabled:bg-[#E2E8F0] disabled:text-[#64748B]'
           }`}
         >
@@ -232,7 +232,7 @@ export function AskBeforeLeavingPanel({
                             <div
                               className={`rounded-lg border px-3.5 py-2.5 ${
                                 nightMode
-                                  ? 'border-[#274663] bg-[#0B192B]'
+                                  ? 'border-[#25415C] bg-[#0B192B]'
                                   : 'border-[#FDE68A] bg-[#FFFFFF]'
                               }`}
                             >
@@ -276,7 +276,7 @@ export function AskBeforeLeavingPanel({
                         <div
                           className={`no-print space-y-3 rounded-lg border p-4 ${
                             nightMode
-                              ? 'border-[#274663] bg-[#0B192B]'
+                              ? 'border-[#25415C] bg-[#0B192B]'
                               : 'border-[#E2E8F0] bg-[#FFFFFF]'
                           }`}
                         >
@@ -297,7 +297,7 @@ export function AskBeforeLeavingPanel({
                             placeholder={copy.clarifyNotePlaceholder}
                             className={`w-full rounded-lg border px-3 py-2 text-sm ${
                               nightMode
-                                ? 'border-[#274663] bg-[#081320] text-[#F1F8FA]'
+                                ? 'border-[#25415C] bg-[#081320] text-[#F1F8FA]'
                                 : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A]'
                             }`}
                           />
@@ -320,7 +320,7 @@ export function AskBeforeLeavingPanel({
                               onClick={() => setClarifyingId(null)}
                               className={`inline-flex min-h-[40px] items-center justify-center rounded-lg border px-3.5 text-sm font-semibold cursor-pointer ${
                                 nightMode
-                                  ? 'border-[#274663] bg-[#0F2237] text-[#C8DCEB]'
+                                  ? 'border-[#25415C] bg-[#0F2237] text-[#C8DCEB]'
                                   : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#334155] hover:border-[#0F172A]'
                               }`}
                             >

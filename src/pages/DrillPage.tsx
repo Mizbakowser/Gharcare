@@ -423,9 +423,9 @@ export function DrillPage({
   );
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8 text-[#EBF4F7]">
+    <div className="mx-auto max-w-3xl space-y-8 text-[#F1F8FA]">
       {/* 1. Calm Nocturnal Header */}
-      <header className="border-b border-[#1A3148] pb-6 space-y-4">
+      <header className="border-b border-[#1E3750] pb-6 space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="inline-flex items-center gap-2 text-xs font-semibold text-[#5EEAD4]">
@@ -523,7 +523,7 @@ export function DrillPage({
         <div
           role="tablist"
           aria-label="2 AM Drill sections"
-          className="flex gap-1 overflow-x-auto border-b border-[#1A3148]"
+          className="flex gap-1 overflow-x-auto border-b border-[#1E3750]"
         >
           <button
             type="button"
@@ -533,7 +533,7 @@ export function DrillPage({
             className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 border-b-2 px-4 text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'drill'
                 ? 'border-[#2DD4BF] text-[#F1F8FA]'
-                : 'border-transparent text-[#8BA6BD] hover:border-[#274663] hover:text-[#DCE9F2]'
+                : 'border-transparent text-[#8BA6BD] hover:border-[#25415C] hover:text-[#DCE9F2]'
             }`}
           >
             <Moon className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -547,7 +547,7 @@ export function DrillPage({
             className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 border-b-2 px-4 text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'ask-list'
                 ? 'border-[#2DD4BF] text-[#F1F8FA]'
-                : 'border-transparent text-[#8BA6BD] hover:border-[#274663] hover:text-[#DCE9F2]'
+                : 'border-transparent text-[#8BA6BD] hover:border-[#25415C] hover:text-[#DCE9F2]'
             }`}
           >
             <ClipboardList className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -606,7 +606,7 @@ export function DrillPage({
           className="rounded-2xl border border-[#1E3750] bg-[#0F2237] p-5 sm:p-8 text-[#F1F8FA]"
         >
           {resumedBanner && (
-            <p className="mb-4 rounded-lg border border-[#25415C] bg-[#132A42] px-3.5 py-2 text-xs font-semibold text-[#C8DCEB]">
+            <p className="mb-4 rounded-lg border border-[#25415C] bg-[#132942] px-3.5 py-2 text-xs font-semibold text-[#C8DCEB]">
               {copy.resumedSessionNote}
             </p>
           )}
@@ -622,7 +622,7 @@ export function DrillPage({
           </div>
 
           <div
-            className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#19324D]"
+            className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#173350]"
             role="progressbar"
             aria-valuenow={Math.round(
               ((currentIndex + (checked ? 1 : 0)) / situations.length) * 100
@@ -676,16 +676,16 @@ export function DrillPage({
                 idx === currentSituation.correctIndex;
 
               let styleClass =
-                'border-[#223C57] bg-[#132942] text-[#EBF4F7] hover:border-[#2DD4BF] hover:bg-[#173350]';
+                'border-[#223C57] bg-[#132942] text-[#F1F8FA] hover:border-[#2DD4BF] hover:bg-[#173350]';
 
               if (!checked && isSelected) {
                 styleClass = 'border-[#2DD4BF] bg-[#123847] text-white';
               } else if (checked && isSupportedAnswer) {
                 styleClass = 'border-[#2DD4BF] bg-[#0D3332] text-[#E6FAF7]';
               } else if (checked && isSelected) {
-                styleClass = 'border-[#60A5FA] bg-[#2D2415] text-[#FDF2DC]';
+                styleClass = 'border-[#5EEAD4] bg-[#2D2415] text-[#FDF2DC]';
               } else if (checked) {
-                styleClass = 'border-[#182E45] bg-[#0C1D30] text-[#7E99B0]';
+                styleClass = 'border-[#132942] bg-[#0B192B] text-[#7E99B0]';
               }
 
               return (
@@ -708,8 +708,8 @@ export function DrillPage({
                         : checked && isSupportedAnswer
                         ? 'bg-[#2DD4BF] text-[#081320]'
                         : checked && isSelected
-                        ? 'bg-[#60A5FA] text-[#081320]'
-                        : 'bg-[#1D3854] text-[#C8DCEB]'
+                        ? 'bg-[#5EEAD4] text-[#081320]'
+                        : 'bg-[#1E3750] text-[#C8DCEB]'
                     }`}
                   >
                     {String.fromCharCode(65 + idx)}
@@ -726,7 +726,7 @@ export function DrillPage({
               role="status"
               className={`mt-6 rounded-xl border p-4 sm:p-5 space-y-4 ${
                 currentAnswer.outcome === 'understood'
-                  ? 'border-[#1F5E57] bg-[#0B2B2C] text-[#D4F5F0]'
+                  ? 'border-[#1F5E57] bg-[#0B2B2C] text-[#CCFBF1]'
                   : 'border-[#5C4722] bg-[#221B10] text-[#F7DFB3]'
               }`}
             >
@@ -738,7 +738,7 @@ export function DrillPage({
                   />
                 ) : (
                   <AlertCircle
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#60A5FA]"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#5EEAD4]"
                     aria-hidden="true"
                   />
                 )}
@@ -757,7 +757,7 @@ export function DrillPage({
                         {copy.askBeforeLeavingLocalized ? (
                           <>
                             <span>{copy.askBeforeLeavingLocalized}</span>{' '}
-                            <span lang="en" className="text-sm font-semibold text-[#60A5FA]">
+                            <span lang="en" className="text-sm font-semibold text-[#5EEAD4]">
                               ({ASK_BEFORE_LEAVING_EXACT})
                             </span>
                           </>
@@ -775,13 +775,13 @@ export function DrillPage({
                       </p>
                     </div>
                   ) : (
-                    <p className="text-sm sm:text-base leading-relaxed text-[#EBF4F7] break-words">
+                    <p className="text-sm sm:text-base leading-relaxed text-[#F1F8FA] break-words">
                       <strong className="font-bold text-white">{copy.correctActionLabel}:</strong>{' '}
                       {currentSituation.correctAction}
                     </p>
                   )}
 
-                  <p className="text-sm leading-relaxed text-[#C2D6E6] break-words">
+                  <p className="text-sm leading-relaxed text-[#C8DCEB] break-words">
                     <strong className="font-semibold text-[#F1F8FA]">
                       {copy.whyAppliesLabel}:
                     </strong>{' '}
@@ -798,7 +798,7 @@ export function DrillPage({
                   </p>
                   {currentSituation.sourceLine ? (
                     <p lang="en" className="mt-1.5 text-sm leading-relaxed text-[#F1F8FA] break-words">
-                      <mark className="rounded bg-[#164247] px-1.5 py-0.5 font-semibold text-[#CCFBF1]">
+                      <mark className="rounded bg-[#123847] px-1.5 py-0.5 font-semibold text-[#CCFBF1]">
                         &ldquo;{currentSituation.sourceLine}&rdquo;
                       </mark>
                     </p>
@@ -810,7 +810,7 @@ export function DrillPage({
                 </div>
 
                 {language !== 'en' && currentSituation.sourceLineTranslation && (
-                  <div className="border-t border-[#1A3148] pt-2">
+                  <div className="border-t border-[#1E3750] pt-2">
                     <p className="text-xs font-medium text-[#8BA6BD]">
                       {copy.sourceLineTranslatedLabel}
                     </p>
@@ -852,7 +852,7 @@ export function DrillPage({
         /* Dark Night-Mode Readiness Report */
         <div className="space-y-6">
           <section className="rounded-2xl border border-[#1E3750] bg-[#0F2237] p-5 sm:p-7 space-y-6">
-            <div className="border-b border-[#1A3148] pb-4">
+            <div className="border-b border-[#1E3750] pb-4">
               <p className="text-xs font-semibold text-[#5EEAD4]">
                 {copy.readinessLabel}
               </p>
@@ -871,7 +871,7 @@ export function DrillPage({
               >
                 <div className="flex items-start gap-2.5">
                   <AlertCircle
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#60A5FA]"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#5EEAD4]"
                     strokeWidth={2}
                     aria-hidden="true"
                   />
@@ -905,10 +905,10 @@ export function DrillPage({
                 </dd>
               </div>
               <div className="p-3.5">
-                <dt className="text-xs font-medium text-[#60A5FA]">
+                <dt className="text-xs font-medium text-[#5EEAD4]">
                   {copy.metricIncorrect}
                 </dt>
-                <dd className="mt-1 font-mono text-xl font-medium text-[#60A5FA] tabular-nums">
+                <dd className="mt-1 font-mono text-xl font-medium text-[#5EEAD4] tabular-nums">
                   {incorrectCount}/{situations.length}
                 </dd>
               </div>
@@ -974,7 +974,7 @@ export function DrillPage({
               <h3 className="font-display text-base font-semibold text-[#F1F8FA]">
                 {copy.situationBreakdownHeading}
               </h3>
-              <ul className="divide-y divide-[#1A3148] border-y border-[#1A3148]">
+              <ul className="divide-y divide-[#1E3750] border-y border-[#1E3750]">
                 {situations.map((s) => {
                   const rec = answersMap[s.id];
                   const outcome: DrillAnswerOutcome =
@@ -989,7 +989,7 @@ export function DrillPage({
                       : copy.statusNeedsClarification;
 
                   const statusTextClass =
-                    outcome === 'understood' ? 'text-[#5EEAD4]' : 'text-[#60A5FA]';
+                    outcome === 'understood' ? 'text-[#5EEAD4]' : 'text-[#5EEAD4]';
 
                   return (
                     <li key={s.id} className="space-y-2 py-4">
@@ -1023,7 +1023,7 @@ export function DrillPage({
                       </p>
 
                       <p className="text-sm leading-relaxed text-[#A8C0D4] break-words">
-                        <strong className="font-semibold text-[#EBF4F7]">
+                        <strong className="font-semibold text-[#F1F8FA]">
                           {copy.whyAppliesLabel}:
                         </strong>{' '}
                         {s.explanation}
@@ -1038,7 +1038,7 @@ export function DrillPage({
                             lang="en"
                             className="text-xs leading-relaxed text-[#F1F8FA] break-words"
                           >
-                            <mark className="rounded bg-[#164247] px-1 py-0.5 font-semibold text-[#CCFBF1]">
+                            <mark className="rounded bg-[#123847] px-1 py-0.5 font-semibold text-[#CCFBF1]">
                               &ldquo;{s.sourceLine}&rdquo;
                             </mark>
                           </p>
@@ -1046,8 +1046,8 @@ export function DrillPage({
                           <p className="text-xs text-[#8BA6BD]">{copy.noSourceLineWritten}</p>
                         )}
                         {language !== 'en' && s.sourceLineTranslation && (
-                          <p className="border-t border-[#1A3148] pt-1.5 text-xs text-[#A8C0D4] break-words">
-                            <strong className="font-semibold text-[#EBF4F7]">
+                          <p className="border-t border-[#1E3750] pt-1.5 text-xs text-[#A8C0D4] break-words">
+                            <strong className="font-semibold text-[#F1F8FA]">
                               {copy.sourceLineTranslatedLabel}:
                             </strong>{' '}
                             {s.sourceLineTranslation}
@@ -1064,7 +1064,7 @@ export function DrillPage({
               <button
                 type="button"
                 onClick={handleRetake}
-                className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#25415C] bg-[#0B192B] px-5 text-sm font-semibold text-[#EBF4F7] hover:border-[#2DD4BF] transition-colors cursor-pointer"
+                className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#25415C] bg-[#0B192B] px-5 text-sm font-semibold text-[#F1F8FA] hover:border-[#2DD4BF] transition-colors cursor-pointer"
               >
                 <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {copy.retakeDrillBtn}
@@ -1102,11 +1102,11 @@ export function DrillPage({
                 {copy.practiceBannerLocalized}
               </p>
             )}
-            <p lang="en" className="text-sm font-semibold leading-relaxed text-[#EBF4F7]">
+            <p lang="en" className="text-sm font-semibold leading-relaxed text-[#F1F8FA]">
               {copy.finalCareDisclaimerExact}
             </p>
             {copy.finalCareDisclaimerLocalized && (
-              <p className="text-sm leading-relaxed text-[#C2D6E6]">
+              <p className="text-sm leading-relaxed text-[#C8DCEB]">
                 {copy.finalCareDisclaimerLocalized}
               </p>
             )}

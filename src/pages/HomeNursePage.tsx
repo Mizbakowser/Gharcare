@@ -483,7 +483,7 @@ export function HomeNursePage({
                       aria-pressed={isSelected}
                       className={`flex flex-col justify-between rounded-xl border p-4 text-left transition-colors cursor-pointer ${
                         isSelected
-                          ? 'border-[#1652A8] bg-[#F8FAFF] ring-1 ring-[#1652A8]'
+                          ? 'border-[#1652A8] bg-[#F5F7FB] ring-1 ring-[#1652A8]'
                           : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#94A3B8]'
                       }`}
                     >
@@ -579,7 +579,7 @@ export function HomeNursePage({
               </label>
 
               {shareCarePlanConsent ? (
-                <div className="rounded-lg border border-[#BFDBFE] bg-[#F8FAFF] p-3.5 space-y-1.5">
+                <div className="rounded-lg border border-[#BFDBFE] bg-[#F5F7FB] p-3.5 space-y-1.5">
                   <p className="flex items-center gap-1.5 text-xs font-semibold text-[#1652A8]">
                     <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                     Preview of care-plan details that will be shared:
@@ -657,7 +657,7 @@ export function HomeNursePage({
                 <button
                   type="button"
                   onClick={() => setViewMode('demo-nurse')}
-                  className="inline-flex min-h-[38px] items-center justify-center rounded-lg border border-[#1652A8] bg-[#EAF2FC] px-3 text-xs font-semibold text-[#1652A8] hover:bg-[#D2EFEA] cursor-pointer"
+                  className="inline-flex min-h-[38px] items-center justify-center rounded-lg border border-[#1652A8] bg-[#EAF2FC] px-3 text-xs font-semibold text-[#1652A8] hover:bg-[#D8E7FA] cursor-pointer"
                 >
                   Switch to Demo Nurse View ({pendingCount} pending)
                 </button>
@@ -701,7 +701,7 @@ export function HomeNursePage({
                             <button
                               type="button"
                               onClick={() => setViewMode('demo-nurse')}
-                              className="inline-flex min-h-[36px] items-center justify-center rounded-lg border border-[#BFDBFE] bg-[#EAF2FC] px-3 text-xs font-semibold text-[#1652A8] hover:bg-[#D2EFEA] cursor-pointer"
+                              className="inline-flex min-h-[36px] items-center justify-center rounded-lg border border-[#BFDBFE] bg-[#EAF2FC] px-3 text-xs font-semibold text-[#1652A8] hover:bg-[#D8E7FA] cursor-pointer"
                             >
                               Accept in Demo Nurse View
                             </button>

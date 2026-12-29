@@ -609,7 +609,7 @@ export function ReadAloudButton({
     const iconBtnStyle =
       tone === 'inverted'
         ? speaking || loadingAudio
-          ? 'bg-[#103F85] text-[#60A5FA]'
+          ? 'bg-[#103F85] text-[#5EEAD4]'
           : 'text-[#D6ECE7] hover:bg-[#103F85] hover:text-white'
         : speaking || loadingAudio
         ? 'bg-[#EAF2FC] text-[#1652A8]'
@@ -638,8 +638,8 @@ export function ReadAloudButton({
 
   const buttonClasses = nightMode
     ? speaking
-      ? 'border-[#2DD4BF] bg-[#132D42] text-[#5EEAD4]'
-      : 'border-[#25415C] bg-[#0F2237] text-[#EBF4F7] hover:border-[#2DD4BF]'
+      ? 'border-[#2DD4BF] bg-[#132942] text-[#5EEAD4]'
+      : 'border-[#25415C] bg-[#0F2237] text-[#F1F8FA] hover:border-[#2DD4BF]'
     : speaking
     ? 'border-[#1652A8] bg-[#EAF2FC] text-[#1652A8]'
     : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A] hover:border-[#1652A8]';

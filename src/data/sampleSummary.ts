@@ -54,6 +54,9 @@ RETURN PRECAUTIONS:
       statusLabel: 'Short course (5 days)',
       caution: 'Taking with food helps protect the stomach. Call the clinic if a rash or severe diarrhea appears.',
       sourceLine: '1. Amoxicillin-Clavulanate 875/125 mg PO BID x 5 days (with meals). Complete full course.',
+      supplyRemaining: 8,
+      lowSupplyThreshold: 4,
+      supplyUnit: 'tablets',
     },
     {
       id: 'med-para',
@@ -68,6 +71,9 @@ RETURN PRECAUTIONS:
       statusLabel: 'As needed',
       caution: 'Do not take more than 3,000 mg (6 tablets) in 24 hours. Check other cold medicines so you do not double up.',
       sourceLine: '2. Paracetamol (Acetaminophen) 500 mg PO TID PRN fever or discomfort. Max 3,000 mg in 24 hrs.',
+      supplyRemaining: 10,
+      lowSupplyThreshold: 4,
+      supplyUnit: 'tablets',
     },
     {
       id: 'med-ors',
@@ -82,6 +88,9 @@ RETURN PRECAUTIONS:
       statusLabel: 'Short course (3 days)',
       caution: 'Throw away any leftover mixed drink after 24 hours and make a fresh batch.',
       sourceLine: '3. Oral Rehydration Salts (ORS) — 1 sachet in 1 L clean water PO daily x 3 days; sip throughout the day.',
+      supplyRemaining: 2,
+      lowSupplyThreshold: 3,
+      supplyUnit: 'packets',
     },
     {
       id: 'med-amlo',
@@ -95,6 +104,9 @@ RETURN PRECAUTIONS:
       status: 'continued',
       statusLabel: 'Same as before',
       sourceLine: '4. Amlodipine 5 mg PO QD in the morning (continue usual home antihypertensive; unchanged).',
+      supplyRemaining: 3,
+      lowSupplyThreshold: 5,
+      supplyUnit: 'tablets',
     },
     {
       id: 'med-salb',
@@ -109,6 +121,9 @@ RETURN PRECAUTIONS:
       statusLabel: 'As needed',
       caution: 'If you need this inhaler more often than every 6 hours, or breathing gets harder while resting, seek urgent medical care.',
       sourceLine: '5. Salbutamol MDI inhaler — 2 puffs INH Q6H PRN mild wheezing or dyspnea.',
+      supplyRemaining: 1,
+      lowSupplyThreshold: 1,
+      supplyUnit: 'inhaler',
     },
   ],
   dailyTasks: [

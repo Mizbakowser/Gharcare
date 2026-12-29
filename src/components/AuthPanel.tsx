@@ -77,7 +77,7 @@ export function SignInPrompt({
             type="button"
             disabled={loading}
             onClick={onSignIn}
-            className="inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-lg bg-[#1652A8] px-6 text-base font-semibold text-white transition-colors hover:bg-[#163CA8] disabled:opacity-60 cursor-pointer"
+            className="inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-lg bg-[#1652A8] px-6 text-base font-semibold text-white transition-colors hover:bg-[#1652A8] disabled:opacity-60 cursor-pointer"
           >
             {loading ? (
               <Loader2 className="h-5 w-5 animate-spin shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -95,7 +95,7 @@ export function SignInPrompt({
               <button
                 type="button"
                 onClick={() => onNavigate('privacy')}
-                className="font-semibold text-[#1652A8] underline underline-offset-2 hover:text-[#163CA8] cursor-pointer"
+                className="font-semibold text-[#1652A8] underline underline-offset-2 hover:text-[#1652A8] cursor-pointer"
               >
                 Privacy Policy
               </button>
@@ -103,7 +103,7 @@ export function SignInPrompt({
               <button
                 type="button"
                 onClick={() => onNavigate('terms')}
-                className="font-semibold text-[#1652A8] underline underline-offset-2 hover:text-[#163CA8] cursor-pointer"
+                className="font-semibold text-[#1652A8] underline underline-offset-2 hover:text-[#1652A8] cursor-pointer"
               >
                 Terms of Service
               </button>
@@ -596,7 +596,7 @@ export function RoleOnboarding({
                 <button
                   type="button"
                   onClick={() => onNavigate('privacy')}
-                  className="font-semibold text-[#1652A8] underline underline-offset-2 hover:text-[#163CA8] cursor-pointer"
+                  className="font-semibold text-[#1652A8] underline underline-offset-2 hover:text-[#1652A8] cursor-pointer"
                 >
                   Privacy Policy
                 </button>
@@ -604,7 +604,7 @@ export function RoleOnboarding({
                 <button
                   type="button"
                   onClick={() => onNavigate('terms')}
-                  className="font-semibold text-[#1652A8] underline underline-offset-2 hover:text-[#163CA8] cursor-pointer"
+                  className="font-semibold text-[#1652A8] underline underline-offset-2 hover:text-[#1652A8] cursor-pointer"
                 >
                   Terms of Service
                 </button>
@@ -612,7 +612,7 @@ export function RoleOnboarding({
                 <button
                   type="button"
                   onClick={() => onNavigate('cookie-policy')}
-                  className="font-semibold text-[#1652A8] underline underline-offset-2 hover:text-[#163CA8] cursor-pointer"
+                  className="font-semibold text-[#1652A8] underline underline-offset-2 hover:text-[#1652A8] cursor-pointer"
                 >
                   Cookie Policy
                 </button>
@@ -716,7 +716,7 @@ export function RedeemInviteForm({
         <button
           type="submit"
           disabled={loading || code.trim().length < 8}
-          className="inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#1652A8] px-6 text-base font-semibold text-white hover:bg-[#163CA8] disabled:bg-[#CBD5E1] disabled:text-[#64748B] disabled:cursor-not-allowed whitespace-nowrap transition-colors cursor-pointer"
+          className="inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#1652A8] px-6 text-base font-semibold text-white hover:bg-[#1652A8] disabled:bg-[#CBD5E1] disabled:text-[#64748B] disabled:cursor-not-allowed whitespace-nowrap transition-colors cursor-pointer"
         >
           {loading ? (
             <Loader2 className="h-4 w-4 animate-spin shrink-0" strokeWidth={2} aria-hidden="true" />

@@ -20,7 +20,7 @@ export function DisclaimerBanner({
       aria-label="Medical boundary notice"
       className={
         nightMode
-          ? 'border-b border-[#1A3148]/70 bg-[#0B192B]/60 text-[#8BA6BD]'
+          ? 'border-b border-[#1E3750]/70 bg-[#0B192B]/60 text-[#8BA6BD]'
           : 'border-b border-[#E2E8F0]/70 bg-[#F5F7FB] text-[#64748B]'
       }
     >

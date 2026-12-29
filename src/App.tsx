@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
 import { auth, googleProvider } from './firebase';
 import { Layout } from './components/Layout';
@@ -63,9 +63,11 @@ import {
   subscribePatientNotes,
   updateHomeNurseRequestStatus,
   updatePatientFields,
+  updateSummaryMedications,
   updateUserPrivacySettings,
   type AccountOnboardingCompliance,
 } from './utils/firebaseData';
+import type { MedicationSupplyPatch } from './components/MedicationRefillTracker';
 import {
   buildConfirmedReminderSchedule,
   DEFAULT_SNOOZE_MINUTES,
@@ -210,12 +212,38 @@ export default function App() {
   const [linkedPatients, setLinkedPatients] = useState<CaregiverLinkRecord[]>([]);
   const [activePatientId, setActivePatientId] = useState<string | null>(null);
 
-  const [summary, setSummary] = useState<DischargeSummary>(SAMPLE_DISCHARGE_SUMMARY);
+  const [summary, setSummary] = useState<DischargeSummary>(() => {
+    try {
+      const raw = localStorage.getItem('gharcare_refill_supply_v1');
+      if (!raw) return SAMPLE_DISCHARGE_SUMMARY;
+      const stored = JSON.parse(raw) as Record<string, Record<string, MedicationSupplyPatch>>;
+      const overrides = stored[SAMPLE_DISCHARGE_SUMMARY.id];
+      if (!overrides) return SAMPLE_DISCHARGE_SUMMARY;
+      return {
+        ...SAMPLE_DISCHARGE_SUMMARY,
+        medications: SAMPLE_DISCHARGE_SUMMARY.medications.map((m) =>
+          overrides[m.id] ? { ...m, ...overrides[m.id] } : m
+        ),
+      };
+    } catch {
+      return SAMPLE_DISCHARGE_SUMMARY;
+    }
+  });
   const [hasConfirmedSummary, setHasConfirmedSummary] = useState(false);
   const [checkedTasks, setCheckedTasks] = useState<Record<string, boolean>>({});
   const [checkedShift, setCheckedShift] = useState<Record<string, boolean>>({});
   const [notes, setNotes] = useState<CaregiverNote[]>([]);
   const [contacts, setContacts] = useState<EmergencyContact[]>([]);
+  const [localRefillContacts, setLocalRefillContacts] = useState<EmergencyContact[]>(() => {
+    try {
+      const raw = localStorage.getItem('gharcare_local_refill_contacts_v1');
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? (parsed as EmergencyContact[]) : [];
+    } catch {
+      return [];
+    }
+  });
   const [doctorQuestions, setDoctorQuestions] = useState<string[]>([]);
   const [askBeforeLeavingItems, setAskBeforeLeavingItems] = useState<AskBeforeLeavingItem[]>([]);
   const [drillSession, setDrillSession] = useState<DrillSessionRecord | null>(null);
@@ -1245,6 +1273,74 @@ export default function App() {
     setContacts((prev) => [...prev, saved]);
   };
 
+  const effectiveContacts = useMemo(() => {
+    const combined = [...contacts, ...localRefillContacts];
+    if (combined.length > 0) return combined;
+    return summary.contacts.length > 0
+      ? summary.contacts
+      : SAMPLE_DISCHARGE_SUMMARY.contacts;
+  }, [contacts, localRefillContacts, summary.contacts]);
+
+  const handleAddRefillContact = async (entry: Omit<EmergencyContact, 'id' | 'createdBy'>) => {
+    if (activePatientId && userProfile) {
+      await handleAddContact(entry);
+      return;
+    }
+    const created: EmergencyContact = {
+      id: `local-contact-${Date.now()}`,
+      name: entry.name.trim().slice(0, 120),
+      role: entry.role.trim().slice(0, 120) || 'Local Pharmacy',
+      phone: entry.phone.trim().slice(0, 40),
+      notes: (entry.notes ?? '').trim().slice(0, 200),
+    };
+    setLocalRefillContacts((prev) => {
+      const next = [...prev, created];
+      try {
+        localStorage.setItem('gharcare_local_refill_contacts_v1', JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  const handleUpdateMedicationSupply = async (
+    medicationId: string,
+    patch: MedicationSupplyPatch
+  ) => {
+    const nextMedications = summary.medications.map((med) =>
+      med.id === medicationId ? { ...med, ...patch } : med
+    );
+    setSummary((prev) => ({
+      ...prev,
+      medications: prev.medications.map((med) =>
+        med.id === medicationId ? { ...med, ...patch } : med
+      ),
+    }));
+    try {
+      const raw = localStorage.getItem('gharcare_refill_supply_v1');
+      const stored = raw
+        ? (JSON.parse(raw) as Record<string, Record<string, MedicationSupplyPatch>>)
+        : {};
+      const bySummary = stored[summary.id] ?? {};
+      bySummary[medicationId] = {
+        ...(bySummary[medicationId] ?? {}),
+        ...patch,
+      };
+      stored[summary.id] = bySummary;
+      localStorage.setItem('gharcare_refill_supply_v1', JSON.stringify(stored));
+    } catch {
+      // Ignore storage errors
+    }
+    if (activePatientId && hasConfirmedSummary) {
+      try {
+        await updateSummaryMedications(activePatientId, summary.id, nextMedications);
+      } catch {
+        // Non-fatal: local state & cache remain intact
+      }
+    }
+  };
+
   const handleDeleteContact = async (contactId: string) => {
     if (!activePatientId) return;
     await deletePatientContact(activePatientId, contactId);
@@ -1908,6 +2004,12 @@ export default function App() {
           onOpenReportProblem={
             activePatientId && userProfile ? () => setReportModalOpen(true) : undefined
           }
+          contacts={effectiveContacts}
+          onAddContact={handleAddRefillContact}
+          onUpdateMedicationSupply={handleUpdateMedicationSupply}
+          onPostRefillToChat={
+            activePatientId && userProfile ? handleQuickAddHomeNote : undefined
+          }
         />
       );
     }
@@ -2022,6 +2124,12 @@ export default function App() {
           doctorQuestions={doctorQuestions}
           onAddDoctorQuestion={handleAddDoctorQuestion}
           onRemoveDoctorQuestion={handleRemoveDoctorQuestion}
+          contacts={effectiveContacts}
+          onAddContact={handleAddRefillContact}
+          onUpdateMedicationSupply={handleUpdateMedicationSupply}
+          onPostRefillToChat={
+            activePatientId && userProfile ? handleQuickAddHomeNote : undefined
+          }
         />
       );
     }

@@ -543,7 +543,7 @@ export function MedicationTimeline({
                                   left: `${(row.continuousRange.startHour / 24) * 100}%`,
                                   width: `${((row.continuousRange.endHour - row.continuousRange.startHour) / 24) * 100}%`,
                                 }}
-                                className="absolute top-1/2 -translate-y-1/2 h-9 rounded-lg border border-[#BFD2FC] bg-[#EAF2FC]/85 flex items-center justify-center px-2"
+                                className="absolute top-1/2 -translate-y-1/2 h-9 rounded-lg border border-[#BFDBFE] bg-[#EAF2FC]/85 flex items-center justify-center px-2"
                               >
                                 <span className="font-mono text-[11px] font-semibold text-[#1652A8] tabular-nums whitespace-nowrap">
                                   {formatHourLabel(row.continuousRange.startHour, use24Hour)} –{' '}
@@ -596,7 +596,7 @@ export function MedicationTimeline({
                                   <span
                                     className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-2.5 font-mono text-xs font-semibold tabular-nums whitespace-nowrap transition-all duration-300 ease-out group-active:scale-95 ${
                                       checked
-                                        ? 'border-[#1652A8] bg-[#1652A8] text-white shadow-[0_3px_10px_-3px_rgba(20,92,82,0.5)]'
+                                        ? 'border-[#1652A8] bg-[#1652A8] text-white shadow-[0_3px_10px_-3px_rgba(22,82,168,0.48)]'
                                         : 'border-[#1652A8] bg-[#FFFFFF] text-[#0F172A] hover:bg-[#EAF2FC]'
                                     } ${justChecked ? 'dose-marker-pop' : ''}`}
                                   >
@@ -678,7 +678,7 @@ export function MedicationTimeline({
                                   left: `${(row.continuousRange.startHour / 24) * 100}%`,
                                   width: `${((row.continuousRange.endHour - row.continuousRange.startHour) / 24) * 100}%`,
                                 }}
-                                className="absolute inset-y-1 rounded bg-[#BFD2FC]/70"
+                                className="absolute inset-y-1 rounded bg-[#BFDBFE]/70"
                               />
                             )}
                             {!row.isContinuous && row.doses.length >= 2 && (
@@ -735,7 +735,7 @@ export function MedicationTimeline({
                                 aria-pressed={checked}
                                 className={`relative overflow-hidden inline-flex min-h-[44px] items-center gap-2 rounded-lg border px-3.5 font-mono text-xs font-semibold tabular-nums transition-all duration-300 ease-out active:scale-[0.97] whitespace-nowrap cursor-pointer ${
                                   checked
-                                    ? 'border-[#1652A8] bg-[#1652A8] text-white shadow-[0_3px_10px_-3px_rgba(20,92,82,0.45)]'
+                                    ? 'border-[#1652A8] bg-[#1652A8] text-white shadow-[0_3px_10px_-3px_rgba(22,82,168,0.45)]'
                                     : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A] hover:border-[#1652A8]'
                                 } ${justChecked ? 'dose-marker-pop' : ''}`}
                               >
@@ -914,7 +914,7 @@ export function MedicationTimeline({
                         aria-pressed={checked}
                         className={`no-print inline-flex min-h-[38px] self-start sm:self-auto shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-all duration-300 ease-out active:scale-[0.97] whitespace-nowrap cursor-pointer ${
                           checked
-                            ? 'border-[#1652A8] bg-[#1652A8] text-white shadow-[0_3px_10px_-3px_rgba(20,92,82,0.45)]'
+                            ? 'border-[#1652A8] bg-[#1652A8] text-white shadow-[0_3px_10px_-3px_rgba(22,82,168,0.45)]'
                             : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#334155] hover:border-[#0F172A]'
                         } ${justCheckedKeys[prnKey] ? 'dose-marker-pop' : ''}`}
                       >

@@ -248,7 +248,7 @@ export function ReportProblemModal({
                     key={sign.id}
                     className={`flex min-h-[58px] cursor-pointer items-start gap-3.5 rounded-lg border-2 px-4 py-3.5 transition-colors ${
                       selected
-                        ? 'border-[#1652A8] bg-[#EBF0FC]'
+                        ? 'border-[#1652A8] bg-[#EDF2F8]'
                         : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#64748B]'
                     }`}
                   >
@@ -277,7 +277,7 @@ export function ReportProblemModal({
               <label
                 className={`flex min-h-[58px] cursor-pointer items-start gap-3.5 rounded-lg border-2 px-4 py-3.5 transition-colors ${
                   isSomethingElse
-                    ? 'border-[#1652A8] bg-[#EBF0FC]'
+                    ? 'border-[#1652A8] bg-[#EDF2F8]'
                     : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#64748B]'
                 }`}
               >

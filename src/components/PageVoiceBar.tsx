@@ -51,10 +51,10 @@ export function PageVoiceBar({
                 className={`min-h-[34px] rounded-md px-3 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   active
                     ? nightMode
-                      ? 'bg-[#173652] text-[#5EEAD4]'
+                      ? 'bg-[#173350] text-[#5EEAD4]'
                       : 'bg-[#FFFFFF] text-[#0F172A] shadow-[0_1px_2px_rgba(20,35,32,0.06)]'
                     : nightMode
-                    ? 'text-[#8BA6BD] hover:text-[#EBF4F7]'
+                    ? 'text-[#8BA6BD] hover:text-[#F1F8FA]'
                     : 'text-[#64748B] hover:text-[#0F172A]'
                 }`}
               >

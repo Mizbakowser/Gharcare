@@ -495,7 +495,7 @@ export function FoodGuidePage({
                 return (
                   <div
                     key={id}
-                    className="rounded-xl border border-[#E2E8F0] bg-[#F9FCFB] p-4 sm:p-5 space-y-3"
+                    className="rounded-xl border border-[#E2E8F0] bg-[#F5F7FB] p-4 sm:p-5 space-y-3"
                   >
                     <div className="flex items-baseline justify-between gap-2 border-b border-[#E3EFEA] pb-2.5">
                       <h3 className="font-display text-lg font-semibold text-[#0F172A]">

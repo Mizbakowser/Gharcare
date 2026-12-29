@@ -45,7 +45,7 @@ export function LegalPoliciesPage({
   return (
     <div className="space-y-8">
       {showReturnToSetup && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#BFD2FC] bg-[#EAF2FC] px-4 py-3 text-sm text-[#0F172A]">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#BFDBFE] bg-[#EAF2FC] px-4 py-3 text-sm text-[#0F172A]">
           <span>Finished reviewing our policies? Return to complete your account setup.</span>
           <button
             type="button"

@@ -510,7 +510,7 @@ export function ExtractionReview({
           type="button"
           disabled={saving}
           onClick={onConfirm}
-          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-[#1652A8] px-7 text-base font-semibold text-white hover:bg-[#163CA8] disabled:opacity-60 transition-colors cursor-pointer"
+          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-[#1652A8] px-7 text-base font-semibold text-white hover:bg-[#1652A8] disabled:opacity-60 transition-colors cursor-pointer"
         >
           <Check className="h-5 w-5" aria-hidden="true" />
           {saving ? 'Saving to Care Plan...' : 'Confirm & Save to Care Plan'}

@@ -21,6 +21,7 @@ import {
 import type {
   ActiveReminderAlert,
   DischargeSummary,
+  EmergencyContact,
   FollowUpReminderItem,
   MedicineReminderItem,
   PageId,
@@ -49,6 +50,10 @@ import {
   type GeneratedIcsResult,
 } from '../utils/calendarIcs';
 import { CalendarExportModal } from '../components/CalendarExportModal';
+import {
+  MedicationRefillTracker,
+  type MedicationSupplyPatch,
+} from '../components/MedicationRefillTracker';
 
 interface RemindersPageProps {
   summary: DischargeSummary;
@@ -73,6 +78,13 @@ interface RemindersPageProps {
   doctorQuestions: string[];
   onAddDoctorQuestion: (question: string) => Promise<void> | void;
   onRemoveDoctorQuestion: (index: number) => Promise<void> | void;
+  contacts: EmergencyContact[];
+  onAddContact?: (entry: Omit<EmergencyContact, 'id' | 'createdBy'>) => Promise<void> | void;
+  onUpdateMedicationSupply: (
+    medicationId: string,
+    patch: MedicationSupplyPatch
+  ) => Promise<void> | void;
+  onPostRefillToChat?: (message: string) => Promise<void> | void;
 }
 
 const PRE_REMINDER_PRESETS = [5, 10, 15, 30];
@@ -107,6 +119,10 @@ export function RemindersPage({
   doctorQuestions,
   onAddDoctorQuestion,
   onRemoveDoctorQuestion,
+  contacts,
+  onAddContact,
+  onUpdateMedicationSupply,
+  onPostRefillToChat,
 }: RemindersPageProps) {
   const [draft, setDraft] = useState<ReminderScheduleRecord | null>(schedule);
   const [dirty, setDirty] = useState(false);
@@ -516,6 +532,17 @@ export function RemindersPage({
         )}
       </section>
 
+      {/* Low-Supply Medication Refill Tracker */}
+      <MedicationRefillTracker
+        headingId="reminders-refill-tracker-heading"
+        patientName={summary.patientName}
+        medications={summary.medications}
+        contacts={contacts}
+        onUpdateSupply={onUpdateMedicationSupply}
+        onAddContact={onAddContact}
+        onPostRefillToChat={onPostRefillToChat}
+      />
+
       {/* Confirmed Summary Gate */}
       {!hasConfirmedSummary || !draft ? (
         <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 space-y-4">
@@ -717,7 +744,7 @@ export function RemindersPage({
                   <button
                     type="button"
                     onClick={handleApplyDefaultPreToAll}
-                    className="min-h-[34px] rounded-md border border-[#BFDBFE] bg-[#EAF2FC] px-2.5 text-xs font-semibold text-[#1652A8] hover:bg-[#D2EFEA] cursor-pointer"
+                    className="min-h-[34px] rounded-md border border-[#BFDBFE] bg-[#EAF2FC] px-2.5 text-xs font-semibold text-[#1652A8] hover:bg-[#D8E7FA] cursor-pointer"
                   >
                     Apply to all
                   </button>
@@ -990,7 +1017,7 @@ export function RemindersPage({
                                     type="button"
                                     onClick={() => onQuickAction(quickAlert, 'taken')}
                                     title="Mark Taken"
-                                    className="inline-flex min-h-[30px] items-center gap-1 rounded bg-[#EAF2FC] px-2 text-xs font-semibold text-[#1652A8] hover:bg-[#D2EFEA] cursor-pointer"
+                                    className="inline-flex min-h-[30px] items-center gap-1 rounded bg-[#EAF2FC] px-2 text-xs font-semibold text-[#1652A8] hover:bg-[#D8E7FA] cursor-pointer"
                                   >
                                     <Check className="h-3 w-3" aria-hidden="true" />
                                     Taken
@@ -999,7 +1026,7 @@ export function RemindersPage({
                                     type="button"
                                     onClick={() => onQuickAction(quickAlert, 'snoozed')}
                                     title="Snooze 10 minutes"
-                                    className="inline-flex min-h-[30px] items-center gap-1 rounded bg-[#EAF2FC] px-2 text-xs font-semibold text-[#1652A8] hover:bg-[#D2EFEA] cursor-pointer"
+                                    className="inline-flex min-h-[30px] items-center gap-1 rounded bg-[#EAF2FC] px-2 text-xs font-semibold text-[#1652A8] hover:bg-[#D8E7FA] cursor-pointer"
                                   >
                                     <AlarmClock className="h-3 w-3" aria-hidden="true" />
                                     Snooze

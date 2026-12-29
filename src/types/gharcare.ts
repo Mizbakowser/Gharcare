@@ -106,6 +106,10 @@ export interface Medication {
   statusLabel: string;
   caution?: string;
   sourceLine?: string;
+  supplyRemaining?: number;
+  lowSupplyThreshold?: number;
+  supplyUnit?: string;
+  refillRequestedAtIso?: string;
 }
 
 export interface DailyTask {

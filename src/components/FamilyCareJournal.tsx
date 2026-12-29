@@ -588,7 +588,7 @@ export function FamilyCareJournal({
                           <div className="flex items-center justify-between gap-2.5">
                             <p
                               className={`text-[11px] font-semibold truncate ${
-                                isMine ? 'text-[#60A5FA]' : 'text-[#1652A8]'
+                                isMine ? 'text-[#5EEAD4]' : 'text-[#1652A8]'
                               }`}
                             >
                               {isMine ? 'You' : note.author}

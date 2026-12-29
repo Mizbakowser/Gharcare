@@ -40,7 +40,7 @@ export function GharCareLogo({
     <span className="inline-flex items-center gap-2.5 min-w-0">
       <span
         aria-hidden="true"
-        className={`inline-flex shrink-0 items-center justify-center shadow-[0_2px_10px_rgba(15,29,50,0.18)] ${iconBoxClass} ${
+        className={`inline-flex shrink-0 items-center justify-center shadow-[0_2px_10px_rgba(22,82,168,0.22)] ${iconBoxClass} ${
           nightMode
             ? 'bg-[#132F47] text-[#F1F8FA] ring-1 ring-[#234B6B]'
             : darkSurface
@@ -48,7 +48,7 @@ export function GharCareLogo({
             : 'bg-[#1652A8] text-[#FFFFFF]'
         }`}
       >
-        {/* Clean flat geometric House + Burnished Gold Care Cross mark */}
+        {/* Clean flat geometric House + Sky Blue Care Cross mark */}
         <svg
           viewBox="0 0 24 24"
           fill="none"

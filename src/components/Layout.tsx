@@ -180,7 +180,7 @@ export function Layout({
     <div
       className={`min-h-screen flex flex-col overflow-x-clip transition-colors duration-200 ${
         nightMode
-          ? 'bg-[#081320] text-[#EBF4F7]'
+          ? 'bg-[#081320] text-[#F1F8FA]'
           : 'bg-[#F5F7FB] text-[#0F172A]'
       }`}
     >
@@ -208,14 +208,14 @@ export function Layout({
             menuOpen ? 'translate-x-0' : '-translate-x-full'
           } ${
             nightMode
-              ? 'border-[#1A3148] bg-[#0B192B] text-[#EBF4F7]'
+              ? 'border-[#1E3750] bg-[#0B192B] text-[#F1F8FA]'
               : 'border-[#1E3352] bg-[#0F1D32] text-[#F8FAFC]'
           }`}
         >
           {/* Drawer Header */}
           <div
             className={`flex h-14 items-center justify-between px-4 border-b ${
-              nightMode ? 'border-[#1A3148]' : 'border-[#1E3352]'
+              nightMode ? 'border-[#1E3750]' : 'border-[#1E3352]'
             }`}
           >
             <button
@@ -233,7 +233,7 @@ export function Layout({
               aria-label="Close navigation menu"
               className={`inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors cursor-pointer ${
                 nightMode
-                  ? 'text-[#A8C0D4] hover:bg-[#132D42] hover:text-white'
+                  ? 'text-[#A8C0D4] hover:bg-[#132942] hover:text-white'
                   : 'text-[#CBD5E1] hover:bg-[#182E4C] hover:text-white'
               }`}
             >
@@ -257,11 +257,11 @@ export function Layout({
                   className={`flex w-full min-h-[42px] items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                     nightMode
                       ? active
-                        ? 'bg-[#132D42] text-[#5EEAD4]'
-                        : 'text-[#A8C0D4] hover:bg-[#10243B] hover:text-[#F1F8FA]'
+                        ? 'bg-[#132942] text-[#5EEAD4]'
+                        : 'text-[#A8C0D4] hover:bg-[#0F2237] hover:text-[#F1F8FA]'
                       : active
-                      ? 'bg-[#1A3357] text-white shadow-[inset_3px_0_0_#60A5FA]'
-                      : 'text-[#CBD5E1] hover:bg-[#162A45] hover:text-white'
+                      ? 'bg-[#182E4C] text-white shadow-[inset_3px_0_0_#5EEAD4]'
+                      : 'text-[#CBD5E1] hover:bg-[#1B3252] hover:text-white'
                   }`}
                 >
                   <Icon
@@ -269,9 +269,9 @@ export function Layout({
                       nightMode
                         ? active
                           ? 'text-[#2DD4BF]'
-                          : 'text-[#7C9BB5]'
+                          : 'text-[#7E99B0]'
                         : active
-                        ? 'text-[#60A5FA]'
+                        ? 'text-[#5EEAD4]'
                         : 'text-[#94A3B8]'
                     }`}
                     strokeWidth={active ? 2.2 : 1.8}
@@ -289,14 +289,14 @@ export function Layout({
                   onClick={handleChatToggle}
                   className={`flex w-full min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                     nightMode
-                      ? 'border-[#25415C] bg-[#132D42] text-[#EBF4F7] hover:bg-[#193B55]'
-                      : 'border-[#2A4870] bg-[#18304F] text-[#F8FAFC] hover:bg-[#1F3B61]'
+                      ? 'border-[#25415C] bg-[#132942] text-[#F1F8FA] hover:bg-[#173350]'
+                      : 'border-[#2A4870] bg-[#182E4C] text-[#F8FAFC] hover:bg-[#1F3B61]'
                   }`}
                 >
                   <span className="flex min-w-0 items-center gap-2.5">
                     <MessageSquareText
                       className={`h-[18px] w-[18px] shrink-0 ${
-                        nightMode ? 'text-[#2DD4BF]' : 'text-[#60A5FA]'
+                        nightMode ? 'text-[#2DD4BF]' : 'text-[#5EEAD4]'
                       }`}
                       strokeWidth={2.1}
                       aria-hidden="true"
@@ -319,7 +319,7 @@ export function Layout({
       <header
         className={`no-print sticky top-0 z-30 border-b ${
           nightMode
-            ? 'border-[#1A3148] bg-[#0B192B]/95 backdrop-blur-md'
+            ? 'border-[#1E3750] bg-[#0B192B]/95 backdrop-blur-md'
             : 'border-[#E2E8F0] bg-[#FFFFFF]/95 backdrop-blur-md'
         }`}
       >
@@ -336,7 +336,7 @@ export function Layout({
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               className={`inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
                 nightMode
-                  ? 'border-[#25415C] bg-[#0F2237] text-[#EBF4F7] hover:bg-[#152E47]'
+                  ? 'border-[#25415C] bg-[#0F2237] text-[#F1F8FA] hover:bg-[#132942]'
                   : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A] hover:bg-[#EDF2F8]'
               }`}
             >
@@ -404,7 +404,7 @@ export function Layout({
                       ? 'bg-[#2DD4BF] text-[#081320]'
                       : 'bg-[#0F1D32] text-white'
                     : nightMode
-                    ? 'border border-[#25415C] bg-[#0F2237] text-[#5EEAD4] hover:bg-[#152E47]'
+                    ? 'border border-[#25415C] bg-[#0F2237] text-[#5EEAD4] hover:bg-[#132942]'
                     : 'bg-[#1652A8] text-white hover:bg-[#103F85]'
                 }`}
               >
@@ -432,10 +432,10 @@ export function Layout({
                 className={`inline-flex min-h-[40px] items-center gap-2 rounded-full border pl-1.5 pr-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                   profileMenuOpen
                     ? nightMode
-                      ? 'border-[#2DD4BF] bg-[#132D42] text-[#EBF4F7]'
+                      ? 'border-[#2DD4BF] bg-[#132942] text-[#F1F8FA]'
                       : 'border-[#1652A8] bg-[#EAF2FC] text-[#1652A8]'
                     : nightMode
-                    ? 'border-[#25415C] bg-[#0F2237] text-[#EBF4F7] hover:bg-[#152E47]'
+                    ? 'border-[#25415C] bg-[#0F2237] text-[#F1F8FA] hover:bg-[#132942]'
                     : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A] hover:border-[#CBD5E1] hover:bg-[#F5F7FB]'
                 }`}
               >
@@ -444,7 +444,7 @@ export function Layout({
                   data-no-translate="true"
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                     nightMode
-                      ? 'bg-[#173652] text-[#5EEAD4]'
+                      ? 'bg-[#173350] text-[#5EEAD4]'
                       : authSignedIn
                       ? 'bg-[#1652A8] text-white'
                       : 'bg-[#EDF2F8] text-[#334155]'
@@ -469,7 +469,7 @@ export function Layout({
                   aria-label="Profile and preferences"
                   className={`absolute right-0 mt-2 w-[280px] max-w-[calc(100vw-2rem)] rounded-2xl border p-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.22)] space-y-4 z-50 ${
                     nightMode
-                      ? 'border-[#25415C] bg-[#0E2036] text-[#EBF4F7]'
+                      ? 'border-[#25415C] bg-[#0B192B] text-[#F1F8FA]'
                       : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]'
                   }`}
                 >
@@ -513,7 +513,7 @@ export function Layout({
                                 onChange={(e) => onSelectPatient(e.target.value)}
                                 className={`w-full min-h-[38px] rounded-lg border px-2.5 py-1 text-xs font-semibold ${
                                   nightMode
-                                    ? 'border-[#274663] bg-[#081320] text-[#EBF4F7]'
+                                    ? 'border-[#25415C] bg-[#081320] text-[#F1F8FA]'
                                     : 'border-[#CBD5E1] bg-[#F5F7FB] text-[#0F172A]'
                                 }`}
                               >
@@ -658,7 +658,7 @@ export function Layout({
                       onClick={() => handleNav('privacy-controls')}
                       className={`flex w-full min-h-[38px] items-center gap-2 rounded-lg px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                         nightMode
-                          ? 'text-[#A8C0D4] hover:bg-[#132D42] hover:text-white'
+                          ? 'text-[#A8C0D4] hover:bg-[#132942] hover:text-white'
                           : 'text-[#334155] hover:bg-[#F5F7FB] hover:text-[#0F172A]'
                       }`}
                     >
@@ -696,7 +696,7 @@ export function Layout({
                         }}
                         className={`flex w-full min-h-[40px] items-center justify-center gap-2 rounded-xl border px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
                           nightMode
-                            ? 'border-[#25415C] bg-[#0F2237] text-[#EBF4F7] hover:bg-[#152E47]'
+                            ? 'border-[#25415C] bg-[#0F2237] text-[#F1F8FA] hover:bg-[#132942]'
                             : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#334155] hover:bg-[#F5F7FB] hover:text-[#0F172A]'
                         }`}
                       >
@@ -838,7 +838,7 @@ export function Layout({
       <footer
         className={`border-t pb-20 md:pb-8 ${
           nightMode
-            ? 'border-[#1A3148] bg-[#0B192B] text-[#C8DCEB]'
+            ? 'border-[#1E3750] bg-[#0B192B] text-[#C8DCEB]'
             : 'border-[#E2E8F0] bg-[#F5F7FB] text-[#334155]'
         }`}
       >
@@ -867,7 +867,7 @@ export function Layout({
           <div
             className={`no-print flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t pt-4 text-xs ${
               nightMode
-                ? 'border-[#1A3148] text-[#9BB4C8]'
+                ? 'border-[#1E3750] text-[#9BB4C8]'
                 : 'border-[#E2E8F0] text-[#64748B]'
             }`}
           >
@@ -933,7 +933,7 @@ export function Layout({
         aria-label="Mobile navigation"
         className={`no-print fixed bottom-0 left-0 right-0 z-40 border-t md:hidden pb-safe shadow-[0_-4px_20px_-8px_rgba(15,23,42,0.1)] ${
           nightMode
-            ? 'border-[#1A3148] bg-[#0B192B]/95 backdrop-blur-md'
+            ? 'border-[#1E3750] bg-[#0B192B]/95 backdrop-blur-md'
             : 'border-[#E2E8F0] bg-[#FFFFFF]/95 backdrop-blur-md'
         }`}
       >
