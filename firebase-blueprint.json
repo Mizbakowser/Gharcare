@@ -1,0 +1,391 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user account profile and immutable role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["patient", "caregiver"] },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 254 },
+        "region": { "type": "string", "enum": ["IN", "EU", "US", "OTHER"] },
+        "dateOfBirth": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "isMinor": { "type": "boolean" },
+        "parentalConsentStatus": { "type": "string", "enum": ["not-required", "pending", "verified"] },
+        "parentName": { "type": "string", "maxLength": 120 },
+        "parentEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "parentalConsentVerifiedAt": { "type": "string", "format": "date-time" },
+        "consentAccepted": { "type": "boolean" },
+        "consentVersion": { "type": "string", "maxLength": 32 },
+        "consentUpdatedAt": { "type": "string", "format": "date-time" },
+        "consentWithdrawnAt": { "type": "string", "format": "date-time" },
+        "trackingDisabled": { "type": "boolean" },
+        "analyticsConsent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "PatientWorkspace": {
+      "title": "PatientWorkspace",
+      "description": "Master patient document holding preferences and checklist state.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "textScale": { "type": "string", "enum": ["standard", "large", "xlarge"] },
+        "activeSummaryId": { "type": "string", "maxLength": 128 },
+        "checkedTaskIds": { "type": "array", "description": "Up to 200 checked day-by-day task IDs." },
+        "checkedShiftIds": { "type": "array", "description": "Up to 50 checked shift item IDs." },
+        "doctorQuestions": { "type": "array", "description": "Up to 30 custom doctor questions." },
+        "lastQuizScore": { "type": "integer" },
+        "lastQuizTotal": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "displayName", "textScale", "activeSummaryId", "checkedTaskIds", "checkedShiftIds", "doctorQuestions", "createdAt", "updatedAt"]
+    },
+    "DischargeSummaryDoc": {
+      "title": "DischargeSummaryDoc",
+      "description": "Patient discharge summary document (sample, pasted text, PDF, or image metadata with optional compressed thumbnail).",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sourceType": { "type": "string", "enum": ["sample", "pasted-text", "pdf", "image"] },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "fileSizeBytes": { "type": "integer", "description": "Original file size in bytes, strictly <= 5242880 (5 MB)." },
+        "mimeType": { "type": "string", "maxLength": 100 },
+        "imagePreviewDataUrl": { "type": "string", "maxLength": 220000 },
+        "isSample": { "type": "boolean" },
+        "patientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ageOrNote": { "type": "string", "maxLength": 160 },
+        "hospitalName": { "type": "string", "maxLength": 160 },
+        "dischargeDate": { "type": "string", "maxLength": 64 },
+        "reasonForStay": { "type": "string", "maxLength": 240 },
+        "plainOverview": { "type": "string", "maxLength": 2000 },
+        "rawText": { "type": "string", "maxLength": 100000 },
+        "medications": { "type": "array", "description": "Up to 40 medication entries." },
+        "dailyTasks": { "type": "array", "description": "Up to 40 daily checklist entries." },
+        "followUps": { "type": "array", "description": "Up to 15 follow-up entries." },
+        "warningSigns": { "type": "array", "description": "Up to 30 warning sign entries." },
+        "glossary": { "type": "array", "description": "Up to 40 glossary entries." },
+        "quizQuestions": { "type": "array", "description": "Up to 20 quiz questions." },
+        "dietAndActivity": { "type": "array", "description": "Up to 25 diet and activity notes." },
+        "restrictions": { "type": "array", "description": "Up to 25 extracted restriction objects with exact sourceLine." },
+        "shiftChecklist": { "type": "array", "description": "Up to 25 caregiver shift items." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "patientId",
+        "createdBy",
+        "sourceType",
+        "fileName",
+        "fileSizeBytes",
+        "mimeType",
+        "imagePreviewDataUrl",
+        "isSample",
+        "patientName",
+        "ageOrNote",
+        "hospitalName",
+        "dischargeDate",
+        "reasonForStay",
+        "plainOverview",
+        "rawText",
+        "medications",
+        "dailyTasks",
+        "followUps",
+        "warningSigns",
+        "glossary",
+        "quizQuestions",
+        "dietAndActivity",
+        "shiftChecklist",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CareNote": {
+      "title": "CareNote",
+      "description": "Timestamped family care chat journal entry or shift handover from patient or linked caregiver.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "authorRole": { "type": "string", "enum": ["patient", "caregiver"] },
+        "entryType": { "type": "string", "enum": ["care-note", "shift-handover"] },
+        "shiftWindow": { "type": "string", "enum": ["Morning", "Afternoon", "Evening", "Night"] },
+        "category": { "type": "string", "enum": ["Shift Handover", "Medicine", "Symptoms", "Meals & Fluids", "Questions"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "handoverSummary": { "type": "string", "maxLength": 500 },
+        "timestampLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "authorId", "authorName", "category", "text", "timestampLabel", "createdAt"]
+    },
+    "CareContact": {
+      "title": "CareContact",
+      "description": "Emergency or clinic phone contact for a patient workspace.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "createdBy", "name", "role", "phone", "notes", "createdAt"]
+    },
+    "LinkedCaregiver": {
+      "title": "LinkedCaregiver",
+      "description": "Master gate membership document granting a caregiver access to a patient workspace.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "caregiverId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "caregiverName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "inviteCode": { "type": "string", "minLength": 8, "maxLength": 8, "pattern": "^[A-Z0-9]{8}$" },
+        "status": { "type": "string", "enum": ["active"] },
+        "linkedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "caregiverId", "caregiverName", "inviteCode", "status", "linkedAt"]
+    },
+    "InviteCode": {
+      "title": "InviteCode",
+      "description": "One-time invite code created by a patient to link a caregiver.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 8, "maxLength": 8, "pattern": "^[A-Z0-9]{8}$" },
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active", "used", "revoked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "usedBy": { "type": "string", "maxLength": 128 },
+        "usedByName": { "type": "string", "maxLength": 120 },
+        "usedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "patientId", "patientName", "status", "createdAt", "expiresAt"]
+    },
+    "CaregiverLink": {
+      "title": "CaregiverLink",
+      "description": "Index document allowing a caregiver to list their linked patients.",
+      "type": "object",
+      "properties": {
+        "caregiverId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "caregiverName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["caregiverId", "patientId", "patientName", "caregiverName", "status", "createdAt"]
+    },
+    "CareAlert": {
+      "title": "CareAlert",
+      "description": "Neutral in-app problem report sent by a patient or linked caregiver with no severity judgment.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportedByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "reportedItem": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "sourceLine": { "type": "string", "maxLength": 600 },
+        "details": { "type": "string", "maxLength": 500 },
+        "acknowledged": { "type": "boolean" },
+        "acknowledgedBy": { "type": "string", "maxLength": 128 },
+        "acknowledgedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "reportedBy", "reportedByName", "reportedItem", "sourceLine", "details", "acknowledged", "createdAt"]
+    },
+    "AskBeforeLeavingItem": {
+      "title": "AskBeforeLeavingItem",
+      "description": "Persistent question requiring doctor clarification, with original source line and explicit doctor-confirmed clarification state.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "summaryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "category": { "type": "string", "enum": ["unanswered-action", "unclear-medicine", "missing-warning-action", "clarification-needed"] },
+        "question": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "sourceLine": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["unresolved", "clarified"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "clarifiedNote": { "type": "string", "maxLength": 400 },
+        "clarifiedBy": { "type": "string", "maxLength": 128 },
+        "clarifiedByName": { "type": "string", "maxLength": 120 },
+        "clarifiedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "summaryId", "category", "question", "sourceLine", "status", "createdBy", "createdByName", "createdAt", "updatedAt"]
+    },
+    "DrillSessionDoc": {
+      "title": "DrillSessionDoc",
+      "description": "Saved 2 AM Drill progress and readiness results scoped to a patient, summary, and signed-in user.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "summaryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "language": { "type": "string", "enum": ["en", "te", "hi"] },
+        "currentIndex": { "type": "integer" },
+        "finished": { "type": "boolean" },
+        "answers": { "type": "array", "description": "Up to 3 answered situation records with source line references." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "summaryId", "userId", "language", "currentIndex", "finished", "answers", "createdAt", "updatedAt"]
+    },
+    "GrievanceRequest": {
+      "title": "GrievanceRequest",
+      "description": "Data protection complaint or DPDP/GDPR/CCPA rights request submitted to the Grievance Officer.",
+      "type": "object",
+      "properties": {
+        "ticketId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 254 },
+        "region": { "type": "string", "enum": ["IN", "EU", "US", "OTHER"] },
+        "category": { "type": "string", "enum": ["data-access", "data-correction", "data-erasure", "consent-withdrawal", "minor-protection", "security-grievance"] },
+        "details": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["submitted", "in-review", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketId", "userId", "fullName", "email", "region", "category", "details", "status", "createdAt"]
+    },
+    "HomeNurseRequest": {
+      "title": "HomeNurseRequest",
+      "description": "Demo home nurse visit request scoped to a patient workspace with explicit consent gating for care-plan details.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nurseId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nurseName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "careType": { "type": "string", "enum": ["wound-dressing", "injections", "elderly-care", "vital-checks"] },
+        "visitDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "visitTime": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "area": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "preferredLanguage": { "type": "string", "enum": ["English", "Telugu", "Hindi"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "shareCarePlanConsent": { "type": "boolean" },
+        "sharedCarePlanSummary": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["Requested", "Accepted", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "patientId",
+        "createdBy",
+        "createdByName",
+        "nurseId",
+        "nurseName",
+        "careType",
+        "visitDate",
+        "visitTime",
+        "area",
+        "preferredLanguage",
+        "notes",
+        "shareCarePlanConsent",
+        "sharedCarePlanSummary",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReminderScheduleDoc": {
+      "title": "ReminderScheduleDoc",
+      "description": "User-configured medicine and follow-up reminders derived strictly from confirmed discharge instructions.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "summaryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "defaultPreReminderMinutes": { "type": "integer", "description": "Default pre-reminder lead time in minutes (1 to 120)." },
+        "soundEnabled": { "type": "boolean" },
+        "medicineReminders": { "type": "array", "description": "Up to 40 confirmed medicine reminder schedules with exact times." },
+        "followUpReminders": { "type": "array", "description": "Up to 15 confirmed follow-up appointment reminders." },
+        "dailyLogs": { "type": "array", "description": "Up to 120 recent Taken, Snoozed, and Skipped reminder logs." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "patientId",
+        "summaryId",
+        "updatedBy",
+        "defaultPreReminderMinutes",
+        "soundEnabled",
+        "medicineReminders",
+        "followUpReminders",
+        "dailyLogs",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile storing role (patient or caregiver) and email."
+    },
+    "/patients/{patientId}": {
+      "schema": { "$ref": "#/entities/PatientWorkspace" },
+      "description": "Patient workspace metadata and daily checklist state."
+    },
+    "/patients/{patientId}/summaries/{summaryId}": {
+      "schema": { "$ref": "#/entities/DischargeSummaryDoc" },
+      "description": "Discharge summaries belonging to the patient (max 5 MB original file metadata)."
+    },
+    "/patients/{patientId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/CareNote" },
+      "description": "Shared caregiver log notes for a patient."
+    },
+    "/patients/{patientId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/CareContact" },
+      "description": "Key clinic and family phone numbers for a patient."
+    },
+    "/patients/{patientId}/caregivers/{caregiverId}": {
+      "schema": { "$ref": "#/entities/LinkedCaregiver" },
+      "description": "Master gate subcollection of active caregivers linked to the patient."
+    },
+    "/patients/{patientId}/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/CareAlert" },
+      "description": "In-app problem reports and alerts shared between patient and linked caregivers."
+    },
+    "/patients/{patientId}/askBeforeLeaving/{itemId}": {
+      "schema": { "$ref": "#/entities/AskBeforeLeavingItem" },
+      "description": "Persistent Ask Before You Leave list of unresolved and doctor-clarified questions with original source lines."
+    },
+    "/patients/{patientId}/drillSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/DrillSessionDoc" },
+      "description": "Saved 2 AM Drill progress and readiness results scoped to a patient and signed-in participant."
+    },
+    "/patients/{patientId}/nurseRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/HomeNurseRequest" },
+      "description": "Demo home nurse requests created by a patient or linked family caregiver with explicit care-plan sharing consent."
+    },
+    "/patients/{patientId}/reminders/{reminderDocId}": {
+      "schema": { "$ref": "#/entities/ReminderScheduleDoc" },
+      "description": "Confirmed medicine and follow-up reminder schedules and action logs scoped to a patient workspace."
+    },
+    "/invites/{code}": {
+      "schema": { "$ref": "#/entities/InviteCode" },
+      "description": "One-time 8-character invite codes issued by patients."
+    },
+    "/caregiverLinks/{linkId}": {
+      "schema": { "$ref": "#/entities/CaregiverLink" },
+      "description": "Lookup index enabling caregivers to list linked patients securely."
+    },
+    "/grievanceRequests/{ticketId}": {
+      "schema": { "$ref": "#/entities/GrievanceRequest" },
+      "description": "Private Grievance Officer and Data Protection complaints submitted by authenticated users."
+    }
+  }
+}

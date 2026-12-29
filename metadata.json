@@ -1,0 +1,6 @@
+{
+  "name": "GharCare",
+  "description": "Plain-language guide to hospital discharge instructions with a daily care plan, understanding quiz, and family caregiver tools. Explains a doctor's instructions without diagnosing or changing treatment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

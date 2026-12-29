@@ -1,0 +1,330 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Telugu", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #F7F3EC;
+  --color-sheet: #FFFDF9;
+  --color-surface-subtle: #EFEAE0;
+  --color-ink: #142320;
+  --color-ink-secondary: #3D524C;
+  --color-ink-muted: #61756F;
+  --color-hairline: #E2D9C8;
+  --color-border-strong: #CFC4AE;
+  --color-midnight: #09141C;
+  --color-forest: #112A26;
+  --color-teal: #145C52;
+  --color-teal-hover: #0E473F;
+  --color-teal-soft: #E6F1ED;
+  --color-spruce: #145C52;
+  --color-spruce-soft: #E6F1ED;
+  --color-gold: #E5B567;
+  --color-ochre: #9A6316;
+  --color-ochre-soft: #FBF2E1;
+  --color-coral: #C83E37;
+  --color-coral-hover: #A82F29;
+  --color-coral-soft: #FDF0EE;
+}
+
+html.text-scale-standard {
+  font-size: 16.5px;
+}
+
+html.text-scale-large {
+  font-size: 18px;
+}
+
+html.text-scale-xlarge {
+  font-size: 19.5px;
+}
+
+@media (max-width: 639px) {
+  html.text-scale-standard {
+    font-size: 15.5px;
+  }
+  html.text-scale-large {
+    font-size: 16.5px;
+  }
+  html.text-scale-xlarge {
+    font-size: 18px;
+  }
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+:focus-visible {
+  outline: 2.5px solid #145C52;
+  outline-offset: 2px;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes slidePillNudge {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateX(3px);
+    opacity: 1;
+  }
+}
+
+.slide-pill-chevrons {
+  animation: slidePillNudge 2.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-pill-chevrons {
+    animation: none;
+  }
+}
+
+/* Deep Botanical Obsidian Dark Mode (triggered by html.dark-mode toggle) */
+html.dark-mode {
+  color-scheme: dark;
+  --color-canvas: #0A1514;
+  --color-sheet: #112220;
+  --color-surface-subtle: #182E2B;
+  --color-ink: #F3EFE6;
+  --color-ink-secondary: #BDD0C9;
+  --color-ink-muted: #8DA79F;
+  --color-hairline: #223C38;
+  --color-border-strong: #32534D;
+  --color-teal: #4AD2BA;
+  --color-teal-hover: #39B9A2;
+  --color-teal-soft: #13342E;
+  --color-ochre: #EAB96B;
+  --color-ochre-soft: #292112;
+  --color-coral: #F5807A;
+  --color-coral-soft: #2C1617;
+}
+
+html.dark-mode body {
+  background-color: #0A1514;
+  color: #F3EFE6;
+}
+
+html.dark-mode :focus-visible {
+  outline-color: #4AD2BA;
+}
+
+/* Canvas & Card Surfaces */
+html.dark-mode .bg-\[\#F7F3EC\],
+html.dark-mode .bg-\[\#F9FCFB\],
+html.dark-mode .bg-\[\#F1F3F0\],
+html.dark-mode .bg-\[\#F1F5F9\],
+html.dark-mode .bg-\[\#F8FAFF\] {
+  background-color: #0A1514;
+}
+html.dark-mode .bg-\[\#FFFDF9\],
+html.dark-mode .bg-\[\#FAFBFA\],
+html.dark-mode .bg-\[\#FFFBF2\] {
+  background-color: #112220;
+}
+html.dark-mode .bg-\[\#FFFDF9\]\/95 {
+  background-color: rgba(15, 30, 28, 0.95);
+}
+html.dark-mode .bg-\[\#EFEAE0\],
+html.dark-mode .bg-\[\#EFE9DC\],
+html.dark-mode .bg-\[\#EBF0FC\] {
+  background-color: #182E2B;
+}
+html.dark-mode .bg-\[\#E6F1ED\],
+html.dark-mode .bg-\[\#EAF6EF\],
+html.dark-mode .bg-\[\#ECFDF5\],
+html.dark-mode .bg-\[\#D5EEEB\],
+html.dark-mode .bg-\[\#D2EFEA\],
+html.dark-mode .bg-\[\#D5E7E1\] {
+  background-color: #13342E;
+}
+html.dark-mode .bg-\[\#E6F1ED\]\/60 {
+  background-color: rgba(19, 52, 46, 0.65);
+}
+html.dark-mode .bg-\[\#FBF2E1\],
+html.dark-mode .bg-\[\#FEF7E8\],
+html.dark-mode .bg-\[\#FEF7E7\],
+html.dark-mode .bg-\[\#FDF4E3\],
+html.dark-mode .bg-\[\#FDECC8\] {
+  background-color: #292112;
+}
+html.dark-mode .bg-\[\#FDF0EE\],
+html.dark-mode .bg-\[\#FEE2E2\] {
+  background-color: #2C1617;
+}
+html.dark-mode .bg-\[\#142320\] {
+  background-color: #1B423B;
+}
+html.dark-mode .bg-\[\#112A26\] {
+  background-color: #0E2320;
+}
+html.dark-mode .bg-\[\#145C52\] {
+  background-color: #186F63;
+}
+html.dark-mode .bg-\[\#9A6316\] {
+  background-color: #B4741B;
+}
+html.dark-mode .bg-\[\#E2D9C8\] {
+  background-color: #223C38;
+}
+
+/* Borders & Dividers */
+html.dark-mode .border-\[\#E2D9C8\],
+html.dark-mode .border-\[\#DDD3C0\],
+html.dark-mode .border-\[\#EBE3D4\],
+html.dark-mode .border-\[\#EFEAE0\],
+html.dark-mode .border-\[\#D8CEBC\] {
+  border-color: #223C38;
+}
+html.dark-mode .border-\[\#CFC4AE\],
+html.dark-mode .border-\[\#B9AE9A\] {
+  border-color: #32534D;
+}
+html.dark-mode .border-\[\#BCD8D0\],
+html.dark-mode .border-\[\#B8DFD4\],
+html.dark-mode .border-\[\#BFE3D0\] {
+  border-color: #27574E;
+}
+html.dark-mode .border-\[\#145C52\] {
+  border-color: #2E9B88;
+}
+html.dark-mode .border-\[\#E8D1A7\],
+html.dark-mode .border-\[\#F3D8A8\] {
+  border-color: #5C4724;
+}
+html.dark-mode .border-\[\#F0C4C0\],
+html.dark-mode .border-\[\#F1C4C0\],
+html.dark-mode .border-\[\#E6B8B5\] {
+  border-color: #683232;
+}
+html.dark-mode .divide-\[\#EFEAE0\] > :not(:last-child) {
+  border-color: #1E3632;
+}
+
+/* Typography & Accent Inks */
+html.dark-mode .text-\[\#142320\],
+html.dark-mode .text-\[\#27403B\] {
+  color: #F3EFE6;
+}
+html.dark-mode .text-\[\#3D524C\] {
+  color: #BDD0C9;
+}
+html.dark-mode .text-\[\#61756F\] {
+  color: #8DA79F;
+}
+html.dark-mode .text-\[\#145C52\],
+html.dark-mode .text-\[\#0A5A54\] {
+  color: #4AD2BA;
+}
+html.dark-mode .text-\[\#9A6316\],
+html.dark-mode .text-\[\#92400E\],
+html.dark-mode .text-\[\#78350F\],
+html.dark-mode .text-\[\#6B3F0B\] {
+  color: #EAB96B;
+}
+html.dark-mode .text-\[\#C83E37\],
+html.dark-mode .text-\[\#A62C26\] {
+  color: #F5807A;
+}
+
+/* Interactive Hover States */
+html.dark-mode .hover\:bg-\[\#F7F3EC\]:hover,
+html.dark-mode .hover\:bg-\[\#EFEAE0\]:hover {
+  background-color: #1B332F;
+}
+html.dark-mode .hover\:bg-\[\#E6F1ED\]:hover,
+html.dark-mode .hover\:bg-\[\#D2EFEA\]:hover,
+html.dark-mode .hover\:bg-\[\#D5E7E1\]:hover {
+  background-color: #19423A;
+}
+html.dark-mode .hover\:bg-\[\#0E473F\]:hover {
+  background-color: #1E8577;
+}
+html.dark-mode .hover\:bg-\[\#FDF0EE\]:hover,
+html.dark-mode .hover\:bg-\[\#FFF8F7\]:hover,
+html.dark-mode .hover\:bg-\[\#FEE2E2\]:hover {
+  background-color: #3A1D1E;
+}
+html.dark-mode .hover\:text-\[\#142320\]:hover {
+  color: #FAF7F1;
+}
+html.dark-mode .hover\:text-\[\#145C52\]:hover {
+  color: #4AD2BA;
+}
+html.dark-mode .focus\:bg-\[\#FFFDF9\]:focus {
+  background-color: #162B28;
+}
+html.dark-mode .hover\:border-\[\#142320\]:hover {
+  border-color: #8DA79F;
+}
+html.dark-mode .hover\:border-\[\#145C52\]:hover,
+html.dark-mode .group:hover .group-hover\:border-\[\#145C52\] {
+  border-color: #4AD2BA;
+}
+
+/* Native form inputs & selects in dark mode */
+html.dark-mode input,
+html.dark-mode select,
+html.dark-mode textarea {
+  color-scheme: dark;
+}
+
+@media print {
+  header,
+  nav,
+  aside,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-show {
+    display: block !important;
+  }
+
+  html,
+  body {
+    font-size: 13px !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-border {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+}
