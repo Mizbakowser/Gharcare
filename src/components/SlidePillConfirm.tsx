@@ -134,14 +134,14 @@ export function SlidePillConfirm({
       <div
         role="status"
         aria-live="polite"
-        className={`relative flex w-full items-center justify-between gap-2 rounded-full border border-[#145C52] bg-[#145C52] px-4 text-[#FFFDF9] shadow-[0_6px_18px_-8px_rgba(16,42,38,0.45)] transition-colors duration-200 ${
+        className={`relative flex w-full items-center justify-between gap-2 rounded-full border border-[#0D9488] bg-[#0D9488] px-4 text-[#FFFFFF] shadow-[0_6px_18px_-8px_rgba(13,148,136,0.45)] transition-colors duration-200 ${
           compact ? 'min-h-[48px]' : 'min-h-[58px]'
         }`}
       >
         <div className="flex min-w-0 items-center gap-2.5">
           <span
             aria-hidden="true"
-            className={`flex shrink-0 items-center justify-center rounded-full bg-[#E5B567] text-[#112A26] ${
+            className={`flex shrink-0 items-center justify-center rounded-full bg-[#FFFFFF] text-[#0D9488] ${
               compact ? 'h-7 w-7' : 'h-9 w-9'
             }`}
           >
@@ -156,7 +156,7 @@ export function SlidePillConfirm({
           <button
             type="button"
             onClick={onUndo}
-            className="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-full border border-[#2F7C70] bg-[#1B6B60] px-3 text-xs font-semibold text-[#FFFDF9] transition-colors hover:bg-[#0E473F] cursor-pointer"
+            className="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-full border border-white/30 bg-white/15 px-3 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-white/25 cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Undo
@@ -182,14 +182,14 @@ export function SlidePillConfirm({
       aria-valuetext={progress >= CONFIRM_THRESHOLD ? 'Release to mark taken' : label}
       aria-disabled={disabled}
       onKeyDown={handleKeyDown}
-      className={`relative select-none touch-none overflow-hidden rounded-full border border-[#D8CEBC] bg-[#EFE9DC] shadow-inner transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#145C52] ${
+      className={`relative select-none touch-none overflow-hidden rounded-full border border-[#DCE4EE] bg-[#EDF2F8] shadow-inner transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1652A8] ${
         compact ? 'h-[48px]' : 'h-[58px]'
       } ${disabled ? 'opacity-60 pointer-events-none' : ''}`}
     >
       {/* Progressive Emerald Fill Behind the Pill */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-y-0 left-0 rounded-full bg-[#145C52] ${
+        className={`pointer-events-none absolute inset-y-0 left-0 rounded-full bg-[#1652A8] ${
           isDragging ? '' : 'transition-[width] duration-300 ease-out'
         }`}
         style={{
@@ -205,13 +205,13 @@ export function SlidePillConfirm({
         style={{ opacity: labelOpacity }}
       >
         <span
-          className={`truncate font-semibold tracking-tight text-[#27403B] ${
+          className={`truncate font-semibold tracking-tight text-[#1E293B] ${
             compact ? 'text-xs sm:text-sm' : 'text-sm sm:text-[15px]'
           }`}
         >
           {label}
         </span>
-        <span className="inline-flex items-center text-[#9A6316] shrink-0 slide-pill-chevrons">
+        <span className="inline-flex items-center text-[#B45309] shrink-0 slide-pill-chevrons">
           <ChevronRight className="h-4 w-4 -mr-2 opacity-45" strokeWidth={2.4} />
           <ChevronRight className="h-4 w-4 -mr-2 opacity-75" strokeWidth={2.4} />
           <ChevronRight className="h-4 w-4" strokeWidth={2.4} />
@@ -222,7 +222,7 @@ export function SlidePillConfirm({
       {progress >= CONFIRM_THRESHOLD && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center justify-center pr-16 pl-5 text-sm font-semibold text-[#FFFDF9]"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center pr-16 pl-5 text-sm font-semibold text-[#FFFFFF]"
         >
           Release to confirm
         </div>
@@ -234,9 +234,9 @@ export function SlidePillConfirm({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
-        className={`absolute top-1.5 left-1.5 flex items-center justify-center rounded-full bg-[#145C52] text-[#FFFDF9] shadow-[0_4px_14px_rgba(17,42,38,0.28)] ring-1 ring-[#1F7065] cursor-grab active:cursor-grabbing ${
+        className={`absolute top-1.5 left-1.5 flex items-center justify-center rounded-full bg-[#1652A8] text-[#FFFFFF] shadow-[0_4px_14px_rgba(17,42,38,0.28)] ring-1 ring-[#2563EB] cursor-grab active:cursor-grabbing ${
           compact ? 'h-[36px] w-[60px]' : 'h-[46px] w-[72px]'
-        } ${isDragging ? 'scale-[1.02]' : 'transition-transform duration-300 ease-out hover:bg-[#0E473F]'}`}
+        } ${isDragging ? 'scale-[1.02]' : 'transition-transform duration-300 ease-out hover:bg-[#103F85]'}`}
         style={{
           transform: `translate3d(${thumbX}px, 0, 0)`,
         }}
@@ -244,16 +244,16 @@ export function SlidePillConfirm({
         {/* Two-tone capsule accent split */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-1/2 rounded-r-full bg-[#1B6D61]/60 border-l border-[#2B8275]/50"
+          className="pointer-events-none absolute inset-y-0 right-0 w-1/2 rounded-r-full bg-[#1D5BB8]/60 border-l border-[#3B82F6]/50"
         />
         <span className="relative z-10 flex items-center gap-1">
           <Pill
-            className={`text-[#E5B567] ${compact ? 'h-4 w-4' : 'h-[18px] w-[18px]'}`}
+            className={`text-[#60A5FA] ${compact ? 'h-4 w-4' : 'h-[18px] w-[18px]'}`}
             strokeWidth={2.3}
             aria-hidden="true"
           />
           <ChevronRight
-            className={`text-[#FFFDF9]/90 ${compact ? 'h-3.5 w-3.5' : 'h-4 w-4'}`}
+            className={`text-[#FFFFFF]/90 ${compact ? 'h-3.5 w-3.5' : 'h-4 w-4'}`}
             strokeWidth={2.5}
             aria-hidden="true"
           />

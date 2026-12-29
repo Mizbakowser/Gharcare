@@ -367,7 +367,7 @@ export default function App() {
     saveToStorage('gharcare_theme', theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#0A1514' : '#112A26');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#0A1514' : '#0F1D32');
     }
   }, [theme]);
 
@@ -2045,12 +2045,20 @@ export default function App() {
       onAcknowledgeAlert={handleAcknowledgeAlert}
       onOpenCookieSettings={() => setCookieSettingsOpen(true)}
       unreadChatCount={unreadChatCount}
+      chatDrawerOpen={chatDrawerOpen}
       onOpenChatDrawer={handleOpenChatDrawer}
+      onToggleChatDrawer={() => {
+        if (chatDrawerOpen) {
+          setChatDrawerOpen(false);
+        } else {
+          handleOpenChatDrawer();
+        }
+      }}
     >
       {userProfile && userProfile.consentAccepted === false && currentPage !== 'privacy-controls' && (
         <div
           role="status"
-          className="no-print mb-5 flex flex-col gap-3 rounded-xl border border-[#E8D1A7] bg-[#FBF2E1] p-4 text-sm text-[#6B3F0B] sm:flex-row sm:items-center sm:justify-between"
+          className="no-print mb-5 flex flex-col gap-3 rounded-xl border border-[#FDE68A] bg-[#FEF7E6] p-4 text-sm text-[#6B3F0B] sm:flex-row sm:items-center sm:justify-between"
         >
           <span>
             Your data processing consent is currently withdrawn and non-essential tracking is disabled. You can export your data, restore consent, or permanently erase your account anytime.
@@ -2058,7 +2066,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => navigate('privacy-controls')}
-            className="inline-flex min-h-[38px] shrink-0 items-center justify-center rounded-lg bg-[#145C52] px-3.5 text-xs font-semibold text-white hover:bg-[#0E473F] transition-colors cursor-pointer"
+            className="inline-flex min-h-[38px] shrink-0 items-center justify-center rounded-lg bg-[#1652A8] px-3.5 text-xs font-semibold text-white hover:bg-[#103F85] transition-colors cursor-pointer"
           >
             Open Privacy &amp; Data Controls
           </button>

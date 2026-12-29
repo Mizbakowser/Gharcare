@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   AlarmClock,
   Bell,
@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   Stethoscope,
   Sun,
+  User,
   Users,
   Utensils,
   X,
@@ -27,7 +28,7 @@ import {
   type TextScale,
   type UserProfile,
 } from '../types/gharcare';
-import { LANGUAGE_OPTIONS, type AppLanguage } from '../utils/i18n';
+import { type AppLanguage } from '../utils/i18n';
 import { DisclaimerBanner } from './DisclaimerBanner';
 import { GharCareLogo } from './GharCareLogo';
 import { PageVoiceBar } from './PageVoiceBar';
@@ -52,16 +53,28 @@ interface LayoutProps {
   onAcknowledgeAlert?: (alertId: string) => Promise<void>;
   onOpenCookieSettings?: () => void;
   unreadChatCount?: number;
+  chatDrawerOpen?: boolean;
   onOpenChatDrawer?: () => void;
+  onToggleChatDrawer?: () => void;
   children: ReactNode;
 }
 
-const SIDEBAR_PRIMARY_NAV: Array<{
+const TOP_BAR_NAV: Array<{
+  id: PageId;
+  label: string;
+}> = [
+  { id: 'home', label: 'Dashboard' },
+  { id: 'care-plan', label: 'Care Plan' },
+  { id: 'food-guide', label: 'Food Guide' },
+  { id: 'reminders', label: 'Reminders' },
+];
+
+const DRAWER_PRIMARY_NAV: Array<{
   id: PageId;
   label: string;
   Icon: typeof Home;
 }> = [
-  { id: 'home', label: 'Home', Icon: Home },
+  { id: 'home', label: 'Dashboard', Icon: Home },
   { id: 'care-plan', label: 'Care Plan', Icon: ClipboardCheck },
   { id: 'food-guide', label: 'Food Guide', Icon: Utensils },
   { id: 'reminders', label: 'Reminders', Icon: AlarmClock },
@@ -72,7 +85,7 @@ const SIDEBAR_PRIMARY_NAV: Array<{
   { id: 'about', label: 'About', Icon: Info },
 ];
 
-const MOBILE_BOTTOM_NAV: Array<{
+const MOBILE_BOTTOM_PAGES: Array<{
   id: PageId;
   label: string;
   Icon: typeof Home;
@@ -81,9 +94,14 @@ const MOBILE_BOTTOM_NAV: Array<{
   { id: 'care-plan', label: 'Plan', Icon: ClipboardCheck },
   { id: 'food-guide', label: 'Food', Icon: Utensils },
   { id: 'reminders', label: 'Remind', Icon: AlarmClock },
-  { id: 'drill', label: 'Drill', Icon: Moon },
-  { id: 'caregiver', label: 'Care', Icon: Users },
 ];
+
+function getProfileInitials(name?: string): string {
+  if (!name?.trim()) return '';
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 1).toUpperCase();
+  return `${parts[0][0] ?? ''}${parts[parts.length - 1][0] ?? ''}`.toUpperCase();
+}
 
 export function Layout({
   currentPage,
@@ -105,989 +123,862 @@ export function Layout({
   onAcknowledgeAlert,
   onOpenCookieSettings,
   unreadChatCount = 0,
+  chatDrawerOpen = false,
   onOpenChatDrawer,
+  onToggleChatDrawer,
   children,
 }: LayoutProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const pageContentRef = useRef<HTMLDivElement | null>(null);
+  const profileContainerRef = useRef<HTMLDivElement | null>(null);
 
   const nightMode = currentPage === 'drill';
   const isDark = !nightMode && theme === 'dark';
   const unacknowledgedAlerts = alerts.filter((a) => !a.acknowledged);
   const latestAlert = unacknowledgedAlerts[0];
+  const profileInitials = authSignedIn
+    ? getProfileInitials(userProfile?.displayName)
+    : '';
+
+  useEffect(() => {
+    if (!menuOpen && !profileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        setProfileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen, profileMenuOpen]);
+
+  useEffect(() => {
+    if (!profileMenuOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        profileContainerRef.current &&
+        !profileContainerRef.current.contains(e.target as Node)
+      ) {
+        setProfileMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [profileMenuOpen]);
 
   const handleNav = (page: PageId) => {
-    setMobileMenuOpen(false);
+    setMenuOpen(false);
+    setProfileMenuOpen(false);
+    if (chatDrawerOpen && onToggleChatDrawer) {
+      onToggleChatDrawer();
+    }
     onNavigate(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleChatToggle = () => {
+    setMenuOpen(false);
+    setProfileMenuOpen(false);
+    if (onToggleChatDrawer) {
+      onToggleChatDrawer();
+    } else if (onOpenChatDrawer) {
+      onOpenChatDrawer();
+    }
+  };
+
   return (
     <div
-      className={`min-h-screen flex flex-col lg:flex-row overflow-x-clip transition-colors duration-200 ${
+      className={`min-h-screen flex flex-col overflow-x-clip transition-colors duration-200 ${
         nightMode
           ? 'bg-[#081320] text-[#EBF4F7]'
-          : 'bg-[#F7F3EC] text-[#142320]'
+          : 'bg-[#F5F7FB] text-[#0F172A]'
       }`}
     >
-      {/* Desktop Left Sidebar (lg+) */}
-      <aside
-        aria-label="Primary navigation"
-        className={`no-print hidden lg:flex lg:w-[264px] lg:shrink-0 lg:flex-col lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto border-r ${
-          nightMode
-            ? 'border-[#1A3148] bg-[#0B192B] text-[#EBF4F7]'
-            : 'border-[#1F443E] bg-[#112A26] text-[#FAF7F1]'
+      {/* Clean Slide-Over Navigation Drawer (closed by default; pure navigation links only) */}
+      <div
+        className={`no-print fixed inset-0 z-50 transition-opacity duration-200 ${
+          menuOpen
+            ? 'pointer-events-auto opacity-100'
+            : 'pointer-events-none opacity-0'
         }`}
+        aria-hidden={!menuOpen}
       >
+        {/* Backdrop */}
         <div
-          className={`flex h-16 items-center px-5 border-b ${
-            nightMode ? 'border-[#1A3148]' : 'border-[#1F443E]'
+          onClick={() => setMenuOpen(false)}
+          className="absolute inset-0 bg-[#09111E]/50 backdrop-blur-[2px]"
+        />
+
+        {/* Slide-Over Menu Panel */}
+        <aside
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+          className={`relative flex h-full w-[268px] max-w-[84vw] flex-col border-r shadow-2xl transition-transform duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            menuOpen ? 'translate-x-0' : '-translate-x-full'
+          } ${
+            nightMode
+              ? 'border-[#1A3148] bg-[#0B192B] text-[#EBF4F7]'
+              : 'border-[#1E3352] bg-[#0F1D32] text-[#F8FAFC]'
           }`}
         >
-          <button
-            type="button"
-            onClick={() => handleNav('home')}
-            className="min-h-[44px] flex items-center text-left cursor-pointer"
-          >
-            <GharCareLogo nightMode={nightMode} darkSurface={!nightMode} size="md" />
-          </button>
-        </div>
-
-        <nav aria-label="Workspace pages" className="flex-1 px-3 py-4 space-y-1">
-          {SIDEBAR_PRIMARY_NAV.map(({ id, label, Icon }) => {
-            const active = currentPage === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => handleNav(id)}
-                aria-current={active ? 'page' : undefined}
-                className={`flex w-full min-h-[42px] items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors cursor-pointer ${
-                  nightMode
-                    ? active
-                      ? 'bg-[#132D42] text-[#5EEAD4]'
-                      : 'text-[#A8C0D4] hover:bg-[#10243B] hover:text-[#F1F8FA]'
-                    : active
-                    ? 'bg-[#1C423B] text-[#FFFDF9] shadow-[inset_3px_0_0_#E5B567]'
-                    : 'text-[#B4C9C3] hover:bg-[#173631] hover:text-[#FFFDF9]'
-                }`}
-              >
-                <Icon
-                  className={`h-[18px] w-[18px] shrink-0 ${
-                    nightMode
-                      ? active
-                        ? 'text-[#2DD4BF]'
-                        : 'text-[#7C9BB5]'
-                      : active
-                      ? 'text-[#E5B567]'
-                      : 'text-[#7FA399]'
-                  }`}
-                  strokeWidth={active ? 2.2 : 1.8}
-                  aria-hidden="true"
-                />
-                <span className="truncate">{label}</span>
-              </button>
-            );
-          })}
-
-          {onOpenChatDrawer && (
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={onOpenChatDrawer}
-                className={`flex w-full min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold transition-colors cursor-pointer ${
-                  nightMode
-                    ? 'border-[#25415C] bg-[#132D42] text-[#EBF4F7] hover:bg-[#193B55]'
-                    : 'border-[#2C5B53] bg-[#1A3E38] text-[#FAF7F1] hover:bg-[#224F47]'
-                }`}
-              >
-                <span className="flex min-w-0 items-center gap-2.5">
-                  <MessageSquareText
-                    className={`h-[18px] w-[18px] shrink-0 ${
-                      nightMode ? 'text-[#2DD4BF]' : 'text-[#E5B567]'
-                    }`}
-                    strokeWidth={2.1}
-                    aria-hidden="true"
-                  />
-                  <span className="truncate">Family Chat</span>
-                </span>
-                {unreadChatCount > 0 && (
-                  <span className="inline-flex min-w-[20px] h-5 items-center justify-center rounded-full bg-[#C83E37] px-1.5 font-mono text-[11px] font-bold text-white tabular-nums">
-                    {unreadChatCount > 9 ? '9+' : unreadChatCount}
-                  </span>
-                )}
-              </button>
-            </div>
-          )}
-        </nav>
-
-        {/* Sidebar Footer Utilities */}
-        <div
-          className={`p-4 space-y-3 border-t ${
-            nightMode ? 'border-[#1A3148]' : 'border-[#1F443E]'
-          }`}
-        >
-          {authSignedIn && userProfile && (
-            <div
-              className={`rounded-xl border p-3 space-y-2 ${
-                nightMode
-                  ? 'border-[#1E3750] bg-[#0F2237]'
-                  : 'border-[#234C45] bg-[#163530]'
-              }`}
-            >
-              <div className="min-w-0">
-                <p className="text-sm font-semibold truncate text-[#FAF7F1]">
-                  {userProfile.displayName}
-                </p>
-                <p
-                  className={`text-xs font-medium ${
-                    nightMode ? 'text-[#5EEAD4]' : 'text-[#E5B567]'
-                  }`}
-                >
-                  {userProfile.role === 'patient' ? 'Patient account' : 'Caregiver account'}
-                </p>
-              </div>
-              {userProfile.role === 'caregiver' && linkedPatients.length > 0 && (
-                <div>
-                  <label htmlFor="sidebar-patient-select" className="sr-only">
-                    Select linked patient
-                  </label>
-                  <select
-                    id="sidebar-patient-select"
-                    value={activePatientId ?? ''}
-                    onChange={(e) => onSelectPatient(e.target.value)}
-                    className={`w-full min-h-[36px] rounded-lg border px-2 py-1 text-xs font-semibold ${
-                      nightMode
-                        ? 'border-[#274663] bg-[#081320] text-[#EBF4F7]'
-                        : 'border-[#2C5B53] bg-[#0E231F] text-[#FAF7F1]'
-                    }`}
-                  >
-                    {linkedPatients.map((link) => (
-                      <option key={link.patientId} value={link.patientId}>
-                        Viewing: {link.patientName}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-            </div>
-          )}
-
-          <div>
-            <p
-              className={`mb-1.5 text-xs font-medium ${
-                nightMode ? 'text-[#8BA6BD]' : 'text-[#9CB5AE]'
-              }`}
-            >
-              Language
-            </p>
-            <div
-              role="group"
-              aria-label="Sidebar language"
-              className={`grid grid-cols-3 gap-1 rounded-lg border p-1 ${
-                nightMode
-                  ? 'border-[#1E3750] bg-[#081320]'
-                  : 'border-[#234C45] bg-[#0C201C]'
-              }`}
-            >
-              {LANGUAGE_OPTIONS.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => onChangeLanguage(opt.id)}
-                  aria-pressed={language === opt.id}
-                  lang={opt.id}
-                  className={`min-h-[34px] rounded-md px-1 text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                    language === opt.id
-                      ? nightMode
-                        ? 'bg-[#2DD4BF] text-[#081320]'
-                        : 'bg-[#E5B567] text-[#112A26]'
-                      : nightMode
-                      ? 'text-[#A8C0D4] hover:text-white'
-                      : 'text-[#B4C9C3] hover:text-[#FFFDF9]'
-                  }`}
-                >
-                  {opt.nativeLabel}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <p
-              className={`mb-1.5 text-xs font-medium ${
-                nightMode ? 'text-[#8BA6BD]' : 'text-[#9CB5AE]'
-              }`}
-            >
-              Appearance
-            </p>
-            <div
-              role="group"
-              aria-label="Color theme"
-              className={`grid grid-cols-2 gap-1 rounded-lg border p-1 ${
-                nightMode
-                  ? 'border-[#1E3750] bg-[#081320]'
-                  : 'border-[#234C45] bg-[#0C201C]'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => {
-                  if (theme !== 'light') onToggleTheme();
-                }}
-                aria-pressed={theme === 'light'}
-                className={`inline-flex min-h-[34px] items-center justify-center gap-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
-                  theme === 'light'
-                    ? nightMode
-                      ? 'bg-[#2DD4BF] text-[#081320]'
-                      : 'bg-[#E5B567] text-[#112A26]'
-                    : nightMode
-                    ? 'text-[#A8C0D4] hover:text-white'
-                    : 'text-[#B4C9C3] hover:text-[#FFFDF9]'
-                }`}
-              >
-                <Sun className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Light
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  if (theme !== 'dark') onToggleTheme();
-                }}
-                aria-pressed={theme === 'dark'}
-                className={`inline-flex min-h-[34px] items-center justify-center gap-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
-                  theme === 'dark'
-                    ? nightMode
-                      ? 'bg-[#2DD4BF] text-[#081320]'
-                      : 'bg-[#E5B567] text-[#112A26]'
-                    : nightMode
-                    ? 'text-[#A8C0D4] hover:text-white'
-                    : 'text-[#B4C9C3] hover:text-[#FFFDF9]'
-                }`}
-              >
-                <Moon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Dark
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <p
-              className={`mb-1.5 text-xs font-medium ${
-                nightMode ? 'text-[#8BA6BD]' : 'text-[#9CB5AE]'
-              }`}
-            >
-              Text size
-            </p>
-            <div
-              role="group"
-              aria-label="Text size"
-              className={`grid grid-cols-3 gap-1 rounded-lg border p-1 ${
-                nightMode
-                  ? 'border-[#1E3750] bg-[#081320]'
-                  : 'border-[#234C45] bg-[#0C201C]'
-              }`}
-            >
-              {(
-                [
-                  { id: 'standard', label: 'A' },
-                  { id: 'large', label: 'A+' },
-                  { id: 'xlarge', label: 'A++' },
-                ] as Array<{ id: TextScale; label: string }>
-              ).map((option) => (
-                <button
-                  key={option.id}
-                  type="button"
-                  onClick={() => onChangeTextScale(option.id)}
-                  aria-pressed={textScale === option.id}
-                  aria-label={`Text size ${option.id}`}
-                  className={`min-h-[34px] rounded-md text-xs font-semibold transition-colors cursor-pointer ${
-                    textScale === option.id
-                      ? nightMode
-                        ? 'bg-[#2DD4BF] text-[#081320]'
-                        : 'bg-[#E5B567] text-[#112A26]'
-                      : nightMode
-                      ? 'text-[#A8C0D4] hover:text-white'
-                      : 'text-[#B4C9C3] hover:text-[#FFFDF9]'
-                  }`}
-                >
-                  {option.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => handleNav('privacy-controls')}
-            className={`flex w-full min-h-[38px] items-center gap-2 rounded-lg px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
-              nightMode
-                ? 'text-[#A8C0D4] hover:bg-[#10243B] hover:text-white'
-                : 'text-[#B4C9C3] hover:bg-[#173631] hover:text-[#FFFDF9]'
+          {/* Drawer Header */}
+          <div
+            className={`flex h-14 items-center justify-between px-4 border-b ${
+              nightMode ? 'border-[#1A3148]' : 'border-[#1E3352]'
             }`}
           >
-            <ShieldCheck
-              className={`h-4 w-4 shrink-0 ${
-                nightMode ? 'text-[#2DD4BF]' : 'text-[#E5B567]'
-              }`}
-              aria-hidden="true"
-            />
-            <span className="truncate">Privacy &amp; Data Controls</span>
-          </button>
-
-          {!authSignedIn ? (
-            <button
-              type="button"
-              onClick={onSignIn}
-              className={`flex w-full min-h-[42px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors cursor-pointer ${
-                nightMode
-                  ? 'bg-[#2DD4BF] text-[#081320] hover:bg-[#5EEAD4]'
-                  : 'bg-[#E5B567] text-[#112A26] hover:bg-[#EDC37D]'
-              }`}
-            >
-              <LogIn className="h-4 w-4 shrink-0" aria-hidden="true" />
-              Sign in
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={onSignOut}
-              className={`flex w-full min-h-[40px] items-center justify-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition-colors cursor-pointer ${
-                nightMode
-                  ? 'border-[#25415C] bg-[#0F2237] text-[#EBF4F7] hover:bg-[#152E47]'
-                  : 'border-[#28534B] bg-[#163530] text-[#FAF7F1] hover:bg-[#1D433C]'
-              }`}
-            >
-              <LogOut
-                className={`h-4 w-4 shrink-0 ${
-                  nightMode ? 'text-[#2DD4BF]' : 'text-[#E5B567]'
-                }`}
-                aria-hidden="true"
-              />
-              Sign out
-            </button>
-          )}
-        </div>
-      </aside>
-
-      {/* Right Column: Mobile Header + Disclaimer + Main + Footer */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        {/* Compact Mobile / Tablet Top Header (< lg) */}
-        <header
-          className={`no-print sticky top-0 z-30 border-b lg:hidden ${
-            nightMode
-              ? 'border-[#1A3148] bg-[#0B192B]/95 backdrop-blur-md'
-              : 'border-[#E2D9C8] bg-[#FFFDF9]/95 backdrop-blur-md'
-          }`}
-        >
-          <div className="flex h-14 items-center justify-between gap-2 px-4">
             <button
               type="button"
               onClick={() => handleNav('home')}
-              className="min-h-[44px] flex items-center text-left cursor-pointer"
+              className="min-h-[40px] flex items-center text-left cursor-pointer"
             >
-              <GharCareLogo nightMode={nightMode} darkSurface={isDark} size="sm" />
+              <GharCareLogo nightMode={nightMode} darkSurface={!nightMode} size="sm" />
             </button>
 
-            <div className="flex items-center gap-1.5 shrink-0">
-              {onOpenChatDrawer && (
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close navigation menu"
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors cursor-pointer ${
+                nightMode
+                  ? 'text-[#A8C0D4] hover:bg-[#132D42] hover:text-white'
+                  : 'text-[#CBD5E1] hover:bg-[#182E4C] hover:text-white'
+              }`}
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+
+          {/* Pure Navigation Links */}
+          <nav
+            aria-label="All workspace pages"
+            className="flex-1 overflow-y-auto px-3 py-4 space-y-1"
+          >
+            {DRAWER_PRIMARY_NAV.map(({ id, label, Icon }) => {
+              const active = currentPage === id && !chatDrawerOpen;
+              return (
                 <button
+                  key={id}
                   type="button"
-                  onClick={onOpenChatDrawer}
-                  aria-label={
-                    unreadChatCount > 0
-                      ? `Open Family Care Chat (${unreadChatCount} unread)`
-                      : 'Open Family Care Chat'
-                  }
-                  className={`relative inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  onClick={() => handleNav(id)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`flex w-full min-h-[42px] items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                     nightMode
-                      ? 'border-[#25415C] bg-[#0F2237] text-[#2DD4BF]'
-                      : 'border-[#145C52] bg-[#E6F1ED] text-[#145C52] hover:bg-[#D5E7E1]'
+                      ? active
+                        ? 'bg-[#132D42] text-[#5EEAD4]'
+                        : 'text-[#A8C0D4] hover:bg-[#10243B] hover:text-[#F1F8FA]'
+                      : active
+                      ? 'bg-[#1A3357] text-white shadow-[inset_3px_0_0_#60A5FA]'
+                      : 'text-[#CBD5E1] hover:bg-[#162A45] hover:text-white'
                   }`}
                 >
-                  <MessageSquareText className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />
-                  <span className="hidden xs:inline sm:inline">Chat</span>
+                  <Icon
+                    className={`h-[18px] w-[18px] shrink-0 ${
+                      nightMode
+                        ? active
+                          ? 'text-[#2DD4BF]'
+                          : 'text-[#7C9BB5]'
+                        : active
+                        ? 'text-[#60A5FA]'
+                        : 'text-[#94A3B8]'
+                    }`}
+                    strokeWidth={active ? 2.2 : 1.8}
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">{label}</span>
+                </button>
+              );
+            })}
+
+            {(onToggleChatDrawer || onOpenChatDrawer) && (
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={handleChatToggle}
+                  className={`flex w-full min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+                    nightMode
+                      ? 'border-[#25415C] bg-[#132D42] text-[#EBF4F7] hover:bg-[#193B55]'
+                      : 'border-[#2A4870] bg-[#18304F] text-[#F8FAFC] hover:bg-[#1F3B61]'
+                  }`}
+                >
+                  <span className="flex min-w-0 items-center gap-2.5">
+                    <MessageSquareText
+                      className={`h-[18px] w-[18px] shrink-0 ${
+                        nightMode ? 'text-[#2DD4BF]' : 'text-[#60A5FA]'
+                      }`}
+                      strokeWidth={2.1}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">Family Chat</span>
+                  </span>
                   {unreadChatCount > 0 && (
-                    <span className="inline-flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-[#C83E37] px-1 font-mono text-[10px] font-bold text-white tabular-nums">
+                    <span className="inline-flex min-w-[20px] h-5 items-center justify-center rounded-full bg-[#DC2626] px-1.5 font-mono text-[11px] font-bold text-white tabular-nums">
                       {unreadChatCount > 9 ? '9+' : unreadChatCount}
                     </span>
                   )}
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-                aria-pressed={theme === 'dark'}
-                className={`inline-flex min-h-[42px] min-w-[42px] items-center justify-center rounded-lg border transition-colors cursor-pointer ${
-                  nightMode
-                    ? 'border-[#25415C] bg-[#0F2237] text-[#2DD4BF]'
-                    : 'border-[#E2D9C8] bg-[#FFFDF9] text-[#145C52] hover:bg-[#EFEAE0]'
-                }`}
-              >
-                {theme === 'dark' ? (
-                  <Sun className="h-[18px] w-[18px] text-[#E5B567]" aria-hidden="true" />
-                ) : (
-                  <Moon className="h-[18px] w-[18px]" aria-hidden="true" />
-                )}
-              </button>
-              {!authSignedIn && (
-                <button
-                  type="button"
-                  onClick={onSignIn}
-                  className={`inline-flex min-h-[38px] items-center justify-center rounded-lg px-3 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                    nightMode
-                      ? 'bg-[#2DD4BF] text-[#081320]'
-                      : 'bg-[#145C52] text-[#FFFDF9] hover:bg-[#0E473F]'
-                  }`}
-                >
-                  Sign in
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
-                aria-expanded={mobileMenuOpen}
-                aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border transition-colors cursor-pointer ${
-                  nightMode
-                    ? 'border-[#25415C] bg-[#0F2237] text-[#EBF4F7]'
-                    : 'border-[#E2D9C8] bg-[#FFFDF9] text-[#142320]'
-                }`}
-              >
-                {mobileMenuOpen ? (
-                  <X className="h-5 w-5" aria-hidden="true" />
-                ) : (
-                  <Menu className="h-5 w-5" aria-hidden="true" />
-                )}
-              </button>
-            </div>
-          </div>
-
-          {/* Mobile Menu Drawer */}
-          {mobileMenuOpen && (
-            <div
-              className={`border-t px-4 py-4 space-y-4 max-h-[calc(100vh-3.5rem-62px)] overflow-y-auto ${
-                nightMode
-                  ? 'border-[#1A3148] bg-[#0B192B]'
-                  : 'border-[#E2D9C8] bg-[#FFFDF9]'
-              }`}
-            >
-              <nav aria-label="All pages" className="grid grid-cols-1 gap-1">
-                {SIDEBAR_PRIMARY_NAV.map(({ id, label, Icon }) => {
-                  const active = currentPage === id;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => handleNav(id)}
-                      aria-current={active ? 'page' : undefined}
-                      className={`flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 text-sm font-semibold transition-colors cursor-pointer ${
-                        nightMode
-                          ? active
-                            ? 'bg-[#132D42] text-[#5EEAD4]'
-                            : 'text-[#C2D6E6]'
-                          : active
-                          ? 'bg-[#E6F1ED] text-[#145C52]'
-                          : 'text-[#142320]'
-                      }`}
-                    >
-                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span>{label}</span>
-                    </button>
-                  );
-                })}
-              </nav>
-
-              <div
-                className={`border-t pt-3 space-y-3 ${
-                  nightMode ? 'border-[#1A3148]' : 'border-[#E2D9C8]'
-                }`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span
-                    className={`text-xs font-medium ${
-                      nightMode ? 'text-[#8BA6BD]' : 'text-[#61756F]'
-                    }`}
-                  >
-                    Language
-                  </span>
-                  <div
-                    role="group"
-                    aria-label="Mobile language"
-                    className={`inline-flex items-center gap-1 rounded-lg border p-1 ${
-                      nightMode
-                        ? 'border-[#1E3750] bg-[#081320]'
-                        : 'border-[#E2D9C8] bg-[#F7F3EC]'
-                    }`}
-                  >
-                    {LANGUAGE_OPTIONS.map((opt) => (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => onChangeLanguage(opt.id)}
-                        aria-pressed={language === opt.id}
-                        lang={opt.id}
-                        className={`min-h-[34px] rounded-md px-2.5 text-xs font-semibold cursor-pointer ${
-                          language === opt.id
-                            ? nightMode
-                              ? 'bg-[#2DD4BF] text-[#081320]'
-                              : 'bg-[#145C52] text-[#FFFDF9]'
-                            : nightMode
-                            ? 'text-[#A8C0D4]'
-                            : 'text-[#3D524C]'
-                        }`}
-                      >
-                        {opt.nativeLabel}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span
-                    className={`text-xs font-medium ${
-                      nightMode ? 'text-[#8BA6BD]' : 'text-[#61756F]'
-                    }`}
-                  >
-                    Appearance
-                  </span>
-                  <div
-                    role="group"
-                    aria-label="Mobile color theme"
-                    className={`inline-flex items-center gap-1 rounded-lg border p-1 ${
-                      nightMode
-                        ? 'border-[#1E3750] bg-[#081320]'
-                        : 'border-[#E2D9C8] bg-[#F7F3EC]'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (theme !== 'light') onToggleTheme();
-                      }}
-                      aria-pressed={theme === 'light'}
-                      className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold cursor-pointer ${
-                        theme === 'light'
-                          ? nightMode
-                            ? 'bg-[#2DD4BF] text-[#081320]'
-                            : 'bg-[#145C52] text-[#FFFDF9]'
-                          : nightMode
-                          ? 'text-[#A8C0D4]'
-                          : 'text-[#3D524C]'
-                      }`}
-                    >
-                      <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-                      Light
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (theme !== 'dark') onToggleTheme();
-                      }}
-                      aria-pressed={theme === 'dark'}
-                      className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold cursor-pointer ${
-                        theme === 'dark'
-                          ? nightMode
-                            ? 'bg-[#2DD4BF] text-[#081320]'
-                            : 'bg-[#145C52] text-[#FFFDF9]'
-                          : nightMode
-                          ? 'text-[#A8C0D4]'
-                          : 'text-[#3D524C]'
-                      }`}
-                    >
-                      <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                      Dark
-                    </button>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span
-                    className={`text-xs font-medium ${
-                      nightMode ? 'text-[#8BA6BD]' : 'text-[#61756F]'
-                    }`}
-                  >
-                    Text size
-                  </span>
-                  <div
-                    role="group"
-                    aria-label="Mobile text size"
-                    className={`inline-flex items-center gap-1 rounded-lg border p-1 ${
-                      nightMode
-                        ? 'border-[#1E3750] bg-[#081320]'
-                        : 'border-[#E2D9C8] bg-[#F7F3EC]'
-                    }`}
-                  >
-                    {(
-                      [
-                        { id: 'standard', label: 'Standard' },
-                        { id: 'large', label: 'Large' },
-                        { id: 'xlarge', label: 'XL' },
-                      ] as Array<{ id: TextScale; label: string }>
-                    ).map((opt) => (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => onChangeTextScale(opt.id)}
-                        aria-pressed={textScale === opt.id}
-                        className={`min-h-[34px] rounded-md px-2.5 text-xs font-semibold cursor-pointer ${
-                          textScale === opt.id
-                            ? nightMode
-                              ? 'bg-[#2DD4BF] text-[#081320]'
-                              : 'bg-[#145C52] text-[#FFFDF9]'
-                            : nightMode
-                            ? 'text-[#A8C0D4]'
-                            : 'text-[#3D524C]'
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleNav('privacy-controls')}
-                    className={`inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold cursor-pointer ${
-                      nightMode
-                        ? 'border-[#25415C] bg-[#0F2237] text-[#EBF4F7]'
-                        : 'border-[#E2D9C8] bg-[#F7F3EC] text-[#142320]'
-                    }`}
-                  >
-                    <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    Privacy &amp; Data
-                  </button>
-                  {authSignedIn && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        onSignOut();
-                      }}
-                      className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold cursor-pointer ${
-                        nightMode
-                          ? 'border-[#25415C] bg-[#0F2237] text-[#EBF4F7]'
-                          : 'border-[#CFC4AE] bg-[#FFFDF9] text-[#142320]'
-                      }`}
-                    >
-                      <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      Sign out
-                    </button>
-                  )}
-                </div>
               </div>
-            </div>
-          )}
-        </header>
-
-        {/* Global Disclaimer Strip */}
-        <DisclaimerBanner nightMode={nightMode} />
-
-        {/* Main Content Area */}
-        <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 pt-5 pb-32 sm:px-7 sm:pt-7 lg:px-10 lg:pb-20">
-          {/* Universal Language Selector & Read Aloud Bar on Every Page */}
-          <PageVoiceBar
-            language={language}
-            onChangeLanguage={onChangeLanguage}
-            contentRef={pageContentRef}
-            resetKey={currentPage}
-            nightMode={nightMode}
-          />
-
-          {/* Compact Mobile Signed-In Caregiver Patient Selector (< lg) */}
-          {authSignedIn && userProfile && (
-            <div
-              className={`no-print mb-5 flex flex-wrap items-center justify-between gap-2 border-b pb-3 text-sm lg:hidden ${
-                nightMode
-                  ? 'border-[#1A3148] text-[#A8C0D4]'
-                  : 'border-[#E2D9C8] text-[#3D524C]'
-              }`}
-            >
-              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                <strong
-                  className={`font-semibold truncate ${
-                    nightMode ? 'text-[#F1F8FA]' : 'text-[#142320]'
-                  }`}
-                >
-                  {userProfile.displayName}
-                </strong>
-                <span aria-hidden="true">·</span>
-                <span
-                  className={`font-medium ${
-                    nightMode ? 'text-[#5EEAD4]' : 'text-[#145C52]'
-                  }`}
-                >
-                  {userProfile.role === 'patient' ? 'Patient' : 'Caregiver'}
-                </span>
-              </div>
-
-              {userProfile.role === 'caregiver' && linkedPatients.length > 0 && (
-                <div className="w-full sm:w-auto">
-                  <label htmlFor="mobile-patient-select" className="sr-only">
-                    Select linked patient
-                  </label>
-                  <select
-                    id="mobile-patient-select"
-                    value={activePatientId ?? ''}
-                    onChange={(e) => onSelectPatient(e.target.value)}
-                    className={`w-full sm:w-auto min-h-[38px] rounded-md border px-2.5 py-1 text-sm font-semibold ${
-                      nightMode
-                        ? 'border-[#25415C] bg-[#0F2237] text-[#EBF4F7]'
-                        : 'border-[#CFC4AE] bg-[#FFFDF9] text-[#142320]'
-                    }`}
-                  >
-                    {linkedPatients.map((link) => (
-                      <option key={link.patientId} value={link.patientId}>
-                        Viewing: {link.patientName}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Unacknowledged Caregiver Problem Alert (Urgent — Coral Crimson accent) */}
-          {authSignedIn && latestAlert && (
-            <div
-              role="status"
-              className={`no-print mb-6 rounded-xl border p-4 sm:p-5 ${
-                nightMode
-                  ? 'border-[#7A2F2C] bg-[#241317] text-[#FDECEC]'
-                  : 'border-[#F0C4C0] bg-[#FDF0EE] text-[#142320]'
-              }`}
-            >
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div className="flex min-w-0 items-start gap-3">
-                  <Bell
-                    className={`mt-0.5 h-5 w-5 shrink-0 ${
-                      nightMode ? 'text-[#F06A66]' : 'text-[#C83E37]'
-                    }`}
-                    strokeWidth={2}
-                    aria-hidden="true"
-                  />
-                  <div className="min-w-0 space-y-1">
-                    <p
-                      className={`text-xs font-semibold break-words ${
-                        nightMode ? 'text-[#F6B4B1]' : 'text-[#A62C26]'
-                      }`}
-                    >
-                      Urgent in-app alert
-                      {unacknowledgedAlerts.length > 1
-                        ? ` (${unacknowledgedAlerts.length} unseen)`
-                        : ''}{' '}
-                      · Reported by {latestAlert.reportedByName}
-                    </p>
-                    <p lang="en" className="text-base font-bold break-words">
-                      {latestAlert.reportedItem}
-                    </p>
-                    {latestAlert.sourceLine && (
-                      <p
-                        lang="en"
-                        className={`text-xs break-words ${
-                          nightMode ? 'text-[#D6B8B7]' : 'text-[#61756F]'
-                        }`}
-                      >
-                        Source line: &ldquo;{latestAlert.sourceLine}&rdquo;
-                      </p>
-                    )}
-                    {latestAlert.details && (
-                      <p
-                        className={`text-sm break-words ${
-                          nightMode ? 'text-[#F2D5D4]' : 'text-[#3D524C]'
-                        }`}
-                      >
-                        {latestAlert.details}
-                      </p>
-                    )}
-                    <p className="pt-0.5 text-sm font-semibold">
-                      Please contact the doctor, or call 108 in an emergency.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  <a
-                    href="tel:108"
-                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#C83E37] px-3.5 text-sm font-semibold text-white hover:bg-[#A82F29] whitespace-nowrap transition-colors"
-                  >
-                    <PhoneCall className="h-4 w-4" aria-hidden="true" />
-                    Call 108
-                  </a>
-                  {currentPage !== 'caregiver' && (
-                    <button
-                      type="button"
-                      onClick={() => handleNav('caregiver')}
-                      className={`inline-flex min-h-[42px] items-center rounded-lg border px-3.5 text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors ${
-                        nightMode
-                          ? 'border-[#543235] bg-[#191014] text-[#FDECEC] hover:bg-[#2B191E]'
-                          : 'border-[#E6B8B5] bg-[#FFFDF9] text-[#142320] hover:bg-[#FFF8F7]'
-                      }`}
-                    >
-                      View alerts
-                    </button>
-                  )}
-                  {onAcknowledgeAlert && (
-                    <button
-                      type="button"
-                      onClick={() => void onAcknowledgeAlert(latestAlert.id)}
-                      className={`inline-flex min-h-[42px] items-center rounded-lg border px-3.5 text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors ${
-                        nightMode
-                          ? 'border-[#543235] bg-[#191014] text-[#FDECEC] hover:bg-[#2B191E]'
-                          : 'border-[#E6B8B5] bg-[#FFFDF9] text-[#142320] hover:bg-[#FFF8F7]'
-                      }`}
-                    >
-                      Mark as seen
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
-
-          <div ref={pageContentRef} data-page-content="true">
-            {children}
-          </div>
-        </main>
-
-        {/* Clean Warm Porcelain Footer */}
-        <footer
-          className={`border-t pb-20 lg:pb-8 ${
-            nightMode
-              ? 'border-[#1A3148] bg-[#0B192B] text-[#C8DCEB]'
-              : 'border-[#E2D9C8] bg-[#FFFDF9] text-[#3D524C]'
-          }`}
-        >
-          <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:px-8 space-y-5">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <div className="max-w-xl space-y-1">
-                <p
-                  className={`font-display text-base font-semibold ${
-                    nightMode ? 'text-[#F1F8FA]' : 'text-[#142320]'
-                  }`}
-                >
-                  GharCare
-                </p>
-                <p className="text-sm font-medium">{MANDATORY_DISCLAIMER}</p>
-                <p
-                  className={`text-xs ${
-                    nightMode ? 'text-[#8BA6BD]' : 'text-[#61756F]'
-                  }`}
-                >
-                  Always confirm medication doses and warning signs with your doctor or licensed pharmacist.
-                </p>
-              </div>
-            </div>
-
-            <div
-              className={`no-print flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t pt-4 text-xs ${
-                nightMode
-                  ? 'border-[#1A3148] text-[#9BB4C8]'
-                  : 'border-[#E2D9C8] text-[#61756F]'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => handleNav('privacy')}
-                className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
-              >
-                Privacy Policy
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('terms')}
-                className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
-              >
-                Terms of Service
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('refund-policy')}
-                className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
-              >
-                Refund Policy
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('cookie-policy')}
-                className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
-              >
-                Cookie Policy
-              </button>
-              {onOpenCookieSettings && (
-                <button
-                  type="button"
-                  onClick={onOpenCookieSettings}
-                  className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
-                >
-                  Cookie Settings
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => handleNav('privacy-controls')}
-                className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
-              >
-                Privacy &amp; Data Controls
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('grievance')}
-                className={`min-h-[34px] font-semibold hover:underline whitespace-nowrap cursor-pointer ${
-                  nightMode ? 'text-[#5EEAD4]' : 'text-[#145C52]'
-                }`}
-              >
-                Grievance Officer / Data Protection Contact
-              </button>
-            </div>
-          </div>
-        </footer>
+            )}
+          </nav>
+        </aside>
       </div>
 
-      {/* Phone & Tablet Bottom Navigation (< lg) — 6 balanced tabs including Food Guide */}
-      <nav
-        aria-label="Mobile navigation"
-        className={`no-print fixed bottom-0 left-0 right-0 z-40 border-t lg:hidden pb-safe shadow-[0_-4px_20px_-8px_rgba(17,42,38,0.12)] ${
+      {/* Unified Clean Top Bar */}
+      <header
+        className={`no-print sticky top-0 z-30 border-b ${
           nightMode
             ? 'border-[#1A3148] bg-[#0B192B]/95 backdrop-blur-md'
-            : 'border-[#E2D9C8] bg-[#FFFDF9]/95 backdrop-blur-md'
+            : 'border-[#E2E8F0] bg-[#FFFFFF]/95 backdrop-blur-md'
         }`}
       >
-        <div className="grid grid-cols-6 h-[62px] items-center">
-          {MOBILE_BOTTOM_NAV.map(({ id, label, Icon }) => {
+        <div className="mx-auto flex h-14 max-w-[1080px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-12">
+          {/* Zone 1: 3-Dashes Menu Trigger + Brand */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setProfileMenuOpen(false);
+                setMenuOpen((prev) => !prev);
+              }}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className={`inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
+                nightMode
+                  ? 'border-[#25415C] bg-[#0F2237] text-[#EBF4F7] hover:bg-[#152E47]'
+                  : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A] hover:bg-[#EDF2F8]'
+              }`}
+            >
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleNav('home')}
+              className="min-h-[40px] flex items-center text-left cursor-pointer"
+            >
+              <GharCareLogo nightMode={nightMode} darkSurface={isDark} size="sm" />
+            </button>
+          </div>
+
+          {/* Zone 2: Clean 1-Click Laptop Navigation */}
+          <nav
+            aria-label="Primary quick links"
+            className="hidden md:flex items-center gap-6"
+          >
+            {TOP_BAR_NAV.map((item) => {
+              const active = currentPage === item.id && !chatDrawerOpen;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleNav(item.id)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative inline-flex h-14 items-center text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    nightMode
+                      ? active
+                        ? 'text-[#5EEAD4]'
+                        : 'text-[#A8C0D4] hover:text-white'
+                      : active
+                      ? 'text-[#1652A8]'
+                      : 'text-[#64748B] hover:text-[#0F172A]'
+                  }`}
+                >
+                  {item.label}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-0 bottom-0 h-[2px] rounded-full ${
+                        nightMode ? 'bg-[#2DD4BF]' : 'bg-[#1652A8]'
+                      }`}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: Chat (Laptop) + Profile Menu (Account, Theme, Text Size, Privacy, Sign In/Out) */}
+          <div className="flex items-center gap-2 shrink-0">
+            {(onToggleChatDrawer || onOpenChatDrawer) && (
+              <button
+                type="button"
+                onClick={handleChatToggle}
+                aria-pressed={chatDrawerOpen}
+                aria-label={
+                  unreadChatCount > 0
+                    ? `Family Care Chat (${unreadChatCount} unread)`
+                    : 'Family Care Chat'
+                }
+                className={`hidden md:inline-flex min-h-[38px] items-center justify-center gap-2 rounded-lg px-3.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  chatDrawerOpen
+                    ? nightMode
+                      ? 'bg-[#2DD4BF] text-[#081320]'
+                      : 'bg-[#0F1D32] text-white'
+                    : nightMode
+                    ? 'border border-[#25415C] bg-[#0F2237] text-[#5EEAD4] hover:bg-[#152E47]'
+                    : 'bg-[#1652A8] text-white hover:bg-[#103F85]'
+                }`}
+              >
+                <MessageSquareText className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Chat</span>
+                {unreadChatCount > 0 && (
+                  <span className="inline-flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-[#DC2626] px-1 font-mono text-[10px] font-bold text-white tabular-nums">
+                    {unreadChatCount > 9 ? '9+' : unreadChatCount}
+                  </span>
+                )}
+              </button>
+            )}
+
+            {/* Profile Menu Trigger & Popover */}
+            <div ref={profileContainerRef} className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setProfileMenuOpen((prev) => !prev);
+                }}
+                aria-expanded={profileMenuOpen}
+                aria-haspopup="menu"
+                aria-label="Open profile and settings"
+                className={`inline-flex min-h-[40px] items-center gap-2 rounded-full border pl-1.5 pr-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  profileMenuOpen
+                    ? nightMode
+                      ? 'border-[#2DD4BF] bg-[#132D42] text-[#EBF4F7]'
+                      : 'border-[#1652A8] bg-[#EAF2FC] text-[#1652A8]'
+                    : nightMode
+                    ? 'border-[#25415C] bg-[#0F2237] text-[#EBF4F7] hover:bg-[#152E47]'
+                    : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A] hover:border-[#CBD5E1] hover:bg-[#F5F7FB]'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                    nightMode
+                      ? 'bg-[#173652] text-[#5EEAD4]'
+                      : authSignedIn
+                      ? 'bg-[#1652A8] text-white'
+                      : 'bg-[#EDF2F8] text-[#334155]'
+                  }`}
+                >
+                  {profileInitials ? (
+                    profileInitials
+                  ) : (
+                    <User className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </span>
+                <span className="hidden sm:inline max-w-[100px] truncate">
+                  {authSignedIn && userProfile?.displayName
+                    ? userProfile.displayName.split(/\s+/)[0]
+                    : 'Profile'}
+                </span>
+              </button>
+
+              {profileMenuOpen && (
+                <div
+                  role="menu"
+                  aria-label="Profile and preferences"
+                  className={`absolute right-0 mt-2 w-[280px] max-w-[calc(100vw-2rem)] rounded-2xl border p-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.22)] space-y-4 z-50 ${
+                    nightMode
+                      ? 'border-[#25415C] bg-[#0E2036] text-[#EBF4F7]'
+                      : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]'
+                  }`}
+                >
+                  {/* Account Summary & Linked Patient Selector */}
+                  <div
+                    className={`border-b pb-3.5 space-y-2.5 ${
+                      nightMode ? 'border-[#1E3750]' : 'border-[#EDF2F8]'
+                    }`}
+                  >
+                    {authSignedIn && userProfile ? (
+                      <>
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold truncate">
+                            {userProfile.displayName}
+                          </p>
+                          <p
+                            className={`text-xs font-medium ${
+                              nightMode ? 'text-[#5EEAD4]' : 'text-[#1652A8]'
+                            }`}
+                          >
+                            {userProfile.role === 'patient'
+                              ? 'Patient account'
+                              : 'Caregiver account'}
+                          </p>
+                        </div>
+
+                        {userProfile.role === 'caregiver' &&
+                          linkedPatients.length > 0 && (
+                            <div>
+                              <label
+                                htmlFor="profile-patient-select"
+                                className={`mb-1 block text-[11px] font-semibold ${
+                                  nightMode ? 'text-[#8BA6BD]' : 'text-[#64748B]'
+                                }`}
+                              >
+                                Viewing patient
+                              </label>
+                              <select
+                                id="profile-patient-select"
+                                value={activePatientId ?? ''}
+                                onChange={(e) => onSelectPatient(e.target.value)}
+                                className={`w-full min-h-[38px] rounded-lg border px-2.5 py-1 text-xs font-semibold ${
+                                  nightMode
+                                    ? 'border-[#274663] bg-[#081320] text-[#EBF4F7]'
+                                    : 'border-[#CBD5E1] bg-[#F5F7FB] text-[#0F172A]'
+                                }`}
+                              >
+                                {linkedPatients.map((link) => (
+                                  <option key={link.patientId} value={link.patientId}>
+                                    {link.patientName}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                          )}
+                      </>
+                    ) : (
+                      <div className="space-y-1">
+                        <p className="text-sm font-semibold">Guest Mode</p>
+                        <p
+                          className={`text-xs ${
+                            nightMode ? 'text-[#8BA6BD]' : 'text-[#64748B]'
+                          }`}
+                        >
+                          Sign in to save your Care Plan and sync with family.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Appearance: Light / Dark */}
+                  <div className="space-y-1.5">
+                    <p
+                      className={`text-xs font-medium ${
+                        nightMode ? 'text-[#8BA6BD]' : 'text-[#64748B]'
+                      }`}
+                    >
+                      Appearance
+                    </p>
+                    <div
+                      role="group"
+                      aria-label="Color theme"
+                      className={`grid grid-cols-2 gap-1 rounded-xl border p-1 ${
+                        nightMode
+                          ? 'border-[#1E3750] bg-[#081320]'
+                          : 'border-[#E2E8F0] bg-[#F5F7FB]'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (theme !== 'light') onToggleTheme();
+                        }}
+                        aria-pressed={theme === 'light'}
+                        className={`inline-flex min-h-[34px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                          theme === 'light'
+                            ? nightMode
+                              ? 'bg-[#2DD4BF] text-[#081320]'
+                              : 'bg-[#1652A8] text-white'
+                            : nightMode
+                            ? 'text-[#A8C0D4] hover:text-white'
+                            : 'text-[#334155] hover:text-[#0F172A]'
+                        }`}
+                      >
+                        <Sun className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        Light
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (theme !== 'dark') onToggleTheme();
+                        }}
+                        aria-pressed={theme === 'dark'}
+                        className={`inline-flex min-h-[34px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                          theme === 'dark'
+                            ? nightMode
+                              ? 'bg-[#2DD4BF] text-[#081320]'
+                              : 'bg-[#1652A8] text-white'
+                            : nightMode
+                            ? 'text-[#A8C0D4] hover:text-white'
+                            : 'text-[#334155] hover:text-[#0F172A]'
+                        }`}
+                      >
+                        <Moon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        Dark
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Text Size: A / A+ / A++ */}
+                  <div className="space-y-1.5">
+                    <p
+                      className={`text-xs font-medium ${
+                        nightMode ? 'text-[#8BA6BD]' : 'text-[#64748B]'
+                      }`}
+                    >
+                      Text size
+                    </p>
+                    <div
+                      role="group"
+                      aria-label="Text size"
+                      className={`grid grid-cols-3 gap-1 rounded-xl border p-1 ${
+                        nightMode
+                          ? 'border-[#1E3750] bg-[#081320]'
+                          : 'border-[#E2E8F0] bg-[#F5F7FB]'
+                      }`}
+                    >
+                      {(
+                        [
+                          { id: 'standard', label: 'A' },
+                          { id: 'large', label: 'A+' },
+                          { id: 'xlarge', label: 'A++' },
+                        ] as Array<{ id: TextScale; label: string }>
+                      ).map((option) => (
+                        <button
+                          key={option.id}
+                          type="button"
+                          onClick={() => onChangeTextScale(option.id)}
+                          aria-pressed={textScale === option.id}
+                          aria-label={`Text size ${option.id}`}
+                          className={`min-h-[34px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                            textScale === option.id
+                              ? nightMode
+                                ? 'bg-[#2DD4BF] text-[#081320]'
+                                : 'bg-[#1652A8] text-white'
+                              : nightMode
+                              ? 'text-[#A8C0D4] hover:text-white'
+                              : 'text-[#334155] hover:text-[#0F172A]'
+                          }`}
+                        >
+                          {option.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Privacy & Account Actions */}
+                  <div
+                    className={`border-t pt-3 space-y-2 ${
+                      nightMode ? 'border-[#1E3750]' : 'border-[#EDF2F8]'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => handleNav('privacy-controls')}
+                      className={`flex w-full min-h-[38px] items-center gap-2 rounded-lg px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                        nightMode
+                          ? 'text-[#A8C0D4] hover:bg-[#132D42] hover:text-white'
+                          : 'text-[#334155] hover:bg-[#F5F7FB] hover:text-[#0F172A]'
+                      }`}
+                    >
+                      <ShieldCheck
+                        className={`h-4 w-4 shrink-0 ${
+                          nightMode ? 'text-[#2DD4BF]' : 'text-[#1652A8]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">Privacy &amp; Data Controls</span>
+                    </button>
+
+                    {!authSignedIn ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setProfileMenuOpen(false);
+                          onSignIn();
+                        }}
+                        className={`flex w-full min-h-[40px] items-center justify-center gap-2 rounded-xl px-4 text-xs font-semibold transition-colors cursor-pointer ${
+                          nightMode
+                            ? 'bg-[#2DD4BF] text-[#081320] hover:bg-[#5EEAD4]'
+                            : 'bg-[#1652A8] text-white hover:bg-[#103F85]'
+                        }`}
+                      >
+                        <LogIn className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        Sign in
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setProfileMenuOpen(false);
+                          onSignOut();
+                        }}
+                        className={`flex w-full min-h-[40px] items-center justify-center gap-2 rounded-xl border px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
+                          nightMode
+                            ? 'border-[#25415C] bg-[#0F2237] text-[#EBF4F7] hover:bg-[#152E47]'
+                            : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#334155] hover:bg-[#F5F7FB] hover:text-[#0F172A]'
+                        }`}
+                      >
+                        <LogOut
+                          className={`h-4 w-4 shrink-0 ${
+                            nightMode ? 'text-[#2DD4BF]' : 'text-[#64748B]'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        Sign out
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Quiet Global Medical Disclaimer Strip */}
+      <DisclaimerBanner nightMode={nightMode} />
+
+      {/* Main Centered Content Area */}
+      <main className="mx-auto w-full max-w-[1080px] flex-1 px-4 pt-5 pb-28 sm:px-8 sm:pt-7 lg:px-12 lg:pb-20">
+        {/* Universal Language Selector & Read Aloud Bar on Every Page */}
+        <PageVoiceBar
+          language={language}
+          onChangeLanguage={onChangeLanguage}
+          contentRef={pageContentRef}
+          resetKey={currentPage}
+          nightMode={nightMode}
+        />
+
+        {/* Unacknowledged Caregiver Problem Alert */}
+        {authSignedIn && latestAlert && (
+          <div
+            role="status"
+            className={`no-print mb-6 rounded-xl border p-4 sm:p-5 ${
+              nightMode
+                ? 'border-[#7A2F2C] bg-[#241317] text-[#FDECEC]'
+                : 'border-[#FECACA] bg-[#FEF2F2] text-[#0F172A]'
+            }`}
+          >
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <div className="flex min-w-0 items-start gap-3">
+                <Bell
+                  className={`mt-0.5 h-5 w-5 shrink-0 ${
+                    nightMode ? 'text-[#F06A66]' : 'text-[#DC2626]'
+                  }`}
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+                <div className="min-w-0 space-y-1">
+                  <p
+                    className={`text-xs font-semibold break-words ${
+                      nightMode ? 'text-[#F6B4B1]' : 'text-[#B91C1C]'
+                    }`}
+                  >
+                    Urgent in-app alert
+                    {unacknowledgedAlerts.length > 1
+                      ? ` (${unacknowledgedAlerts.length} unseen)`
+                      : ''}{' '}
+                    · Reported by {latestAlert.reportedByName}
+                  </p>
+                  <p lang="en" className="text-base font-bold break-words">
+                    {latestAlert.reportedItem}
+                  </p>
+                  {latestAlert.sourceLine && (
+                    <p
+                      lang="en"
+                      className={`text-xs break-words ${
+                        nightMode ? 'text-[#D6B8B7]' : 'text-[#64748B]'
+                      }`}
+                    >
+                      Source line: &ldquo;{latestAlert.sourceLine}&rdquo;
+                    </p>
+                  )}
+                  {latestAlert.details && (
+                    <p
+                      className={`text-sm break-words ${
+                        nightMode ? 'text-[#F2D5D4]' : 'text-[#334155]'
+                      }`}
+                    >
+                      {latestAlert.details}
+                    </p>
+                  )}
+                  <p className="pt-0.5 text-sm font-semibold">
+                    Please contact the doctor, or call 108 in an emergency.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <a
+                  href="tel:108"
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#DC2626] px-3.5 text-sm font-semibold text-white hover:bg-[#B91C1C] whitespace-nowrap transition-colors"
+                >
+                  <PhoneCall className="h-4 w-4" aria-hidden="true" />
+                  Call 108
+                </a>
+                {currentPage !== 'caregiver' && (
+                  <button
+                    type="button"
+                    onClick={() => handleNav('caregiver')}
+                    className={`inline-flex min-h-[42px] items-center rounded-lg border px-3.5 text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+                      nightMode
+                        ? 'border-[#543235] bg-[#191014] text-[#FDECEC] hover:bg-[#2B191E]'
+                        : 'border-[#FECACA] bg-[#FFFFFF] text-[#0F172A] hover:bg-[#FEF2F2]'
+                    }`}
+                  >
+                    View alerts
+                  </button>
+                )}
+                {onAcknowledgeAlert && (
+                  <button
+                    type="button"
+                    onClick={() => void onAcknowledgeAlert(latestAlert.id)}
+                    className={`inline-flex min-h-[42px] items-center rounded-lg border px-3.5 text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+                      nightMode
+                        ? 'border-[#543235] bg-[#191014] text-[#FDECEC] hover:bg-[#2B191E]'
+                        : 'border-[#FECACA] bg-[#FFFFFF] text-[#0F172A] hover:bg-[#FEF2F2]'
+                    }`}
+                  >
+                    Mark as seen
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div ref={pageContentRef} data-page-content="true">
+          {children}
+        </div>
+      </main>
+
+      {/* Minimal Footer */}
+      <footer
+        className={`border-t pb-20 md:pb-8 ${
+          nightMode
+            ? 'border-[#1A3148] bg-[#0B192B] text-[#C8DCEB]'
+            : 'border-[#E2E8F0] bg-[#F5F7FB] text-[#334155]'
+        }`}
+      >
+        <div className="mx-auto max-w-[1080px] px-4 py-6 sm:px-8 lg:px-12 space-y-4">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-xl space-y-1">
+              <p
+                className={`font-display text-base font-semibold ${
+                  nightMode ? 'text-[#F1F8FA]' : 'text-[#0F172A]'
+                }`}
+              >
+                GharCare
+              </p>
+              <p className="text-sm font-medium">{MANDATORY_DISCLAIMER}</p>
+              <p
+                className={`text-xs ${
+                  nightMode ? 'text-[#8BA6BD]' : 'text-[#64748B]'
+                }`}
+              >
+                Always confirm medication doses and warning signs with your doctor or licensed pharmacist.
+              </p>
+            </div>
+          </div>
+
+          <div
+            className={`no-print flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t pt-4 text-xs ${
+              nightMode
+                ? 'border-[#1A3148] text-[#9BB4C8]'
+                : 'border-[#E2E8F0] text-[#64748B]'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => handleNav('privacy')}
+              className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
+            >
+              Privacy Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNav('terms')}
+              className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
+            >
+              Terms of Service
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNav('refund-policy')}
+              className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
+            >
+              Refund Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNav('cookie-policy')}
+              className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
+            >
+              Cookie Policy
+            </button>
+            {onOpenCookieSettings && (
+              <button
+                type="button"
+                onClick={onOpenCookieSettings}
+                className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
+              >
+                Cookie Settings
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => handleNav('privacy-controls')}
+              className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
+            >
+              Privacy &amp; Data Controls
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNav('grievance')}
+              className={`min-h-[34px] font-semibold hover:underline whitespace-nowrap cursor-pointer ${
+                nightMode ? 'text-[#5EEAD4]' : 'text-[#1652A8]'
+              }`}
+            >
+              Grievance Officer / Data Protection Contact
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      {/* Phone Bottom Navigation (< md) — 5 spacious thumb tabs: Home, Plan, Food, Remind, Chat */}
+      <nav
+        aria-label="Mobile navigation"
+        className={`no-print fixed bottom-0 left-0 right-0 z-40 border-t md:hidden pb-safe shadow-[0_-4px_20px_-8px_rgba(15,23,42,0.1)] ${
+          nightMode
+            ? 'border-[#1A3148] bg-[#0B192B]/95 backdrop-blur-md'
+            : 'border-[#E2E8F0] bg-[#FFFFFF]/95 backdrop-blur-md'
+        }`}
+      >
+        <div className="grid grid-cols-5 h-[62px] items-center">
+          {MOBILE_BOTTOM_PAGES.map(({ id, label, Icon }) => {
             const active =
-              currentPage === id ||
-              (id === 'care-plan' && currentPage === 'upload') ||
-              (id === 'caregiver' && currentPage === 'home-nurse');
+              !chatDrawerOpen &&
+              (currentPage === id ||
+                (id === 'care-plan' && currentPage === 'upload'));
             return (
               <button
                 key={id}
                 type="button"
                 onClick={() => handleNav(id)}
                 aria-current={active ? 'page' : undefined}
-                className={`relative flex h-full min-h-[48px] min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] sm:text-[11px] font-semibold transition-colors cursor-pointer ${
+                className={`relative flex h-full min-h-[48px] min-w-0 flex-col items-center justify-center gap-0.5 px-1 text-[11px] font-semibold transition-colors cursor-pointer ${
                   nightMode
                     ? active
                       ? 'text-[#2DD4BF]'
                       : 'text-[#8BA6BD] hover:text-[#F1F8FA]'
                     : active
-                    ? 'text-[#145C52]'
-                    : 'text-[#61756F] hover:text-[#142320]'
+                    ? 'text-[#1652A8]'
+                    : 'text-[#64748B] hover:text-[#0F172A]'
                 }`}
               >
                 {active && (
                   <span
                     aria-hidden="true"
-                    className={`absolute top-0 h-[2.5px] w-7 rounded-b-full ${
-                      nightMode ? 'bg-[#2DD4BF]' : 'bg-[#145C52]'
+                    className={`absolute top-0 h-[2.5px] w-8 rounded-b-full ${
+                      nightMode ? 'bg-[#2DD4BF]' : 'bg-[#1652A8]'
                     }`}
                   />
                 )}
                 <Icon
-                  className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0"
+                  className="h-5 w-5 shrink-0"
                   strokeWidth={active ? 2.3 : 1.8}
                   aria-hidden="true"
                 />
@@ -1097,6 +988,49 @@ export function Layout({
               </button>
             );
           })}
+
+          {/* 5th Dedicated Thumb-Zone Tab: Family Chat */}
+          <button
+            type="button"
+            onClick={handleChatToggle}
+            aria-pressed={chatDrawerOpen}
+            aria-label={
+              unreadChatCount > 0
+                ? `Family Chat (${unreadChatCount} unread)`
+                : 'Family Chat'
+            }
+            className={`relative flex h-full min-h-[48px] min-w-0 flex-col items-center justify-center gap-0.5 px-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+              nightMode
+                ? chatDrawerOpen
+                  ? 'text-[#2DD4BF]'
+                  : 'text-[#8BA6BD] hover:text-[#F1F8FA]'
+                : chatDrawerOpen
+                ? 'text-[#1652A8]'
+                : 'text-[#64748B] hover:text-[#0F172A]'
+            }`}
+          >
+            {chatDrawerOpen && (
+              <span
+                aria-hidden="true"
+                className={`absolute top-0 h-[2.5px] w-8 rounded-b-full ${
+                  nightMode ? 'bg-[#2DD4BF]' : 'bg-[#1652A8]'
+                }`}
+              />
+            )}
+            <span className="relative inline-flex">
+              <MessageSquareText
+                className="h-5 w-5 shrink-0"
+                strokeWidth={chatDrawerOpen ? 2.3 : 1.8}
+                aria-hidden="true"
+              />
+              {unreadChatCount > 0 && (
+                <span className="absolute -top-1.5 -right-2 inline-flex min-w-[16px] h-4 items-center justify-center rounded-full bg-[#DC2626] px-1 font-mono text-[9.5px] font-bold text-white tabular-nums">
+                  {unreadChatCount > 9 ? '9+' : unreadChatCount}
+                </span>
+              )}
+            </span>
+            <span className="truncate max-w-full leading-tight">Chat</span>
+          </button>
         </div>
       </nav>
     </div>

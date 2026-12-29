@@ -140,25 +140,25 @@ export function ExtractionReview({
   const fieldStyle = (value: string) =>
     isAskDoctor(value)
       ? 'border-[#C99B4E] bg-[#FDF4E3] text-[#5C3200] font-semibold'
-      : 'border-[#CFC4AE] bg-[#FFFDF9] text-[#142320]';
+      : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A]';
 
   return (
     <section
       aria-labelledby="review-heading"
-      className="space-y-8 rounded-xl border-2 border-[#145C52] bg-[#FFFDF9] p-5 sm:p-8"
+      className="space-y-8 rounded-xl border-2 border-[#1652A8] bg-[#FFFFFF] p-5 sm:p-8"
     >
-      <div className="space-y-2.5 border-b border-[#E2D9C8] pb-5">
-        <p className="text-xs font-medium text-[#61756F]">
+      <div className="space-y-2.5 border-b border-[#E2E8F0] pb-5">
+        <p className="text-xs font-medium text-[#64748B]">
           Step 2 of 2 · Review &amp; Confirm
         </p>
-        <h2 id="review-heading" className="font-display text-xl font-semibold text-[#142320] sm:text-2xl">
+        <h2 id="review-heading" className="font-display text-xl font-semibold text-[#0F172A] sm:text-2xl">
           Check every extracted detail before saving
         </h2>
-        <p className="text-sm leading-relaxed text-[#3D524C]">
+        <p className="text-sm leading-relaxed text-[#334155]">
           Nothing has been added to your Care Plan yet. Edit any field, compare with the exact quoted source line, and remove anything that looks wrong.
         </p>
 
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#61756F] tabular-nums">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#64748B] tabular-nums">
           <span>{draft.medicines.length} medicines</span>
           <span aria-hidden="true">·</span>
           <span>{draft.followUps.length} follow-ups</span>
@@ -185,21 +185,21 @@ export function ExtractionReview({
       {/* 1. Medicines */}
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-display text-lg font-semibold text-[#142320]">
+          <h3 className="font-display text-lg font-semibold text-[#0F172A]">
             Medicines ({draft.medicines.length})
           </h3>
           <button
             type="button"
             onClick={addMedicine}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#CFC4AE] px-3 text-sm font-semibold text-[#142320] hover:border-[#142320] cursor-pointer"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] px-3 text-sm font-semibold text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
           >
-            <Plus className="h-4 w-4 text-[#145C52]" aria-hidden="true" />
+            <Plus className="h-4 w-4 text-[#1652A8]" aria-hidden="true" />
             Add medicine
           </button>
         </div>
 
         {draft.medicines.length === 0 ? (
-          <p className="text-[0.96rem] text-[#61756F]">
+          <p className="text-[0.96rem] text-[#64748B]">
             No medicines were found explicitly in this summary.
           </p>
         ) : (
@@ -207,11 +207,11 @@ export function ExtractionReview({
             {draft.medicines.map((med, idx) => (
               <div
                 key={med.id}
-                className="rounded-lg border border-[#E2D9C8] bg-[#F7F3EC]/60 p-4 sm:p-5"
+                className="rounded-lg border border-[#E2E8F0] bg-[#F5F7FB]/60 p-4 sm:p-5"
               >
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#3D524C]">
+                    <label className="block text-xs font-bold text-[#334155]">
                       Medicine name
                     </label>
                     <input
@@ -222,7 +222,7 @@ export function ExtractionReview({
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#3D524C]">
+                    <label className="block text-xs font-bold text-[#334155]">
                       Dose
                     </label>
                     <input
@@ -233,7 +233,7 @@ export function ExtractionReview({
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#3D524C]">
+                    <label className="block text-xs font-bold text-[#334155]">
                       Timing
                     </label>
                     <input
@@ -245,15 +245,15 @@ export function ExtractionReview({
                   </div>
                 </div>
 
-                <div className="mt-3 flex flex-col gap-2 border-t border-[#E2D9C8] pt-3 sm:flex-row sm:items-start sm:justify-between">
-                  <p className="text-sm text-[#3D524C]">
-                    <strong className="font-bold text-[#142320]">Exact source line:</strong>{' '}
+                <div className="mt-3 flex flex-col gap-2 border-t border-[#E2E8F0] pt-3 sm:flex-row sm:items-start sm:justify-between">
+                  <p className="text-sm text-[#334155]">
+                    <strong className="font-bold text-[#0F172A]">Exact source line:</strong>{' '}
                     &ldquo;{med.sourceLine}&rdquo;
                   </p>
                   <button
                     type="button"
                     onClick={() => removeMedicine(idx)}
-                    className="inline-flex min-h-[38px] self-start items-center gap-1 rounded-lg px-2.5 text-sm font-semibold text-[#C83E37] hover:bg-[#FDF0EE] shrink-0 cursor-pointer"
+                    className="inline-flex min-h-[38px] self-start items-center gap-1 rounded-lg px-2.5 text-sm font-semibold text-[#DC2626] hover:bg-[#FEF2F2] shrink-0 cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                     Remove
@@ -266,23 +266,23 @@ export function ExtractionReview({
       </div>
 
       {/* 2. Follow-Up Dates */}
-      <div className="space-y-4 border-t border-[#E2D9C8] pt-6">
+      <div className="space-y-4 border-t border-[#E2E8F0] pt-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-display text-xl font-bold text-[#142320]">
+          <h3 className="font-display text-xl font-bold text-[#0F172A]">
             Follow-up dates ({draft.followUps.length})
           </h3>
           <button
             type="button"
             onClick={addFollowUp}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#CFC4AE] px-3 text-sm font-semibold text-[#142320] hover:border-[#142320] cursor-pointer"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] px-3 text-sm font-semibold text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
           >
-            <Plus className="h-4 w-4 text-[#145C52]" aria-hidden="true" />
+            <Plus className="h-4 w-4 text-[#1652A8]" aria-hidden="true" />
             Add follow-up
           </button>
         </div>
 
         {draft.followUps.length === 0 ? (
-          <p className="text-[0.96rem] text-[#61756F]">
+          <p className="text-[0.96rem] text-[#64748B]">
             No follow-up dates were found explicitly in this summary.
           </p>
         ) : (
@@ -290,11 +290,11 @@ export function ExtractionReview({
             {draft.followUps.map((fu, idx) => (
               <div
                 key={fu.id}
-                className="rounded-lg border border-[#E2D9C8] bg-[#F7F3EC]/60 p-4 sm:p-5"
+                className="rounded-lg border border-[#E2E8F0] bg-[#F5F7FB]/60 p-4 sm:p-5"
               >
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#3D524C]">
+                    <label className="block text-xs font-bold text-[#334155]">
                       Date or timeframe
                     </label>
                     <input
@@ -305,7 +305,7 @@ export function ExtractionReview({
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#3D524C]">
+                    <label className="block text-xs font-bold text-[#334155]">
                       Doctor or clinic
                     </label>
                     <input
@@ -316,7 +316,7 @@ export function ExtractionReview({
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#3D524C]">
+                    <label className="block text-xs font-bold text-[#334155]">
                       Notes
                     </label>
                     <input
@@ -328,15 +328,15 @@ export function ExtractionReview({
                   </div>
                 </div>
 
-                <div className="mt-3 flex flex-col gap-2 border-t border-[#E2D9C8] pt-3 sm:flex-row sm:items-start sm:justify-between">
-                  <p className="text-sm text-[#3D524C]">
-                    <strong className="font-bold text-[#142320]">Exact source line:</strong>{' '}
+                <div className="mt-3 flex flex-col gap-2 border-t border-[#E2E8F0] pt-3 sm:flex-row sm:items-start sm:justify-between">
+                  <p className="text-sm text-[#334155]">
+                    <strong className="font-bold text-[#0F172A]">Exact source line:</strong>{' '}
                     &ldquo;{fu.sourceLine}&rdquo;
                   </p>
                   <button
                     type="button"
                     onClick={() => removeFollowUp(idx)}
-                    className="inline-flex min-h-[38px] self-start items-center gap-1 rounded-lg px-2.5 text-sm font-semibold text-[#C83E37] hover:bg-[#FDF0EE] shrink-0 cursor-pointer"
+                    className="inline-flex min-h-[38px] self-start items-center gap-1 rounded-lg px-2.5 text-sm font-semibold text-[#DC2626] hover:bg-[#FEF2F2] shrink-0 cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                     Remove
@@ -349,23 +349,23 @@ export function ExtractionReview({
       </div>
 
       {/* 3. Restrictions */}
-      <div className="space-y-4 border-t border-[#E2D9C8] pt-6">
+      <div className="space-y-4 border-t border-[#E2E8F0] pt-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-display text-xl font-bold text-[#142320]">
+          <h3 className="font-display text-xl font-bold text-[#0F172A]">
             Restrictions &amp; limits ({draft.restrictions.length})
           </h3>
           <button
             type="button"
             onClick={addRestriction}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#CFC4AE] px-3 text-sm font-semibold text-[#142320] hover:border-[#142320] cursor-pointer"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] px-3 text-sm font-semibold text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
           >
-            <Plus className="h-4 w-4 text-[#145C52]" aria-hidden="true" />
+            <Plus className="h-4 w-4 text-[#1652A8]" aria-hidden="true" />
             Add restriction
           </button>
         </div>
 
         {draft.restrictions.length === 0 ? (
-          <p className="text-[0.96rem] text-[#61756F]">
+          <p className="text-[0.96rem] text-[#64748B]">
             No restrictions were found explicitly in this summary.
           </p>
         ) : (
@@ -373,9 +373,9 @@ export function ExtractionReview({
             {draft.restrictions.map((resItem, idx) => (
               <div
                 key={resItem.id}
-                className="rounded-lg border border-[#E2D9C8] bg-[#F7F3EC]/60 p-4 sm:p-5"
+                className="rounded-lg border border-[#E2E8F0] bg-[#F5F7FB]/60 p-4 sm:p-5"
               >
-                <label className="block text-xs font-bold text-[#3D524C]">
+                <label className="block text-xs font-bold text-[#334155]">
                   Restriction or limit
                 </label>
                 <input
@@ -384,15 +384,15 @@ export function ExtractionReview({
                   onChange={(e) => updateRestriction(idx, { instruction: e.target.value })}
                   className={`mt-1 min-h-[44px] w-full rounded-lg border px-3 text-[0.96rem] ${fieldStyle(resItem.instruction)}`}
                 />
-                <div className="mt-3 flex flex-col gap-2 border-t border-[#E2D9C8] pt-3 sm:flex-row sm:items-start sm:justify-between">
-                  <p className="text-sm text-[#3D524C]">
-                    <strong className="font-bold text-[#142320]">Exact source line:</strong>{' '}
+                <div className="mt-3 flex flex-col gap-2 border-t border-[#E2E8F0] pt-3 sm:flex-row sm:items-start sm:justify-between">
+                  <p className="text-sm text-[#334155]">
+                    <strong className="font-bold text-[#0F172A]">Exact source line:</strong>{' '}
                     &ldquo;{resItem.sourceLine}&rdquo;
                   </p>
                   <button
                     type="button"
                     onClick={() => removeRestriction(idx)}
-                    className="inline-flex min-h-[38px] self-start items-center gap-1 rounded-lg px-2.5 text-sm font-semibold text-[#C83E37] hover:bg-[#FDF0EE] shrink-0 cursor-pointer"
+                    className="inline-flex min-h-[38px] self-start items-center gap-1 rounded-lg px-2.5 text-sm font-semibold text-[#DC2626] hover:bg-[#FEF2F2] shrink-0 cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                     Remove
@@ -405,23 +405,23 @@ export function ExtractionReview({
       </div>
 
       {/* 4. Warning Signs */}
-      <div className="space-y-4 border-t border-[#E2D9C8] pt-6">
+      <div className="space-y-4 border-t border-[#E2E8F0] pt-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-display text-xl font-bold text-[#142320]">
+          <h3 className="font-display text-xl font-bold text-[#0F172A]">
             Warning signs ({draft.warningSigns.length})
           </h3>
           <button
             type="button"
             onClick={addWarning}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#CFC4AE] px-3 text-sm font-semibold text-[#142320] hover:border-[#142320] cursor-pointer"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] px-3 text-sm font-semibold text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
           >
-            <Plus className="h-4 w-4 text-[#145C52]" aria-hidden="true" />
+            <Plus className="h-4 w-4 text-[#1652A8]" aria-hidden="true" />
             Add warning sign
           </button>
         </div>
 
         {draft.warningSigns.length === 0 ? (
-          <p className="text-[0.96rem] text-[#61756F]">
+          <p className="text-[0.96rem] text-[#64748B]">
             No warning signs were found explicitly in this summary.
           </p>
         ) : (
@@ -429,11 +429,11 @@ export function ExtractionReview({
             {draft.warningSigns.map((w, idx) => (
               <div
                 key={w.id}
-                className="rounded-lg border border-[#E2D9C8] bg-[#F7F3EC]/60 p-4 sm:p-5"
+                className="rounded-lg border border-[#E2E8F0] bg-[#F5F7FB]/60 p-4 sm:p-5"
               >
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#3D524C]">
+                    <label className="block text-xs font-bold text-[#334155]">
                       Warning sign
                     </label>
                     <input
@@ -444,7 +444,7 @@ export function ExtractionReview({
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#3D524C]">
+                    <label className="block text-xs font-bold text-[#334155]">
                       Urgency
                     </label>
                     <select
@@ -462,7 +462,7 @@ export function ExtractionReview({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#3D524C]">
+                    <label className="block text-xs font-bold text-[#334155]">
                       Action to take
                     </label>
                     <input
@@ -474,15 +474,15 @@ export function ExtractionReview({
                   </div>
                 </div>
 
-                <div className="mt-3 flex flex-col gap-2 border-t border-[#E2D9C8] pt-3 sm:flex-row sm:items-start sm:justify-between">
-                  <p className="text-sm text-[#3D524C]">
-                    <strong className="font-bold text-[#142320]">Exact source line:</strong>{' '}
+                <div className="mt-3 flex flex-col gap-2 border-t border-[#E2E8F0] pt-3 sm:flex-row sm:items-start sm:justify-between">
+                  <p className="text-sm text-[#334155]">
+                    <strong className="font-bold text-[#0F172A]">Exact source line:</strong>{' '}
                     &ldquo;{w.sourceLine}&rdquo;
                   </p>
                   <button
                     type="button"
                     onClick={() => removeWarning(idx)}
-                    className="inline-flex min-h-[38px] self-start items-center gap-1 rounded-lg px-2.5 text-sm font-semibold text-[#C83E37] hover:bg-[#FDF0EE] shrink-0 cursor-pointer"
+                    className="inline-flex min-h-[38px] self-start items-center gap-1 rounded-lg px-2.5 text-sm font-semibold text-[#DC2626] hover:bg-[#FEF2F2] shrink-0 cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                     Remove
@@ -495,12 +495,12 @@ export function ExtractionReview({
       </div>
 
       {/* Confirm or Discard */}
-      <div className="flex flex-col gap-3 border-t border-[#E2D9C8] pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 border-t border-[#E2E8F0] pt-6 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="button"
           onClick={onDiscard}
           disabled={saving}
-          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-5 text-base font-semibold text-[#142320] hover:border-[#142320] transition-colors cursor-pointer"
+          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-5 text-base font-semibold text-[#0F172A] hover:border-[#0F172A] transition-colors cursor-pointer"
         >
           <X className="h-5 w-5" aria-hidden="true" />
           Discard draft
@@ -510,7 +510,7 @@ export function ExtractionReview({
           type="button"
           disabled={saving}
           onClick={onConfirm}
-          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-[#145C52] px-7 text-base font-semibold text-white hover:bg-[#163CA8] disabled:opacity-60 transition-colors cursor-pointer"
+          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-[#1652A8] px-7 text-base font-semibold text-white hover:bg-[#163CA8] disabled:opacity-60 transition-colors cursor-pointer"
         >
           <Check className="h-5 w-5" aria-hidden="true" />
           {saving ? 'Saving to Care Plan...' : 'Confirm & Save to Care Plan'}

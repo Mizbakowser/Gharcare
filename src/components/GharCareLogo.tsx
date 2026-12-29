@@ -40,12 +40,12 @@ export function GharCareLogo({
     <span className="inline-flex items-center gap-2.5 min-w-0">
       <span
         aria-hidden="true"
-        className={`inline-flex shrink-0 items-center justify-center shadow-[0_2px_10px_rgba(17,42,38,0.18)] ${iconBoxClass} ${
+        className={`inline-flex shrink-0 items-center justify-center shadow-[0_2px_10px_rgba(15,29,50,0.18)] ${iconBoxClass} ${
           nightMode
             ? 'bg-[#132F47] text-[#F1F8FA] ring-1 ring-[#234B6B]'
             : darkSurface
-            ? 'bg-[#1B433D] text-[#FFFDF9] ring-1 ring-[#2B5E56]'
-            : 'bg-[#145C52] text-[#FFFDF9]'
+            ? 'bg-[#1B3252] text-[#FFFFFF] ring-1 ring-[#2A4870]'
+            : 'bg-[#1652A8] text-[#FFFFFF]'
         }`}
       >
         {/* Clean flat geometric House + Burnished Gold Care Cross mark */}
@@ -71,7 +71,7 @@ export function GharCareLogo({
           />
           <path
             d="M12 11.75V17.25M9.25 14.5H14.75"
-            stroke={nightMode ? '#2DD4BF' : '#E5B567'}
+            stroke={nightMode ? '#2DD4BF' : '#60A5FA'}
             strokeWidth="2.3"
             strokeLinecap="round"
           />
@@ -82,7 +82,7 @@ export function GharCareLogo({
         <span className="min-w-0 flex flex-col leading-tight">
           <span
             className={`font-display font-semibold tracking-tight whitespace-nowrap ${wordmarkClass} ${
-              onDark ? 'text-[#FAF7F1]' : 'text-[#142320]'
+              onDark ? 'text-[#F8FAFC]' : 'text-[#0F172A]'
             }`}
           >
             Ghar
@@ -91,8 +91,8 @@ export function GharCareLogo({
                 nightMode
                   ? 'text-[#2DD4BF]'
                   : darkSurface
-                  ? 'text-[#E5B567]'
-                  : 'text-[#145C52]'
+                  ? 'text-[#60A5FA]'
+                  : 'text-[#1652A8]'
               }
             >
               Care
@@ -101,7 +101,7 @@ export function GharCareLogo({
           {subtitle && (
             <span
               className={`text-xs font-medium truncate ${
-                onDark ? 'text-[#9CB5AE]' : 'text-[#61756F]'
+                onDark ? 'text-[#94A3B8]' : 'text-[#64748B]'
               }`}
             >
               {subtitle}

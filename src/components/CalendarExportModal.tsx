@@ -150,22 +150,22 @@ export function CalendarExportModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="calendar-export-modal-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#142320]/55 p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0F172A]/55 p-0 sm:p-4"
     >
-      <div className="flex max-h-[92vh] w-full max-w-2xl flex-col rounded-t-2xl sm:rounded-2xl border border-[#E2D9C8] bg-[#FFFDF9] shadow-xl overflow-hidden">
+      <div className="flex max-h-[92vh] w-full max-w-2xl flex-col rounded-t-2xl sm:rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-xl overflow-hidden">
         {/* Modal Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-[#E2D9C8] bg-[#F7F3EC] px-5 py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-[#E2E8F0] bg-[#F5F7FB] px-5 py-4">
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-[#145C52]">
+            <p className="text-xs font-semibold text-[#1652A8]">
               India Standard Time (Asia/Kolkata · IST)
             </p>
             <h2
               id="calendar-export-modal-title"
-              className="mt-0.5 font-display text-lg sm:text-xl font-semibold text-[#142320]"
+              className="mt-0.5 font-display text-lg sm:text-xl font-semibold text-[#0F172A]"
             >
               Add reminders to my calendar
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-[#3D524C]">
+            <p className="mt-1 text-xs sm:text-sm text-[#334155]">
               Every event includes two alarms: 10 minutes before and at the exact time.
             </p>
           </div>
@@ -173,7 +173,7 @@ export function CalendarExportModal({
             type="button"
             onClick={onClose}
             aria-label="Close calendar export dialog"
-            className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-lg border border-[#E2D9C8] bg-[#FFFDF9] text-[#3D524C] hover:text-[#142320] cursor-pointer"
+            className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] text-[#334155] hover:text-[#0F172A] cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -184,14 +184,14 @@ export function CalendarExportModal({
           {promptedForMissingEndDates && missingEndDates.length > 0 && (
             <div
               role="status"
-              className="flex items-start gap-2.5 rounded-xl border border-[#F0C4C0] bg-[#FDF0EE] p-3.5 text-sm text-[#5F2522]"
+              className="flex items-start gap-2.5 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3.5 text-sm text-[#5F2522]"
             >
               <AlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#C83E37]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]"
                 aria-hidden="true"
               />
               <div>
-                <p className="font-semibold text-[#142320]">
+                <p className="font-semibold text-[#0F172A]">
                   {missingEndDates.length === 1
                     ? '1 medicine has no end date'
                     : `${missingEndDates.length} medicines have no end date`}
@@ -205,15 +205,15 @@ export function CalendarExportModal({
 
           {/* Global Start Date */}
           {draft.medicines.length > 0 && (
-            <div className="flex flex-col gap-2 rounded-xl border border-[#E2D9C8] bg-[#F9FCFB] p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-2 rounded-xl border border-[#E2E8F0] bg-[#F9FCFB] p-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <label
                   htmlFor="ics-start-date"
-                  className="block text-sm font-semibold text-[#142320]"
+                  className="block text-sm font-semibold text-[#0F172A]"
                 >
                   Medicine start date (IST)
                 </label>
-                <p className="text-xs text-[#61756F]">
+                <p className="text-xs text-[#64748B]">
                   First day these daily medicine reminders should appear on your calendar.
                 </p>
               </div>
@@ -222,7 +222,7 @@ export function CalendarExportModal({
                 type="date"
                 value={draft.startDate}
                 onChange={(e) => handleGlobalStartDateChange(e.target.value)}
-                className="min-h-[42px] rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-3 text-sm font-semibold text-[#142320]"
+                className="min-h-[42px] rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-sm font-semibold text-[#0F172A]"
               />
             </div>
           )}
@@ -230,7 +230,7 @@ export function CalendarExportModal({
           {/* Section A: Medicines needing user end date */}
           {needsEndDateItems.length > 0 && (
             <div className="space-y-3">
-              <h3 className="font-display text-sm font-semibold text-[#142320]">
+              <h3 className="font-display text-sm font-semibold text-[#0F172A]">
                 Set an end date for these medicines ({needsEndDateItems.length})
               </h3>
               <ul className="space-y-3">
@@ -243,28 +243,28 @@ export function CalendarExportModal({
                       key={item.reminder.id}
                       className={`rounded-xl border p-4 space-y-3 ${
                         isMissing
-                          ? 'border-[#F0C4C0] bg-[#FFF8F7]'
-                          : 'border-[#E2D9C8] bg-[#FFFDF9]'
+                          ? 'border-[#FECACA] bg-[#FFF8F7]'
+                          : 'border-[#E2E8F0] bg-[#FFFFFF]'
                       }`}
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <Pill className="h-4 w-4 shrink-0 text-[#145C52]" aria-hidden="true" />
-                            <p className="text-sm font-semibold text-[#142320]">
+                            <Pill className="h-4 w-4 shrink-0 text-[#1652A8]" aria-hidden="true" />
+                            <p className="text-sm font-semibold text-[#0F172A]">
                               {item.reminder.medicineName}
                               {item.reminder.dose ? ` (${item.reminder.dose})` : ''}
                             </p>
                           </div>
-                          <p className="mt-1 text-xs text-[#3D524C]">
+                          <p className="mt-1 text-xs text-[#334155]">
                             Times: {item.reminder.times.map(formatTime12h).join(', ')} IST
                           </p>
-                          <p className="mt-0.5 text-xs text-[#61756F]">
+                          <p className="mt-0.5 text-xs text-[#64748B]">
                             {item.inferredEndReason}
                           </p>
                         </div>
 
-                        <label className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold text-[#3D524C] cursor-pointer">
+                        <label className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold text-[#334155] cursor-pointer">
                           <input
                             type="checkbox"
                             checked={item.include}
@@ -274,18 +274,18 @@ export function CalendarExportModal({
                                 include: e.target.checked,
                               }))
                             }
-                            className="h-4 w-4 rounded border-[#CFC4AE] text-[#145C52]"
+                            className="h-4 w-4 rounded border-[#CBD5E1] text-[#1652A8]"
                           />
                           Include
                         </label>
                       </div>
 
                       {item.include && (
-                        <div className="space-y-2 border-t border-[#EBE3D4] pt-3">
+                        <div className="space-y-2 border-t border-[#E2E8F0] pt-3">
                           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                             <label
                               htmlFor={`end-date-${item.reminder.id}`}
-                              className="text-xs font-semibold text-[#142320]"
+                              className="text-xs font-semibold text-[#0F172A]"
                             >
                               End date (last day to remind)
                             </label>
@@ -300,12 +300,12 @@ export function CalendarExportModal({
                                   endDate: e.target.value,
                                 }))
                               }
-                              className="min-h-[40px] rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-3 text-sm font-semibold text-[#142320]"
+                              className="min-h-[40px] rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-sm font-semibold text-[#0F172A]"
                             />
                           </div>
 
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="text-xs text-[#61756F]">Quick set:</span>
+                            <span className="text-xs text-[#64748B]">Quick set:</span>
                             {QUICK_DURATION_DAYS.map((days) => {
                               const targetIso = addDaysIso(item.startDate, days - 1);
                               const active = item.endDate === targetIso;
@@ -321,8 +321,8 @@ export function CalendarExportModal({
                                   }
                                   className={`min-h-[34px] rounded-md px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                                     active
-                                      ? 'bg-[#145C52] text-white'
-                                      : 'border border-[#CFC4AE] bg-[#FFFDF9] text-[#3D524C] hover:border-[#145C52] hover:text-[#142320]'
+                                      ? 'bg-[#1652A8] text-white'
+                                      : 'border border-[#CBD5E1] bg-[#FFFFFF] text-[#334155] hover:border-[#1652A8] hover:text-[#0F172A]'
                                   }`}
                                 >
                                   {days} days
@@ -342,23 +342,23 @@ export function CalendarExportModal({
           {/* Section B: Medicines with confirmed end dates */}
           {confirmedEndDateItems.length > 0 && (
             <div className="space-y-2.5">
-              <h3 className="font-display text-sm font-semibold text-[#142320]">
+              <h3 className="font-display text-sm font-semibold text-[#0F172A]">
                 Medicines with confirmed end dates ({confirmedEndDateItems.length})
               </h3>
-              <ul className="divide-y divide-[#EBE3D4] rounded-xl border border-[#E2D9C8] bg-[#F9FCFB]">
+              <ul className="divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0] bg-[#F9FCFB]">
                 {confirmedEndDateItems.map((item) => (
                   <li key={item.reminder.id} className="p-3.5 space-y-2">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#142320]">
+                        <p className="text-sm font-semibold text-[#0F172A]">
                           {item.reminder.medicineName}
                           {item.reminder.dose ? ` (${item.reminder.dose})` : ''}
                         </p>
-                        <p className="text-xs text-[#3D524C]">
+                        <p className="text-xs text-[#334155]">
                           {item.reminder.times.map(formatTime12h).join(', ')} IST · {item.inferredEndReason}
                         </p>
                       </div>
-                      <label className="inline-flex min-h-[34px] items-center gap-1.5 text-xs font-semibold text-[#3D524C] cursor-pointer">
+                      <label className="inline-flex min-h-[34px] items-center gap-1.5 text-xs font-semibold text-[#334155] cursor-pointer">
                         <input
                           type="checkbox"
                           checked={item.include}
@@ -368,13 +368,13 @@ export function CalendarExportModal({
                               include: e.target.checked,
                             }))
                           }
-                          className="h-4 w-4 rounded border-[#CFC4AE] text-[#145C52]"
+                          className="h-4 w-4 rounded border-[#CBD5E1] text-[#1652A8]"
                         />
                         Include
                       </label>
                     </div>
                     {item.include && (
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#61756F]">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
                         <span>
                           {item.startDate} to
                         </span>
@@ -392,7 +392,7 @@ export function CalendarExportModal({
                               endDate: e.target.value,
                             }))
                           }
-                          className="min-h-[34px] rounded-md border border-[#CFC4AE] bg-[#FFFDF9] px-2 text-xs font-semibold text-[#142320]"
+                          className="min-h-[34px] rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-2 text-xs font-semibold text-[#0F172A]"
                         />
                       </div>
                     )}
@@ -405,33 +405,33 @@ export function CalendarExportModal({
           {/* Section C: Confirmed follow-ups */}
           {draft.followUps.length > 0 && (
             <div className="space-y-2.5">
-              <h3 className="font-display text-sm font-semibold text-[#142320]">
+              <h3 className="font-display text-sm font-semibold text-[#0F172A]">
                 Confirmed follow-up visits ({draft.followUps.length})
               </h3>
-              <ul className="divide-y divide-[#EBE3D4] rounded-xl border border-[#E2D9C8] bg-[#F9FCFB]">
+              <ul className="divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0] bg-[#F9FCFB]">
                 {draft.followUps.map((item) => (
                   <li
                     key={item.reminder.id}
                     className="flex flex-wrap items-center justify-between gap-2 p-3.5"
                   >
                     <div className="flex min-w-0 items-start gap-2">
-                      <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#145C52]" aria-hidden="true" />
+                      <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#1652A8]" aria-hidden="true" />
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#142320]">
+                        <p className="text-sm font-semibold text-[#0F172A]">
                           {item.reminder.provider}
                         </p>
-                        <p className="text-xs text-[#3D524C]">
+                        <p className="text-xs text-[#334155]">
                           {item.reminder.date} at {formatTime12h(item.reminder.time)} IST
                           {item.reminder.location ? ` · ${item.reminder.location}` : ''}
                         </p>
                       </div>
                     </div>
-                    <label className="inline-flex min-h-[34px] items-center gap-1.5 text-xs font-semibold text-[#3D524C] cursor-pointer">
+                    <label className="inline-flex min-h-[34px] items-center gap-1.5 text-xs font-semibold text-[#334155] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={item.include}
                         onChange={(e) => updateFollowUpDraft(item.reminder.id, e.target.checked)}
-                        className="h-4 w-4 rounded border-[#CFC4AE] text-[#145C52]"
+                        className="h-4 w-4 rounded border-[#CBD5E1] text-[#1652A8]"
                       />
                       Include
                     </label>
@@ -442,31 +442,31 @@ export function CalendarExportModal({
           )}
 
           {/* Re-download Notice */}
-          <div className="flex items-start gap-2.5 rounded-xl border border-[#BCD8D0] bg-[#E6F1ED] p-3.5 text-xs sm:text-sm text-[#0A5A54]">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#145C52]" aria-hidden="true" />
+          <div className="flex items-start gap-2.5 rounded-xl border border-[#BFDBFE] bg-[#EAF2FC] p-3.5 text-xs sm:text-sm text-[#1652A8]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1652A8]" aria-hidden="true" />
             <span>{CALENDAR_REDOWNLOAD_NOTICE}</span>
           </div>
 
           {validationError && (
-            <p role="alert" className="text-xs sm:text-sm font-semibold text-[#A62C26]">
+            <p role="alert" className="text-xs sm:text-sm font-semibold text-[#B91C1C]">
               {validationError}
             </p>
           )}
         </div>
 
         {/* Modal Footer */}
-        <div className="flex flex-col-reverse gap-2 border-t border-[#E2D9C8] bg-[#FFFDF9] px-5 py-4 sm:flex-row sm:items-center sm:justify-end">
+        <div className="flex flex-col-reverse gap-2 border-t border-[#E2E8F0] bg-[#FFFFFF] px-5 py-4 sm:flex-row sm:items-center sm:justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#CFC4AE] bg-[#FFFDF9] px-4 text-sm font-semibold text-[#3D524C] hover:text-[#142320] cursor-pointer"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#CBD5E1] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#334155] hover:text-[#0F172A] cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={handleDownload}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#145C52] px-5 text-sm font-semibold text-white hover:bg-[#0E473F] transition-colors cursor-pointer"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#1652A8] px-5 text-sm font-semibold text-white hover:bg-[#103F85] transition-colors cursor-pointer"
           >
             <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
             Download .ics calendar file

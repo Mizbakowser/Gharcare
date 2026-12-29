@@ -338,28 +338,28 @@ export function FamilyCareJournal({
       aria-labelledby="family-chat-journal-heading"
       className={
         compact
-          ? 'flex h-full min-h-0 flex-col bg-[#FFFDF9] overflow-hidden'
-          : 'rounded-2xl border border-[#E2D9C8] bg-[#FFFDF9] overflow-hidden shadow-[0_1px_2px_rgba(17,42,38,0.03),0_10px_28px_-16px_rgba(17,42,38,0.1)]'
+          ? 'flex h-full min-h-0 flex-col bg-[#FFFFFF] overflow-hidden'
+          : 'rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] overflow-hidden shadow-[0_1px_2px_rgba(17,42,38,0.03),0_10px_28px_-16px_rgba(17,42,38,0.1)]'
       }
     >
       {/* Journal Header (Full Page View) */}
       {!compact && (
-        <div className="flex flex-col gap-3 border-b border-[#E2D9C8] bg-[#F7F3EC] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="flex flex-col gap-3 border-b border-[#E2E8F0] bg-[#F5F7FB] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <MessageSquareText
-                className="h-5 w-5 shrink-0 text-[#145C52]"
+                className="h-5 w-5 shrink-0 text-[#1652A8]"
                 strokeWidth={2}
                 aria-hidden="true"
               />
               <h2
                 id="family-chat-journal-heading"
-                className="font-display text-lg font-semibold text-[#142320]"
+                className="font-display text-lg font-semibold text-[#0F172A]"
               >
                 Family care chat journal
               </h2>
             </div>
-            <p className="mt-1 text-xs sm:text-sm text-[#3D524C]">
+            <p className="mt-1 text-xs sm:text-sm text-[#334155]">
               Live timestamped notes and shift handovers shared between {patientName} and linked caregivers.
             </p>
           </div>
@@ -368,7 +368,7 @@ export function FamilyCareJournal({
             <button
               type="button"
               onClick={() => void handleCopyLatestHandover()}
-              className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#E8D1A7] bg-[#FBF2E1] px-3.5 text-xs font-semibold text-[#9A6316] transition-colors hover:bg-[#EFEAE0] whitespace-nowrap cursor-pointer"
+              className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#FDE68A] bg-[#FEF7E6] px-3.5 text-xs font-semibold text-[#B45309] transition-colors hover:bg-[#EDF2F8] whitespace-nowrap cursor-pointer"
             >
               {copiedHandover ? (
                 <>
@@ -388,7 +388,7 @@ export function FamilyCareJournal({
 
       {/* Clean Filter Strip */}
       <div
-        className={`flex items-center gap-1.5 overflow-x-auto border-b border-[#EFEAE0] bg-[#FFFDF9] py-2 ${
+        className={`flex items-center gap-1.5 overflow-x-auto border-b border-[#EDF2F8] bg-[#FFFFFF] py-2 ${
           compact ? 'px-3.5' : 'px-4 sm:px-6'
         }`}
       >
@@ -396,7 +396,7 @@ export function FamilyCareJournal({
           <button
             type="button"
             onClick={() => void handleCopyLatestHandover()}
-            className="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-lg border border-[#E8D1A7] bg-[#FBF2E1] px-2.5 text-xs font-semibold text-[#9A6316] whitespace-nowrap cursor-pointer"
+            className="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-lg border border-[#FDE68A] bg-[#FEF7E6] px-2.5 text-xs font-semibold text-[#B45309] whitespace-nowrap cursor-pointer"
           >
             {copiedHandover ? (
               <>
@@ -421,8 +421,8 @@ export function FamilyCareJournal({
               aria-pressed={active}
               className={`min-h-[34px] shrink-0 rounded-lg px-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 active
-                  ? 'bg-[#142320] text-[#FFFDF9]'
-                  : 'border border-[#E2D9C8] bg-[#F7F3EC] text-[#3D524C] hover:border-[#145C52]'
+                  ? 'bg-[#0F172A] text-[#FFFFFF]'
+                  : 'border border-[#E2E8F0] bg-[#F5F7FB] text-[#334155] hover:border-[#1652A8]'
               }`}
             >
               {cat}
@@ -447,21 +447,21 @@ export function FamilyCareJournal({
           aria-label="Family care chat messages"
           className={
             compact
-              ? 'flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#F7F3EC] px-3.5 py-4 space-y-4'
-              : 'max-h-[480px] min-h-[280px] overflow-y-auto overscroll-contain bg-[#F7F3EC] px-4 py-5 sm:px-6 space-y-5'
+              ? 'flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#F5F7FB] px-3.5 py-4 space-y-4'
+              : 'max-h-[480px] min-h-[280px] overflow-y-auto overscroll-contain bg-[#F5F7FB] px-4 py-5 sm:px-6 space-y-5'
           }
         >
           {groupedByDate.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-10 text-center space-y-2.5">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F1ED] text-[#145C52]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF2FC] text-[#1652A8]">
                 <MessageSquareText className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
               </div>
-              <p className="font-display text-base font-semibold text-[#142320]">
+              <p className="font-display text-base font-semibold text-[#0F172A]">
                 {filterCat === 'All'
                   ? 'Start your family care chat'
                   : `No ${filterCat.toLowerCase()} notes yet`}
               </p>
-              <p className="max-w-xs text-sm leading-relaxed text-[#61756F]">
+              <p className="max-w-xs text-sm leading-relaxed text-[#64748B]">
                 Tap a quick update below or type a note to share medicine times, meals, and shift handovers.
               </p>
             </div>
@@ -470,11 +470,11 @@ export function FamilyCareJournal({
               <div key={group.key} className="space-y-3">
                 {/* Date Divider */}
                 <div className="flex items-center gap-3">
-                  <div className="h-px flex-1 bg-[#E2D9C8]" aria-hidden="true" />
-                  <span className="font-mono text-[11px] font-semibold text-[#61756F] tracking-wide">
+                  <div className="h-px flex-1 bg-[#E2E8F0]" aria-hidden="true" />
+                  <span className="font-mono text-[11px] font-semibold text-[#64748B] tracking-wide">
                     {group.label}
                   </span>
-                  <div className="h-px flex-1 bg-[#E2D9C8]" aria-hidden="true" />
+                  <div className="h-px flex-1 bg-[#E2E8F0]" aria-hidden="true" />
                 </div>
 
                 <div className="space-y-2.5">
@@ -501,10 +501,10 @@ export function FamilyCareJournal({
                       return (
                         <article
                           key={note.id}
-                          className="rounded-2xl border border-[#E8D1A7] bg-[#FBF2E1] p-3.5 sm:p-4 space-y-2"
+                          className="rounded-2xl border border-[#FDE68A] bg-[#FEF7E6] p-3.5 sm:p-4 space-y-2"
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <div className="min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs font-semibold text-[#9A6316]">
+                            <div className="min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs font-semibold text-[#B45309]">
                               <span className="inline-flex items-center gap-1">
                                 <ArrowRightLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                                 {note.shiftWindow
@@ -521,7 +521,7 @@ export function FamilyCareJournal({
                             <div className="flex items-center gap-0.5 shrink-0">
                               <time
                                 title={fullTooltip}
-                                className="font-mono text-[11px] font-medium text-[#9A6316] tabular-nums mr-1"
+                                className="font-mono text-[11px] font-medium text-[#B45309] tabular-nums mr-1"
                               >
                                 {exactTime}
                               </time>
@@ -538,7 +538,7 @@ export function FamilyCareJournal({
                                   disabled={deletingId === note.id}
                                   onClick={() => void handleDelete(note.id)}
                                   aria-label="Delete shift handover"
-                                  className="flex h-7 w-7 items-center justify-center rounded-md text-[#9A6316] hover:bg-[#FDF0EE] hover:text-[#C83E37] disabled:opacity-50 cursor-pointer"
+                                  className="flex h-7 w-7 items-center justify-center rounded-md text-[#B45309] hover:bg-[#FEF2F2] hover:text-[#DC2626] disabled:opacity-50 cursor-pointer"
                                 >
                                   {deletingId === note.id ? (
                                     <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -551,13 +551,13 @@ export function FamilyCareJournal({
                           </div>
 
                           {note.handoverSummary && (
-                            <p className="inline-flex items-center gap-1.5 rounded-lg border border-[#E8D1A7] bg-[#FFFDF9] px-2.5 py-1 font-mono text-[11px] text-[#3D524C]">
-                              <ClipboardList className="h-3.5 w-3.5 shrink-0 text-[#145C52]" aria-hidden="true" />
+                            <p className="inline-flex items-center gap-1.5 rounded-lg border border-[#FDE68A] bg-[#FFFFFF] px-2.5 py-1 font-mono text-[11px] text-[#334155]">
+                              <ClipboardList className="h-3.5 w-3.5 shrink-0 text-[#1652A8]" aria-hidden="true" />
                               <span>{note.handoverSummary}</span>
                             </p>
                           )}
 
-                          <p className="whitespace-pre-wrap text-sm sm:text-[15px] leading-relaxed text-[#142320] break-words">
+                          <p className="whitespace-pre-wrap text-sm sm:text-[15px] leading-relaxed text-[#0F172A] break-words">
                             {note.text}
                           </p>
                         </article>
@@ -572,7 +572,7 @@ export function FamilyCareJournal({
                         {!isMine && (
                           <span
                             aria-hidden="true"
-                            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#CFC4AE] bg-[#E6F1ED] text-[11px] font-bold text-[#145C52]"
+                            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#CBD5E1] bg-[#EAF2FC] text-[11px] font-bold text-[#1652A8]"
                           >
                             {getInitials(note.author)}
                           </span>
@@ -581,14 +581,14 @@ export function FamilyCareJournal({
                         <article
                           className={`max-w-[85%] sm:max-w-[78%] rounded-2xl px-3.5 py-2.5 space-y-1 ${
                             isMine
-                              ? 'rounded-br-sm bg-[#145C52] text-[#FFFDF9]'
-                              : 'rounded-bl-sm border border-[#E2D9C8] bg-[#FFFDF9] text-[#142320]'
+                              ? 'rounded-br-sm bg-[#1652A8] text-[#FFFFFF]'
+                              : 'rounded-bl-sm border border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2.5">
                             <p
                               className={`text-[11px] font-semibold truncate ${
-                                isMine ? 'text-[#E5B567]' : 'text-[#145C52]'
+                                isMine ? 'text-[#60A5FA]' : 'text-[#1652A8]'
                               }`}
                             >
                               {isMine ? 'You' : note.author}
@@ -600,7 +600,7 @@ export function FamilyCareJournal({
                               <time
                                 title={fullTooltip}
                                 className={`font-mono text-[11px] tabular-nums mr-0.5 ${
-                                  isMine ? 'text-[#D6ECE7]' : 'text-[#61756F]'
+                                  isMine ? 'text-[#D6ECE7]' : 'text-[#64748B]'
                                 }`}
                               >
                                 {exactTime}
@@ -621,8 +621,8 @@ export function FamilyCareJournal({
                                   aria-label="Delete care note"
                                   className={`flex h-7 w-7 items-center justify-center rounded-md transition-colors disabled:opacity-50 cursor-pointer ${
                                     isMine
-                                      ? 'text-[#D6ECE7] hover:bg-[#0E473F] hover:text-white'
-                                      : 'text-[#61756F] hover:bg-[#FDF0EE] hover:text-[#C83E37]'
+                                      ? 'text-[#D6ECE7] hover:bg-[#103F85] hover:text-white'
+                                      : 'text-[#64748B] hover:bg-[#FEF2F2] hover:text-[#DC2626]'
                                   }`}
                                 >
                                   {deletingId === note.id ? (
@@ -637,7 +637,7 @@ export function FamilyCareJournal({
 
                           <p
                             className={`whitespace-pre-wrap text-sm sm:text-[15px] leading-relaxed break-words ${
-                              isMine ? 'text-[#FFFDF9]' : 'text-[#142320]'
+                              isMine ? 'text-[#FFFFFF]' : 'text-[#0F172A]'
                             }`}
                           >
                             {note.text}
@@ -657,7 +657,7 @@ export function FamilyCareJournal({
           <button
             type="button"
             onClick={() => scrollToLatest('smooth')}
-            className="absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#CFC4AE] bg-[#FFFDF9] px-3.5 text-xs font-semibold text-[#145C52] shadow-md transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+            className="absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#1652A8] shadow-md transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
           >
             <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
             Jump to latest
@@ -668,7 +668,7 @@ export function FamilyCareJournal({
       {/* Streamlined, Thumb-Friendly Composer */}
       <form
         onSubmit={handleSubmit}
-        className={`border-t border-[#E2D9C8] bg-[#FFFDF9] space-y-2.5 ${
+        className={`border-t border-[#E2E8F0] bg-[#FFFFFF] space-y-2.5 ${
           compact ? 'px-3.5 pt-2.5 pb-3 pb-safe' : 'p-4 sm:px-5 sm:py-4'
         }`}
       >
@@ -680,7 +680,7 @@ export function FamilyCareJournal({
                 key={phrase.label}
                 type="button"
                 onClick={() => handleQuickPhrase(phrase)}
-                className="min-h-[32px] shrink-0 rounded-lg border border-[#E2D9C8] bg-[#F7F3EC] px-2.5 text-xs font-medium text-[#3D524C] hover:border-[#145C52] hover:text-[#145C52] transition-colors whitespace-nowrap cursor-pointer"
+                className="min-h-[32px] shrink-0 rounded-lg border border-[#E2E8F0] bg-[#F5F7FB] px-2.5 text-xs font-medium text-[#334155] hover:border-[#1652A8] hover:text-[#1652A8] transition-colors whitespace-nowrap cursor-pointer"
               >
                 + {phrase.label}
               </button>
@@ -693,7 +693,7 @@ export function FamilyCareJournal({
           <div
             role="group"
             aria-label="Journal entry type"
-            className="inline-flex shrink-0 rounded-lg border border-[#E2D9C8] bg-[#F7F3EC] p-0.5"
+            className="inline-flex shrink-0 rounded-lg border border-[#E2E8F0] bg-[#F5F7FB] p-0.5"
           >
             <button
               type="button"
@@ -701,8 +701,8 @@ export function FamilyCareJournal({
               aria-pressed={composerMode === 'care-note'}
               className={`inline-flex min-h-[34px] items-center gap-1 rounded-md px-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 composerMode === 'care-note'
-                  ? 'bg-[#145C52] text-[#FFFDF9]'
-                  : 'text-[#3D524C] hover:text-[#142320]'
+                  ? 'bg-[#1652A8] text-[#FFFFFF]'
+                  : 'text-[#334155] hover:text-[#0F172A]'
               }`}
             >
               <MessageSquareText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -714,8 +714,8 @@ export function FamilyCareJournal({
               aria-pressed={composerMode === 'shift-handover'}
               className={`inline-flex min-h-[34px] items-center gap-1 rounded-md px-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 composerMode === 'shift-handover'
-                  ? 'bg-[#9A6316] text-[#FFFDF9]'
-                  : 'text-[#3D524C] hover:text-[#142320]'
+                  ? 'bg-[#B45309] text-[#FFFFFF]'
+                  : 'text-[#334155] hover:text-[#0F172A]'
               }`}
             >
               <ArrowRightLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -735,8 +735,8 @@ export function FamilyCareJournal({
                     aria-pressed={selected}
                     className={`min-h-[34px] shrink-0 rounded-lg px-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                       selected
-                        ? 'border border-[#145C52] bg-[#E6F1ED] text-[#145C52]'
-                        : 'border border-[#E2D9C8] bg-[#FFFDF9] text-[#3D524C] hover:border-[#145C52]'
+                        ? 'border border-[#1652A8] bg-[#EAF2FC] text-[#1652A8]'
+                        : 'border border-[#E2E8F0] bg-[#FFFFFF] text-[#334155] hover:border-[#1652A8]'
                     }`}
                   >
                     {item}
@@ -749,9 +749,9 @@ export function FamilyCareJournal({
 
         {/* Shift Handover Details Strip */}
         {composerMode === 'shift-handover' && (
-          <div className="rounded-xl border border-[#E8D1A7] bg-[#FBF2E1] px-3 py-2.5 space-y-2">
+          <div className="rounded-xl border border-[#FDE68A] bg-[#FEF7E6] px-3 py-2.5 space-y-2">
             <div className="flex items-center gap-1.5 overflow-x-auto">
-              <span className="text-xs font-semibold text-[#9A6316] shrink-0 mr-0.5">Shift:</span>
+              <span className="text-xs font-semibold text-[#B45309] shrink-0 mr-0.5">Shift:</span>
               {SHIFT_WINDOWS.map((win) => (
                 <button
                   key={win}
@@ -760,8 +760,8 @@ export function FamilyCareJournal({
                   aria-pressed={shiftWindow === win}
                   className={`min-h-[32px] shrink-0 rounded-md px-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     shiftWindow === win
-                      ? 'bg-[#9A6316] text-[#FFFDF9]'
-                      : 'border border-[#E8D1A7] bg-[#FFFDF9] text-[#3D524C] hover:border-[#9A6316]'
+                      ? 'bg-[#B45309] text-[#FFFFFF]'
+                      : 'border border-[#FDE68A] bg-[#FFFFFF] text-[#334155] hover:border-[#B45309]'
                   }`}
                 >
                   {win}
@@ -769,12 +769,12 @@ export function FamilyCareJournal({
               ))}
             </div>
 
-            <label className="flex items-start gap-2 text-xs text-[#3D524C] cursor-pointer">
+            <label className="flex items-start gap-2 text-xs text-[#334155] cursor-pointer">
               <input
                 type="checkbox"
                 checked={includeProgressSnapshot}
                 onChange={(e) => setIncludeProgressSnapshot(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-[#CFC4AE] accent-[#145C52]"
+                className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] accent-[#1652A8]"
               />
               <span>Include today&apos;s progress ({progressSnapshot})</span>
             </label>
@@ -802,7 +802,7 @@ export function FamilyCareJournal({
                   ? `${shiftWindow} handover: medicines given, meals, what to watch next...`
                   : 'Write a quick update for family...'
               }
-              className="block w-full min-h-[44px] max-h-[112px] resize-none rounded-xl border border-[#CFC4AE] bg-[#F7F3EC] px-3.5 py-2.5 text-sm leading-snug text-[#142320] placeholder:text-[#61756F] focus:bg-[#FFFDF9]"
+              className="block w-full min-h-[44px] max-h-[112px] resize-none rounded-xl border border-[#CBD5E1] bg-[#F5F7FB] px-3.5 py-2.5 text-sm leading-snug text-[#0F172A] placeholder:text-[#64748B] focus:bg-[#FFFFFF]"
             />
           </div>
 
@@ -812,10 +812,10 @@ export function FamilyCareJournal({
             aria-label={
               composerMode === 'shift-handover' ? 'Post shift handover' : 'Send care note'
             }
-            className={`inline-flex h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl px-3.5 text-sm font-semibold text-[#FFFDF9] transition-colors disabled:opacity-45 whitespace-nowrap cursor-pointer ${
+            className={`inline-flex h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl px-3.5 text-sm font-semibold text-[#FFFFFF] transition-colors disabled:opacity-45 whitespace-nowrap cursor-pointer ${
               composerMode === 'shift-handover'
-                ? 'bg-[#9A6316] hover:bg-[#7D4F11]'
-                : 'bg-[#145C52] hover:bg-[#0E473F]'
+                ? 'bg-[#B45309] hover:bg-[#7D4F11]'
+                : 'bg-[#1652A8] hover:bg-[#103F85]'
             }`}
           >
             {sending ? (

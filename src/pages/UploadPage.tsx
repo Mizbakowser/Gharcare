@@ -231,15 +231,15 @@ export function UploadPage({
   return (
     <div className="space-y-8">
       {/* Structured Page Header */}
-      <div className="border-b border-[#E2D9C8] pb-5">
-        <p className="text-xs font-medium text-[#61756F]">
+      <div className="border-b border-[#E2E8F0] pb-5">
+        <p className="text-xs font-medium text-[#64748B]">
           Step 1 of 2 · Upload &amp; Extract
         </p>
-        <h1 className="mt-1 font-display text-balance text-[clamp(1.55rem,4vw,2.1rem)] font-semibold leading-tight text-[#142320]">
+        <h1 className="mt-1 font-display text-balance text-[clamp(1.55rem,4vw,2.1rem)] font-semibold leading-tight text-[#0F172A]">
           Upload discharge summary
         </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#3D524C]">
-          Upload a PDF or photo (max 5 MB), or paste the text. GharCare quotes exact source lines, marks unclear details as <strong className="font-semibold text-[#142320]">&ldquo;Ask your doctor&rdquo;</strong>, and waits for your confirmation before saving.
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#334155]">
+          Upload a PDF or photo (max 5 MB), or paste the text. GharCare quotes exact source lines, marks unclear details as <strong className="font-semibold text-[#0F172A]">&ldquo;Ask your doctor&rdquo;</strong>, and waits for your confirmation before saving.
         </p>
       </div>
 
@@ -248,14 +248,14 @@ export function UploadPage({
       {/* Primary Full-Width Input Card */}
       <section
         aria-labelledby="input-heading"
-        className="rounded-xl border border-[#E2D9C8] bg-[#FFFDF9] p-5 sm:p-6"
+        className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6"
       >
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-          <h2 id="input-heading" className="font-display text-lg font-semibold text-[#142320]">
+          <h2 id="input-heading" className="font-display text-lg font-semibold text-[#0F172A]">
             Add discharge instructions
           </h2>
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#61756F]">
-            <Lock className="h-3.5 w-3.5 text-[#145C52]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B]">
+            <Lock className="h-3.5 w-3.5 text-[#1652A8]" aria-hidden="true" />
             Not stored on server
           </span>
         </div>
@@ -272,37 +272,37 @@ export function UploadPage({
           />
           <label
             htmlFor="summary-file-input"
-            className="flex min-h-[112px] w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#CFC4AE] bg-[#F7F3EC] px-4 py-5 text-center transition-colors hover:border-[#145C52] hover:bg-[#E6F1ED]/50 cursor-pointer"
+            className="flex min-h-[112px] w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#CBD5E1] bg-[#F5F7FB] px-4 py-5 text-center transition-colors hover:border-[#1652A8] hover:bg-[#EAF2FC]/50 cursor-pointer"
           >
             {processingFile ? (
-              <Loader2 className="h-5 w-5 animate-spin text-[#145C52]" strokeWidth={2} aria-hidden="true" />
+              <Loader2 className="h-5 w-5 animate-spin text-[#1652A8]" strokeWidth={2} aria-hidden="true" />
             ) : sourceType === 'image' && fileName ? (
-              <FileImage className="h-5 w-5 text-[#145C52]" strokeWidth={1.9} aria-hidden="true" />
+              <FileImage className="h-5 w-5 text-[#1652A8]" strokeWidth={1.9} aria-hidden="true" />
             ) : (
-              <FileUp className="h-5 w-5 text-[#145C52]" strokeWidth={1.9} aria-hidden="true" />
+              <FileUp className="h-5 w-5 text-[#1652A8]" strokeWidth={1.9} aria-hidden="true" />
             )}
-            <span className="max-w-full break-words text-sm font-semibold text-[#142320]">
+            <span className="max-w-full break-words text-sm font-semibold text-[#0F172A]">
               {processingFile
                 ? 'Checking file...'
                 : fileName
                 ? `${fileName} (${formatFileSize(fileSizeBytes)})`
                 : 'Choose a PDF, image, or text file'}
             </span>
-            <span className="font-mono text-xs text-[#61756F]">
+            <span className="font-mono text-xs text-[#64748B]">
               PDF, JPG, PNG, WebP, TXT, MD · Max 5 MB
             </span>
           </label>
         </div>
 
         {imagePreviewDataUrl && (
-          <div className="mt-4 rounded-xl border border-[#E2D9C8] bg-[#F7F3EC] p-3.5">
-            <p className="mb-2 text-xs font-medium text-[#3D524C]">
+          <div className="mt-4 rounded-xl border border-[#E2E8F0] bg-[#F5F7FB] p-3.5">
+            <p className="mb-2 text-xs font-medium text-[#334155]">
               Uploaded image preview
             </p>
             <img
               src={imagePreviewDataUrl}
               alt={`Uploaded discharge summary preview: ${fileName || 'image'}`}
-              className="max-h-64 rounded-lg border border-[#E2D9C8] bg-[#FFFDF9] object-contain"
+              className="max-h-64 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] object-contain"
             />
           </div>
         )}
@@ -310,7 +310,7 @@ export function UploadPage({
         <div className="mt-5">
           <label
             htmlFor="discharge-textarea"
-            className="block text-sm font-medium text-[#142320]"
+            className="block text-sm font-medium text-[#0F172A]"
           >
             Or paste discharge summary text
           </label>
@@ -325,7 +325,7 @@ export function UploadPage({
               if (errorMsg) setErrorMsg(null);
             }}
             placeholder="Example: Amoxicillin 500 mg PO BID x 5 days with meals. Follow up PCP in 7 days. Call clinic if fever >= 100.4°F..."
-            className="mt-1.5 w-full rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] p-3.5 text-sm leading-relaxed text-[#142320] placeholder:text-[#94A3B8] focus:border-[#145C52]"
+            className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] p-3.5 text-sm leading-relaxed text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#1652A8]"
           />
         </div>
 
@@ -348,7 +348,7 @@ export function UploadPage({
         {feedbackMsg && (
           <div
             role="status"
-            className="mt-4 flex flex-col gap-3 rounded-lg border border-[#B8DFD4] bg-[#E6F1ED] px-4 py-3 text-sm text-[#145C52] sm:flex-row sm:items-center sm:justify-between"
+            className="mt-4 flex flex-col gap-3 rounded-lg border border-[#BFDBFE] bg-[#EAF2FC] px-4 py-3 text-sm text-[#1652A8] sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="flex items-start gap-2 min-w-0">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -358,7 +358,7 @@ export function UploadPage({
               <button
                 type="button"
                 onClick={() => onNavigate('care-plan')}
-                className="inline-flex min-h-[38px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg bg-[#145C52] px-3.5 text-xs font-semibold text-white hover:bg-[#105234] whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex min-h-[38px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg bg-[#1652A8] px-3.5 text-xs font-semibold text-white hover:bg-[#105234] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Open Care Plan
                 <ArrowRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -372,7 +372,7 @@ export function UploadPage({
             type="button"
             disabled={extracting || processingFile || saving}
             onClick={handleExtractForReview}
-            className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#145C52] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#0E473F] disabled:opacity-60 whitespace-nowrap cursor-pointer"
+            className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#1652A8] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#103F85] disabled:opacity-60 whitespace-nowrap cursor-pointer"
           >
             {extracting && <Loader2 className="h-4 w-4 animate-spin shrink-0" strokeWidth={2} aria-hidden="true" />}
             {extracting ? 'Extracting details...' : 'Extract for Review'}
@@ -382,7 +382,7 @@ export function UploadPage({
             type="button"
             onClick={handleClear}
             disabled={extracting || processingFile}
-            className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-5 text-sm font-semibold text-[#142320] transition-colors hover:bg-[#EFEAE0] disabled:opacity-50 whitespace-nowrap cursor-pointer"
+            className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#EDF2F8] disabled:opacity-50 whitespace-nowrap cursor-pointer"
           >
             <RotateCcw className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
             Clear
@@ -397,7 +397,7 @@ export function UploadPage({
             <p className="text-xs font-medium text-[#92400E]">
               Made-up sample · Fictional only
             </p>
-            <h2 className="mt-1.5 font-display text-base font-semibold text-[#142320]">
+            <h2 className="mt-1.5 font-display text-base font-semibold text-[#0F172A]">
               Try our example summary
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-[#5C3200]">
@@ -417,15 +417,15 @@ export function UploadPage({
           </button>
         </div>
 
-        <div className="rounded-xl border border-[#E2D9C8] bg-[#FFFDF9] p-5 sm:p-6">
-          <h3 className="font-display text-base font-semibold text-[#142320]">
+        <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6">
+          <h3 className="font-display text-base font-semibold text-[#0F172A]">
             How extraction stays honest
           </h3>
-          <ul className="mt-3 divide-y divide-[#EFEAE0] text-sm leading-relaxed text-[#3D524C]">
+          <ul className="mt-3 divide-y divide-[#EDF2F8] text-sm leading-relaxed text-[#334155]">
             <li className="py-2 first:pt-0">Extracts medicines, follow-ups, restrictions, and warning signs.</li>
             <li className="py-2">Quotes the exact line from your summary on every item.</li>
-            <li className="py-2">Marks anything missing or unclear as <strong className="font-semibold text-[#142320]">&ldquo;Ask your doctor&rdquo;</strong>.</li>
-            <li className="py-2 last:pb-0">Nothing saves until you click <strong className="font-semibold text-[#142320]">Confirm &amp; Save</strong>.</li>
+            <li className="py-2">Marks anything missing or unclear as <strong className="font-semibold text-[#0F172A]">&ldquo;Ask your doctor&rdquo;</strong>.</li>
+            <li className="py-2 last:pb-0">Nothing saves until you click <strong className="font-semibold text-[#0F172A]">Confirm &amp; Save</strong>.</li>
           </ul>
         </div>
       </div>
@@ -444,13 +444,13 @@ export function UploadPage({
       )}
 
       {/* Currently Saved Summary */}
-      <section className="rounded-xl border border-[#E2D9C8] bg-[#FFFDF9] p-5 sm:p-6">
+      <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <h2 className="font-display text-base font-semibold text-[#142320]">
+            <h2 className="font-display text-base font-semibold text-[#0F172A]">
               Currently saved Care Plan summary
             </h2>
-            <p className="mt-0.5 text-sm text-[#61756F] break-words">
+            <p className="mt-0.5 text-sm text-[#64748B] break-words">
               {summary.patientName} · {summary.dischargeDate} · {summary.medications.length} medicines
               {summary.fileName ? ` · ${summary.fileName}` : ''}
             </p>
@@ -459,14 +459,14 @@ export function UploadPage({
             <button
               type="button"
               onClick={() => setShowOriginal((prev) => !prev)}
-              className="min-h-[42px] w-full sm:w-auto rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-4 text-sm font-semibold text-[#142320] hover:bg-[#EFEAE0] transition-colors cursor-pointer"
+              className="min-h-[42px] w-full sm:w-auto rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#0F172A] hover:bg-[#EDF2F8] transition-colors cursor-pointer"
             >
               {showOriginal ? 'Hide original text' : 'View original text'}
             </button>
             <button
               type="button"
               onClick={() => onNavigate('care-plan')}
-              className="min-h-[42px] w-full sm:w-auto rounded-lg bg-[#145C52] px-4 text-sm font-semibold text-white hover:bg-[#0E473F] transition-colors cursor-pointer"
+              className="min-h-[42px] w-full sm:w-auto rounded-lg bg-[#1652A8] px-4 text-sm font-semibold text-white hover:bg-[#103F85] transition-colors cursor-pointer"
             >
               Go to Care Plan
             </button>
@@ -475,11 +475,11 @@ export function UploadPage({
 
         {showOriginal && (
           summary.rawText.trim() ? (
-            <pre className="mt-4 overflow-x-auto rounded-lg border border-[#E2D9C8] bg-[#F7F3EC] p-4 font-mono text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words text-[#142320]">
+            <pre className="mt-4 overflow-x-auto rounded-lg border border-[#E2E8F0] bg-[#F5F7FB] p-4 font-mono text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words text-[#0F172A]">
               {summary.rawText}
             </pre>
           ) : (
-            <p className="mt-4 rounded-lg border border-[#E2D9C8] bg-[#F7F3EC] p-4 text-sm text-[#61756F]">
+            <p className="mt-4 rounded-lg border border-[#E2E8F0] bg-[#F5F7FB] p-4 text-sm text-[#64748B]">
               No raw text was saved for this discharge summary.
             </p>
           )

@@ -683,7 +683,7 @@ export function DrillPage({
               } else if (checked && isSupportedAnswer) {
                 styleClass = 'border-[#2DD4BF] bg-[#0D3332] text-[#E6FAF7]';
               } else if (checked && isSelected) {
-                styleClass = 'border-[#E5B567] bg-[#2D2415] text-[#FDF2DC]';
+                styleClass = 'border-[#60A5FA] bg-[#2D2415] text-[#FDF2DC]';
               } else if (checked) {
                 styleClass = 'border-[#182E45] bg-[#0C1D30] text-[#7E99B0]';
               }
@@ -708,7 +708,7 @@ export function DrillPage({
                         : checked && isSupportedAnswer
                         ? 'bg-[#2DD4BF] text-[#081320]'
                         : checked && isSelected
-                        ? 'bg-[#E5B567] text-[#081320]'
+                        ? 'bg-[#60A5FA] text-[#081320]'
                         : 'bg-[#1D3854] text-[#C8DCEB]'
                     }`}
                   >
@@ -738,7 +738,7 @@ export function DrillPage({
                   />
                 ) : (
                   <AlertCircle
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#E5B567]"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#60A5FA]"
                     aria-hidden="true"
                   />
                 )}
@@ -757,7 +757,7 @@ export function DrillPage({
                         {copy.askBeforeLeavingLocalized ? (
                           <>
                             <span>{copy.askBeforeLeavingLocalized}</span>{' '}
-                            <span lang="en" className="text-sm font-semibold text-[#E5B567]">
+                            <span lang="en" className="text-sm font-semibold text-[#60A5FA]">
                               ({ASK_BEFORE_LEAVING_EXACT})
                             </span>
                           </>
@@ -871,7 +871,7 @@ export function DrillPage({
               >
                 <div className="flex items-start gap-2.5">
                   <AlertCircle
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#E5B567]"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#60A5FA]"
                     strokeWidth={2}
                     aria-hidden="true"
                   />
@@ -905,10 +905,10 @@ export function DrillPage({
                 </dd>
               </div>
               <div className="p-3.5">
-                <dt className="text-xs font-medium text-[#E5B567]">
+                <dt className="text-xs font-medium text-[#60A5FA]">
                   {copy.metricIncorrect}
                 </dt>
-                <dd className="mt-1 font-mono text-xl font-medium text-[#E5B567] tabular-nums">
+                <dd className="mt-1 font-mono text-xl font-medium text-[#60A5FA] tabular-nums">
                   {incorrectCount}/{situations.length}
                 </dd>
               </div>
@@ -989,7 +989,7 @@ export function DrillPage({
                       : copy.statusNeedsClarification;
 
                   const statusTextClass =
-                    outcome === 'understood' ? 'text-[#5EEAD4]' : 'text-[#E5B567]';
+                    outcome === 'understood' ? 'text-[#5EEAD4]' : 'text-[#60A5FA]';
 
                   return (
                     <li key={s.id} className="space-y-2 py-4">

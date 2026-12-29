@@ -1,5 +1,4 @@
 import type { RefObject } from 'react';
-import { Languages } from 'lucide-react';
 import {
   GLOBAL_VOICE_COPY,
   LANGUAGE_OPTIONS,
@@ -26,63 +25,41 @@ export function PageVoiceBar({
   const copy = GLOBAL_VOICE_COPY[language];
 
   return (
-    <div
-      className={`no-print no-read-aloud mb-7 flex flex-col gap-3 border-b pb-3.5 sm:flex-row sm:items-center sm:justify-between ${
-        nightMode ? 'border-[#1A3148]' : 'border-[#E2D9C8]/80'
-      }`}
-    >
-      {/* Language Segmented Selector */}
-      <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-        <span
-          className={`inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap ${
-            nightMode ? 'text-[#8BA6BD]' : 'text-[#61756F]'
-          }`}
-        >
-          <Languages
-            className={`h-3.5 w-3.5 shrink-0 ${
-              nightMode ? 'text-[#2DD4BF]' : 'text-[#145C52]'
-            }`}
-            aria-hidden="true"
-          />
-          {copy.languageLabel}
-        </span>
-
-        <div
-          role="group"
-          aria-label={copy.languageLabel}
-          className={`grid flex-1 grid-cols-3 gap-1 rounded-lg border p-0.5 sm:inline-flex sm:flex-none ${
-            nightMode
-              ? 'border-[#1E3750] bg-[#0B192B]'
-              : 'border-[#E2D9C8] bg-[#FFFDF9]'
-          }`}
-        >
-          {LANGUAGE_OPTIONS.map((opt) => {
-            const active = language === opt.id;
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => onChangeLanguage(opt.id)}
-                aria-pressed={active}
-                lang={opt.id}
-                className={`min-h-[36px] rounded-md px-2.5 sm:px-3.5 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                  active
-                    ? nightMode
-                      ? 'bg-[#2DD4BF] text-[#081320]'
-                      : 'bg-[#145C52] text-[#FFFDF9]'
-                    : nightMode
-                    ? 'text-[#A8C0D4] hover:text-white'
-                    : 'text-[#3D524C] hover:text-[#142320]'
-                }`}
-              >
-                {opt.nativeLabel}
-              </button>
-            );
-          })}
-        </div>
+    <div className="no-print no-read-aloud mb-6 flex flex-wrap items-center justify-between gap-3">
+      {/* Minimal Borderless Language Switcher */}
+      <div
+        role="group"
+        aria-label={copy.languageLabel}
+        className={`inline-flex items-center gap-0.5 rounded-lg p-0.5 ${
+          nightMode ? 'bg-[#0F2237]' : 'bg-[#EDF2F8]/80'
+        }`}
+      >
+        {LANGUAGE_OPTIONS.map((opt) => {
+          const active = language === opt.id;
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => onChangeLanguage(opt.id)}
+              aria-pressed={active}
+              lang={opt.id}
+              className={`min-h-[34px] rounded-md px-3 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                active
+                  ? nightMode
+                    ? 'bg-[#173652] text-[#5EEAD4]'
+                    : 'bg-[#FFFFFF] text-[#0F172A] shadow-[0_1px_2px_rgba(20,35,32,0.06)]'
+                  : nightMode
+                  ? 'text-[#8BA6BD] hover:text-[#EBF4F7]'
+                  : 'text-[#64748B] hover:text-[#0F172A]'
+              }`}
+            >
+              {opt.nativeLabel}
+            </button>
+          );
+        })}
       </div>
 
-      {/* Universal Read Aloud Button for the Current Page */}
+      {/* Compact Read Aloud Trigger */}
       <ReadAloudButton
         getText={() => extractReadablePageText(contentRef.current)}
         resetKey={`${resetKey}:${language}`}
@@ -92,7 +69,6 @@ export function PageVoiceBar({
         loadingLabel={copy.startingAudioLabel}
         nightMode={nightMode}
         compact
-        className="w-full sm:w-auto [&>button]:w-full sm:[&>button]:w-auto"
       />
     </div>
   );

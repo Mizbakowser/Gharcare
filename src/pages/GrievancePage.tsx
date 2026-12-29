@@ -143,55 +143,55 @@ export function GrievancePage({ userProfile, onNavigate }: GrievancePageProps) {
 
   return (
     <div className="space-y-6">
-      <header className="border-b border-[#E2D9C8] pb-5">
-        <p className="text-xs font-medium text-[#61756F]">
+      <header className="border-b border-[#E2E8F0] pb-5">
+        <p className="text-xs font-medium text-[#64748B]">
           India DPDP Act · EU GDPR · US COPPA / CCPA
         </p>
-        <h1 className="mt-1.5 font-display text-balance text-[clamp(1.55rem,4vw,2.1rem)] font-semibold leading-tight tracking-tight text-[#142320]">
+        <h1 className="mt-1.5 font-display text-balance text-[clamp(1.55rem,4vw,2.1rem)] font-semibold leading-tight tracking-tight text-[#0F172A]">
           Grievance Officer &amp; Data Protection Contact
         </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#3D524C]">
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#334155]">
           Contact our designated Grievance Officer / Data Protection Officer for privacy complaints, parental consent inquiries, data rights requests, or security concerns.
         </p>
       </header>
 
       {/* Contact Details Card */}
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-[#E2D9C8] bg-[#FFFDF9] p-5 space-y-2.5">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#142320]">
-            <Mail className="h-4 w-4 text-[#145C52]" aria-hidden="true" />
+        <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 space-y-2.5">
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
+            <Mail className="h-4 w-4 text-[#1652A8]" aria-hidden="true" />
             Dedicated Data Protection Contact
           </div>
-          <p className="text-sm text-[#3D524C]">
-            <strong className="font-semibold text-[#142320]">Role:</strong> Designated Grievance Officer (DPDP) &amp; Data Protection Officer (GDPR / CCPA)
+          <p className="text-sm text-[#334155]">
+            <strong className="font-semibold text-[#0F172A]">Role:</strong> Designated Grievance Officer (DPDP) &amp; Data Protection Officer (GDPR / CCPA)
           </p>
-          <p className="text-sm text-[#3D524C]">
-            <strong className="font-semibold text-[#142320]">Email:</strong>{' '}
+          <p className="text-sm text-[#334155]">
+            <strong className="font-semibold text-[#0F172A]">Email:</strong>{' '}
             <a
               href={`mailto:${GRIEVANCE_OFFICER_EMAIL}`}
-              className="font-mono font-semibold text-[#145C52] underline underline-offset-2"
+              className="font-mono font-semibold text-[#1652A8] underline underline-offset-2"
             >
               {GRIEVANCE_OFFICER_EMAIL}
             </a>
           </p>
-          <p className="text-xs text-[#61756F]">
+          <p className="text-xs text-[#64748B]">
             Office placeholder: [Designated Grievance Officer Name], [Organization Legal Name], [Registered City, Country].
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#E2D9C8] bg-[#FFFDF9] p-5 space-y-2.5">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#142320]">
-            <Clock className="h-4 w-4 text-[#145C52]" aria-hidden="true" />
+        <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 space-y-2.5">
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
+            <Clock className="h-4 w-4 text-[#1652A8]" aria-hidden="true" />
             Response Timelines (SLA)
           </div>
-          <ul className="list-disc space-y-1.5 pl-5 text-sm text-[#3D524C]">
+          <ul className="list-disc space-y-1.5 pl-5 text-sm text-[#334155]">
             <li>Written acknowledgement within <strong>48 hours</strong> of receipt.</li>
             <li>Substantive resolution within <strong>30 calendar days</strong> (India DPDP, EU GDPR, US CCPA).</li>
             <li>For self-service JSON export, consent withdrawal, or permanent account deletion, use{' '}
               <button
                 type="button"
                 onClick={() => onNavigate('privacy-controls')}
-                className="font-semibold text-[#145C52] underline underline-offset-2 cursor-pointer"
+                className="font-semibold text-[#1652A8] underline underline-offset-2 cursor-pointer"
               >
                 Privacy &amp; Data Controls
               </button>
@@ -202,14 +202,14 @@ export function GrievancePage({ userProfile, onNavigate }: GrievancePageProps) {
       </section>
 
       {/* Complaint Submission Form */}
-      <section className="rounded-xl border border-[#E2D9C8] bg-[#FFFDF9] p-5 sm:p-7">
+      <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-7">
         <div className="flex items-start gap-3">
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#145C52]" aria-hidden="true" />
+          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#1652A8]" aria-hidden="true" />
           <div>
-            <h2 className="font-display text-lg font-semibold text-[#142320]">
+            <h2 className="font-display text-lg font-semibold text-[#0F172A]">
               Submit a privacy grievance or data rights complaint
             </h2>
-            <p className="mt-1 text-sm text-[#3D524C]">
+            <p className="mt-1 text-sm text-[#334155]">
               Every submission receives a tracked reference ID. Please do not paste sensitive medical prescriptions in this general complaint box unless necessary.
             </p>
           </div>
@@ -218,7 +218,7 @@ export function GrievancePage({ userProfile, onNavigate }: GrievancePageProps) {
         {receipt && (
           <div
             role="status"
-            className="mt-5 rounded-xl border border-[#B8DFD4] bg-[#EAF6EF] p-4 text-sm text-[#145C52] space-y-1.5"
+            className="mt-5 rounded-xl border border-[#BFDBFE] bg-[#EAF6EF] p-4 text-sm text-[#1652A8] space-y-1.5"
           >
             <div className="flex items-center gap-2 font-semibold">
               <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -232,8 +232,8 @@ export function GrievancePage({ userProfile, onNavigate }: GrievancePageProps) {
         <form onSubmit={(e) => void handleSubmit(e)} className="mt-5 space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="grv-name" className="block text-sm font-medium text-[#142320]">
-                Full name <span className="text-[#C83E37]">*</span>
+              <label htmlFor="grv-name" className="block text-sm font-medium text-[#0F172A]">
+                Full name <span className="text-[#DC2626]">*</span>
               </label>
               <input
                 id="grv-name"
@@ -242,13 +242,13 @@ export function GrievancePage({ userProfile, onNavigate }: GrievancePageProps) {
                 maxLength={120}
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-3.5 text-sm text-[#142320]"
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-sm text-[#0F172A]"
               />
             </div>
 
             <div>
-              <label htmlFor="grv-email" className="block text-sm font-medium text-[#142320]">
-                Contact email <span className="text-[#C83E37]">*</span>
+              <label htmlFor="grv-email" className="block text-sm font-medium text-[#0F172A]">
+                Contact email <span className="text-[#DC2626]">*</span>
               </label>
               <input
                 id="grv-email"
@@ -257,19 +257,19 @@ export function GrievancePage({ userProfile, onNavigate }: GrievancePageProps) {
                 maxLength={254}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-3.5 text-sm text-[#142320]"
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-sm text-[#0F172A]"
               />
             </div>
 
             <div>
-              <label htmlFor="grv-region" className="block text-sm font-medium text-[#142320]">
+              <label htmlFor="grv-region" className="block text-sm font-medium text-[#0F172A]">
                 Applicable region
               </label>
               <select
                 id="grv-region"
                 value={region}
                 onChange={(e) => setRegion(e.target.value as PrivacyRegion)}
-                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-3.5 text-sm text-[#142320]"
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-sm text-[#0F172A]"
               >
                 {REGION_OPTIONS.map((opt) => (
                   <option key={opt.id} value={opt.id}>
@@ -280,14 +280,14 @@ export function GrievancePage({ userProfile, onNavigate }: GrievancePageProps) {
             </div>
 
             <div>
-              <label htmlFor="grv-category" className="block text-sm font-medium text-[#142320]">
+              <label htmlFor="grv-category" className="block text-sm font-medium text-[#0F172A]">
                 Request category
               </label>
               <select
                 id="grv-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as GrievanceCategory)}
-                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-3.5 text-sm text-[#142320]"
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-sm text-[#0F172A]"
               >
                 {GRIEVANCE_CATEGORIES.map((item) => (
                   <option key={item.id} value={item.id}>
@@ -299,8 +299,8 @@ export function GrievancePage({ userProfile, onNavigate }: GrievancePageProps) {
           </div>
 
           <div>
-            <label htmlFor="grv-details" className="block text-sm font-medium text-[#142320]">
-              Description of your request or complaint <span className="text-[#C83E37]">*</span>
+            <label htmlFor="grv-details" className="block text-sm font-medium text-[#0F172A]">
+              Description of your request or complaint <span className="text-[#DC2626]">*</span>
             </label>
             <textarea
               id="grv-details"
@@ -311,23 +311,23 @@ export function GrievancePage({ userProfile, onNavigate }: GrievancePageProps) {
               value={details}
               onChange={(e) => setDetails(e.target.value)}
               placeholder="Describe the privacy concern, data right request, or parental consent matter..."
-              className="mt-1.5 w-full rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-[#142320]"
+              className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#0F172A]"
             />
           </div>
 
-          <label className="flex items-start gap-2.5 rounded-lg border border-[#E2D9C8] bg-[#F7F3EC] p-3.5 text-xs leading-relaxed text-[#3D524C] cursor-pointer">
+          <label className="flex items-start gap-2.5 rounded-lg border border-[#E2E8F0] bg-[#F5F7FB] p-3.5 text-xs leading-relaxed text-[#334155] cursor-pointer">
             <input
               type="checkbox"
               checked={acknowledged}
               onChange={(e) => setAcknowledged(e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-[#145C52]"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#1652A8]"
             />
             <span>
               I confirm the information provided is accurate and consent to the Grievance Officer / Data Protection Officer contacting me at the email above to resolve this request under our{' '}
               <button
                 type="button"
                 onClick={() => onNavigate('privacy')}
-                className="font-semibold text-[#145C52] underline underline-offset-2 cursor-pointer"
+                className="font-semibold text-[#1652A8] underline underline-offset-2 cursor-pointer"
               >
                 Privacy Policy
               </button>
@@ -341,7 +341,7 @@ export function GrievancePage({ userProfile, onNavigate }: GrievancePageProps) {
             <button
               type="submit"
               disabled={submitting || !acknowledged}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#142320] px-6 text-sm font-semibold text-white hover:bg-[#145C52] disabled:bg-[#CFC4AE] disabled:text-[#61756F] disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#0F172A] px-6 text-sm font-semibold text-white hover:bg-[#1652A8] disabled:bg-[#CBD5E1] disabled:text-[#64748B] disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               {submitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -356,33 +356,33 @@ export function GrievancePage({ userProfile, onNavigate }: GrievancePageProps) {
 
       {/* Signed-in user's past grievance history */}
       {userProfile && (
-        <section className="rounded-xl border border-[#E2D9C8] bg-[#FFFDF9] p-5 sm:p-6">
-          <h2 className="font-display text-base font-semibold text-[#142320]">
+        <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6">
+          <h2 className="font-display text-base font-semibold text-[#0F172A]">
             Your submitted privacy requests
           </h2>
           {loadingHistory ? (
-            <p className="mt-3 text-sm text-[#61756F]">Loading your past requests...</p>
+            <p className="mt-3 text-sm text-[#64748B]">Loading your past requests...</p>
           ) : pastRequests.length === 0 ? (
-            <p className="mt-2 text-sm text-[#61756F]">
+            <p className="mt-2 text-sm text-[#64748B]">
               You have not submitted any grievance or data protection tickets yet.
             </p>
           ) : (
-            <ul className="mt-4 divide-y divide-[#EFEAE0]">
+            <ul className="mt-4 divide-y divide-[#EDF2F8]">
               {pastRequests.map((req) => (
                 <li key={req.ticketId} className="py-3 space-y-1 text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono font-semibold text-[#142320]">
+                    <span className="font-mono font-semibold text-[#0F172A]">
                       {req.ticketId}
                     </span>
-                    <span className="text-xs font-semibold uppercase tracking-wide text-[#145C52]">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-[#1652A8]">
                       {req.status}
                     </span>
                   </div>
-                  <p className="text-xs text-[#61756F]">
+                  <p className="text-xs text-[#64748B]">
                     {req.category} · Region: {req.region} ·{' '}
                     {new Date(req.createdAtMs).toLocaleDateString()}
                   </p>
-                  <p className="text-[#3D524C] break-words">{req.details}</p>
+                  <p className="text-[#334155] break-words">{req.details}</p>
                 </li>
               ))}
             </ul>

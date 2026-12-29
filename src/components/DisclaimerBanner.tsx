@@ -16,23 +16,23 @@ export function DisclaimerBanner({
       aria-label="Medical boundary notice"
       className={
         nightMode
-          ? 'border-b border-[#1A3148] bg-[#0D1C2E] text-[#A8C0D4]'
-          : 'border-b border-[#E2D9C8] bg-[#EFEAE0] text-[#3D524C]'
+          ? 'border-b border-[#1A3148]/70 bg-[#0B192B]/60 text-[#8BA6BD]'
+          : 'border-b border-[#E2E8F0]/70 bg-[#F5F7FB] text-[#64748B]'
       }
     >
       <div
-        className={`mx-auto flex max-w-6xl items-center gap-2 px-4 sm:px-6 lg:px-8 ${
-          compact ? 'py-1.5 text-xs' : 'py-2 text-xs sm:text-[0.84rem]'
+        className={`mx-auto flex max-w-[1080px] items-center gap-2 px-4 sm:px-8 lg:px-12 ${
+          compact ? 'py-1.5 text-[11px]' : 'py-1.5 text-xs'
         }`}
       >
         <Info
           className={`h-3.5 w-3.5 shrink-0 ${
-            nightMode ? 'text-[#2DD4BF]' : 'text-[#145C52]'
+            nightMode ? 'text-[#2DD4BF]/80' : 'text-[#1652A8]/80'
           }`}
           strokeWidth={2}
           aria-hidden="true"
         />
-        <p className="leading-snug font-medium break-words">
+        <p className="leading-snug font-normal break-words">
           {MANDATORY_DISCLAIMER}
         </p>
       </div>

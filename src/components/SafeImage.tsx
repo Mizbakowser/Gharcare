@@ -21,10 +21,10 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center gap-3 bg-[#EBE3D4] p-6 text-center text-[#142320] ${className}`}
+        className={`flex flex-col items-center justify-center gap-3 bg-[#E2E8F0] p-6 text-center text-[#0F172A] ${className}`}
       >
-        <HeartPulse className="h-10 w-10 text-[#145C52] opacity-85" aria-hidden="true" />
-        <span className="font-display text-sm font-semibold text-[#142320]">
+        <HeartPulse className="h-10 w-10 text-[#1652A8] opacity-85" aria-hidden="true" />
+        <span className="font-display text-sm font-semibold text-[#0F172A]">
           {fallbackTitle}
         </span>
       </div>

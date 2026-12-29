@@ -562,11 +562,11 @@ export function ReadAloudButton({
     const iconBtnStyle =
       tone === 'inverted'
         ? speaking || loadingAudio
-          ? 'bg-[#0E473F] text-[#E5B567]'
-          : 'text-[#D6ECE7] hover:bg-[#0E473F] hover:text-white'
+          ? 'bg-[#103F85] text-[#60A5FA]'
+          : 'text-[#D6ECE7] hover:bg-[#103F85] hover:text-white'
         : speaking || loadingAudio
-        ? 'bg-[#E6F1ED] text-[#145C52]'
-        : 'text-[#61756F] hover:bg-[#E6F1ED] hover:text-[#145C52]';
+        ? 'bg-[#EAF2FC] text-[#1652A8]'
+        : 'text-[#64748B] hover:bg-[#EAF2FC] hover:text-[#1652A8]';
 
     return (
       <button
@@ -594,10 +594,10 @@ export function ReadAloudButton({
       ? 'border-[#2DD4BF] bg-[#132D42] text-[#5EEAD4]'
       : 'border-[#25415C] bg-[#0F2237] text-[#EBF4F7] hover:border-[#2DD4BF]'
     : speaking
-    ? 'border-[#145C52] bg-[#E6F1ED] text-[#145C52]'
-    : 'border-[#CFC4AE] bg-[#FFFDF9] text-[#142320] hover:border-[#145C52]';
+    ? 'border-[#1652A8] bg-[#EAF2FC] text-[#1652A8]'
+    : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A] hover:border-[#1652A8]';
 
-  const iconColor = nightMode ? 'text-[#2DD4BF]' : 'text-[#145C52]';
+  const iconColor = nightMode ? 'text-[#2DD4BF]' : 'text-[#1652A8]';
 
   return (
     <div className={`inline-flex flex-col items-start gap-2 ${className}`}>
@@ -636,12 +636,12 @@ export function ReadAloudButton({
           className={`flex max-w-md items-start gap-2 rounded-lg border px-3 py-2 text-xs font-semibold leading-snug ${
             nightMode
               ? 'border-[#5C4724] bg-[#292112] text-[#EAB96B]'
-              : 'border-[#E8D1A7] bg-[#FBF2E1] text-[#6B3F0B]'
+              : 'border-[#FDE68A] bg-[#FEF7E6] text-[#6B3F0B]'
           }`}
         >
           <AlertCircle
             className={`mt-0.5 h-4 w-4 shrink-0 ${
-              nightMode ? 'text-[#EAB96B]' : 'text-[#9A6316]'
+              nightMode ? 'text-[#EAB96B]' : 'text-[#B45309]'
             }`}
             aria-hidden="true"
           />

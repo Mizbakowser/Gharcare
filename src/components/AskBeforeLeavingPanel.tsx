@@ -100,13 +100,13 @@ export function AskBeforeLeavingPanel({
       className={`rounded-xl border p-5 sm:p-6 space-y-5 ${
         nightMode
           ? 'border-[#1E3750] bg-[#0F2237] text-[#EBF4F7]'
-          : 'border-[#E2D9C8] bg-[#FFFDF9] text-[#142320]'
+          : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]'
       }`}
     >
       <div className="flex items-start gap-3">
         <ClipboardList
           className={`mt-0.5 h-6 w-6 shrink-0 ${
-            nightMode ? 'text-[#2DD4BF]' : 'text-[#145C52]'
+            nightMode ? 'text-[#2DD4BF]' : 'text-[#1652A8]'
           }`}
           strokeWidth={1.9}
           aria-hidden="true"
@@ -115,14 +115,14 @@ export function AskBeforeLeavingPanel({
           <h2
             id="ask-before-leaving-heading"
             className={`font-display text-lg sm:text-xl font-semibold ${
-              nightMode ? 'text-[#F1F8FA]' : 'text-[#142320]'
+              nightMode ? 'text-[#F1F8FA]' : 'text-[#0F172A]'
             }`}
           >
             {copy.askListHeading}
           </h2>
           <p
             className={`mt-1 text-sm leading-relaxed ${
-              nightMode ? 'text-[#A8C0D4]' : 'text-[#3D524C]'
+              nightMode ? 'text-[#A8C0D4]' : 'text-[#334155]'
             }`}
           >
             {copy.askListSubtitle}
@@ -148,7 +148,7 @@ export function AskBeforeLeavingPanel({
           className={`min-h-[44px] min-w-0 flex-1 rounded-lg border px-3.5 text-[0.95rem] ${
             nightMode
               ? 'border-[#274663] bg-[#081320] text-[#F1F8FA] placeholder:text-[#7C9BB5]'
-              : 'border-[#CFC4AE] bg-[#F7F3EC] text-[#142320] focus:bg-[#FFFDF9]'
+              : 'border-[#CBD5E1] bg-[#F5F7FB] text-[#0F172A] focus:bg-[#FFFFFF]'
           }`}
         />
         <button
@@ -157,7 +157,7 @@ export function AskBeforeLeavingPanel({
           className={`inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg px-4 text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer disabled:cursor-not-allowed ${
             nightMode
               ? 'bg-[#2DD4BF] text-[#081320] hover:bg-[#5EEAD4] disabled:bg-[#1E3750] disabled:text-[#7C9BB5]'
-              : 'bg-[#145C52] text-white hover:bg-[#0E473F] disabled:bg-[#E2D9C8] disabled:text-[#61756F]'
+              : 'bg-[#1652A8] text-white hover:bg-[#103F85] disabled:bg-[#E2E8F0] disabled:text-[#64748B]'
           }`}
         >
           <Plus className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -166,7 +166,7 @@ export function AskBeforeLeavingPanel({
       </form>
 
       {formError && (
-        <p role="alert" className="text-sm font-semibold text-[#C83E37]">
+        <p role="alert" className="text-sm font-semibold text-[#DC2626]">
           {formError}
         </p>
       )}
@@ -176,7 +176,7 @@ export function AskBeforeLeavingPanel({
           className={`rounded-lg border p-4 text-sm leading-relaxed ${
             nightMode
               ? 'border-[#1E3750] bg-[#0B192B] text-[#A8C0D4]'
-              : 'border-[#E2D9C8] bg-[#F7F3EC] text-[#61756F]'
+              : 'border-[#E2E8F0] bg-[#F5F7FB] text-[#64748B]'
           }`}
         >
           {copy.askListEmpty}
@@ -188,7 +188,7 @@ export function AskBeforeLeavingPanel({
             <div className="space-y-3">
               <h3
                 className={`text-xs font-semibold ${
-                  nightMode ? 'text-[#F5C675]' : 'text-[#9A6316]'
+                  nightMode ? 'text-[#F5C675]' : 'text-[#B45309]'
                 }`}
               >
                 {copy.askListUnresolvedHeading(unresolved.length)}
@@ -197,7 +197,7 @@ export function AskBeforeLeavingPanel({
                 className={`divide-y rounded-xl border overflow-hidden ${
                   nightMode
                     ? 'divide-[#2C3F54] border-[#4A3B22] bg-[#1A2433]'
-                    : 'divide-[#E8D1A7] border-[#E8D1A7] bg-[#FBF2E1]'
+                    : 'divide-[#FDE68A] border-[#FDE68A] bg-[#FEF7E6]'
                 }`}
               >
                 {unresolved.map((item) => {
@@ -207,7 +207,7 @@ export function AskBeforeLeavingPanel({
                       <div className="flex items-start gap-2.5">
                         <AlertCircle
                           className={`mt-0.5 h-5 w-5 shrink-0 ${
-                            nightMode ? 'text-[#F5C675]' : 'text-[#9A6316]'
+                            nightMode ? 'text-[#F5C675]' : 'text-[#B45309]'
                           }`}
                           strokeWidth={1.9}
                           aria-hidden="true"
@@ -215,7 +215,7 @@ export function AskBeforeLeavingPanel({
                         <div className="min-w-0 flex-1 space-y-1.5">
                           <p
                             className={`text-xs font-medium ${
-                              nightMode ? 'text-[#F5C675]' : 'text-[#9A6316]'
+                              nightMode ? 'text-[#F5C675]' : 'text-[#B45309]'
                             }`}
                           >
                             {copy.categoryLabels[item.category]}
@@ -223,7 +223,7 @@ export function AskBeforeLeavingPanel({
                           <p
                             lang="en"
                             className={`text-sm sm:text-base font-semibold leading-snug break-words ${
-                              nightMode ? 'text-[#F1F8FA]' : 'text-[#142320]'
+                              nightMode ? 'text-[#F1F8FA]' : 'text-[#0F172A]'
                             }`}
                           >
                             {item.question}
@@ -233,12 +233,12 @@ export function AskBeforeLeavingPanel({
                               className={`rounded-lg border px-3.5 py-2.5 ${
                                 nightMode
                                   ? 'border-[#274663] bg-[#0B192B]'
-                                  : 'border-[#E8D1A7] bg-[#FFFDF9]'
+                                  : 'border-[#FDE68A] bg-[#FFFFFF]'
                               }`}
                             >
                               <p
                                 className={`flex items-center gap-1.5 text-xs font-medium ${
-                                  nightMode ? 'text-[#5EEAD4]' : 'text-[#145C52]'
+                                  nightMode ? 'text-[#5EEAD4]' : 'text-[#1652A8]'
                                 }`}
                               >
                                 <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -247,7 +247,7 @@ export function AskBeforeLeavingPanel({
                               <p
                                 lang="en"
                                 className={`mt-1 text-xs leading-relaxed break-words ${
-                                  nightMode ? 'text-[#DCE9F2]' : 'text-[#142320]'
+                                  nightMode ? 'text-[#DCE9F2]' : 'text-[#0F172A]'
                                 }`}
                               >
                                 &ldquo;{item.sourceLine}&rdquo;
@@ -265,7 +265,7 @@ export function AskBeforeLeavingPanel({
                             className={`inline-flex min-h-[40px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg border px-3.5 text-sm font-semibold transition-colors cursor-pointer ${
                               nightMode
                                 ? 'border-[#614D2B] bg-[#0F2237] text-[#F5D69E] hover:bg-[#17304B]'
-                                : 'border-[#D5B57B] bg-[#FFFDF9] text-[#6B3F0B] hover:bg-[#FFFBF2]'
+                                : 'border-[#D5B57B] bg-[#FFFFFF] text-[#6B3F0B] hover:bg-[#FFFBF2]'
                             }`}
                           >
                             <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -277,13 +277,13 @@ export function AskBeforeLeavingPanel({
                           className={`no-print space-y-3 rounded-lg border p-4 ${
                             nightMode
                               ? 'border-[#274663] bg-[#0B192B]'
-                              : 'border-[#E2D9C8] bg-[#FFFDF9]'
+                              : 'border-[#E2E8F0] bg-[#FFFFFF]'
                           }`}
                         >
                           <label
                             htmlFor={`clarify-note-${item.id}`}
                             className={`block text-xs font-bold ${
-                              nightMode ? 'text-[#F1F8FA]' : 'text-[#142320]'
+                              nightMode ? 'text-[#F1F8FA]' : 'text-[#0F172A]'
                             }`}
                           >
                             {copy.clarifyConfirmPrompt}
@@ -298,19 +298,19 @@ export function AskBeforeLeavingPanel({
                             className={`w-full rounded-lg border px-3 py-2 text-sm ${
                               nightMode
                                 ? 'border-[#274663] bg-[#081320] text-[#F1F8FA]'
-                                : 'border-[#CFC4AE] bg-[#FFFDF9] text-[#142320]'
+                                : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A]'
                             }`}
                           />
                           <label
                             className={`flex items-start gap-2.5 text-xs font-semibold cursor-pointer ${
-                              nightMode ? 'text-[#DCE9F2]' : 'text-[#142320]'
+                              nightMode ? 'text-[#DCE9F2]' : 'text-[#0F172A]'
                             }`}
                           >
                             <input
                               type="checkbox"
                               checked={doctorConfirmedCheck}
                               onChange={(e) => setDoctorConfirmedCheck(e.target.checked)}
-                              className="mt-0.5 h-4 w-4 shrink-0 accent-[#145C52]"
+                              className="mt-0.5 h-4 w-4 shrink-0 accent-[#1652A8]"
                             />
                             <span>{copy.clarifyConfirmCheckbox}</span>
                           </label>
@@ -321,7 +321,7 @@ export function AskBeforeLeavingPanel({
                               className={`inline-flex min-h-[40px] items-center justify-center rounded-lg border px-3.5 text-sm font-semibold cursor-pointer ${
                                 nightMode
                                   ? 'border-[#274663] bg-[#0F2237] text-[#C8DCEB]'
-                                  : 'border-[#CFC4AE] bg-[#FFFDF9] text-[#3D524C] hover:border-[#142320]'
+                                  : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#334155] hover:border-[#0F172A]'
                               }`}
                             >
                               {copy.clarifyCancelBtn}
@@ -334,7 +334,7 @@ export function AskBeforeLeavingPanel({
                                 !clarifyNote.trim()
                               }
                               onClick={() => void handleSaveClarification(item.id)}
-                              className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-[#145C52] px-4 text-sm font-semibold text-white hover:bg-[#0E473F] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                              className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-[#1652A8] px-4 text-sm font-semibold text-white hover:bg-[#103F85] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
                             >
                               {copy.clarifySaveBtn}
                             </button>
@@ -352,12 +352,12 @@ export function AskBeforeLeavingPanel({
           {clarified.length > 0 && (
             <div
               className={`space-y-3 border-t pt-5 ${
-                nightMode ? 'border-[#1E3750]' : 'border-[#EBE3D4]'
+                nightMode ? 'border-[#1E3750]' : 'border-[#E2E8F0]'
               }`}
             >
               <h3
                 className={`text-xs font-semibold ${
-                  nightMode ? 'text-[#5EEAD4]' : 'text-[#145C52]'
+                  nightMode ? 'text-[#5EEAD4]' : 'text-[#1652A8]'
                 }`}
               >
                 {copy.askListClarifiedHeading(clarified.length)}
@@ -366,7 +366,7 @@ export function AskBeforeLeavingPanel({
                 className={`divide-y rounded-xl border overflow-hidden ${
                   nightMode
                     ? 'divide-[#1E3E44] border-[#1F4A4A] bg-[#0D272E]'
-                    : 'divide-[#B8DFD4] border-[#B8DFD4] bg-[#E6F1ED]'
+                    : 'divide-[#BFDBFE] border-[#BFDBFE] bg-[#EAF2FC]'
                 }`}
               >
                 {clarified.map((item) => (
@@ -374,7 +374,7 @@ export function AskBeforeLeavingPanel({
                     <div className="flex items-start gap-2.5">
                       <CheckCircle2
                         className={`mt-0.5 h-5 w-5 shrink-0 ${
-                          nightMode ? 'text-[#2DD4BF]' : 'text-[#145C52]'
+                          nightMode ? 'text-[#2DD4BF]' : 'text-[#1652A8]'
                         }`}
                         strokeWidth={1.9}
                         aria-hidden="true"
@@ -382,7 +382,7 @@ export function AskBeforeLeavingPanel({
                       <div className="min-w-0 flex-1 space-y-1">
                         <p
                           className={`text-xs font-medium ${
-                            nightMode ? 'text-[#5EEAD4]' : 'text-[#145C52]'
+                            nightMode ? 'text-[#5EEAD4]' : 'text-[#1652A8]'
                           }`}
                         >
                           {copy.categoryLabels[item.category]}
@@ -393,7 +393,7 @@ export function AskBeforeLeavingPanel({
                         <p
                           lang="en"
                           className={`text-sm font-semibold break-words ${
-                            nightMode ? 'text-[#F1F8FA]' : 'text-[#142320]'
+                            nightMode ? 'text-[#F1F8FA]' : 'text-[#0F172A]'
                           }`}
                         >
                           {item.question}
@@ -401,7 +401,7 @@ export function AskBeforeLeavingPanel({
                         {item.clarifiedNote && (
                           <p
                             className={`text-sm break-words ${
-                              nightMode ? 'text-[#B5EDE4]' : 'text-[#145C52]'
+                              nightMode ? 'text-[#B5EDE4]' : 'text-[#1652A8]'
                             }`}
                           >
                             <strong className="font-bold">{copy.clarifiedNoteLabel}:</strong>{' '}
@@ -412,7 +412,7 @@ export function AskBeforeLeavingPanel({
                           <p
                             lang="en"
                             className={`text-xs break-words ${
-                              nightMode ? 'text-[#A8C0D4]' : 'text-[#3D524C]'
+                              nightMode ? 'text-[#A8C0D4]' : 'text-[#334155]'
                             }`}
                           >
                             {copy.sourceLineOriginalLabel}: &ldquo;{item.sourceLine}&rdquo;

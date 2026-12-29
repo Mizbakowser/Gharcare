@@ -45,29 +45,29 @@ export function LegalPoliciesPage({
   return (
     <div className="space-y-8">
       {showReturnToSetup && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#BFD2FC] bg-[#E6F1ED] px-4 py-3 text-sm text-[#142320]">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#BFD2FC] bg-[#EAF2FC] px-4 py-3 text-sm text-[#0F172A]">
           <span>Finished reviewing our policies? Return to complete your account setup.</span>
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#145C52] px-4 text-xs font-semibold text-white hover:bg-[#0E473F] transition-colors cursor-pointer"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#1652A8] px-4 text-xs font-semibold text-white hover:bg-[#103F85] transition-colors cursor-pointer"
           >
             Back to Account Setup
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
       )}
-      <header className="border-b border-[#E2D9C8] pb-6">
-        <p className="text-xs font-medium text-[#61756F]">
+      <header className="border-b border-[#E2E8F0] pb-6">
+        <p className="text-xs font-medium text-[#64748B]">
           Legal &amp; multi-region privacy compliance · Version {CONSENT_POLICY_VERSION}
         </p>
-        <h1 className="mt-1.5 font-display text-balance text-[clamp(1.55rem,4vw,2.1rem)] font-semibold leading-tight tracking-tight text-[#142320]">
+        <h1 className="mt-1.5 font-display text-balance text-[clamp(1.55rem,4vw,2.1rem)] font-semibold leading-tight tracking-tight text-[#0F172A]">
           {policy === 'privacy' && 'Privacy Policy'}
           {policy === 'terms' && 'Terms of Service'}
           {policy === 'refund-policy' && 'Refund & Cancellation Policy'}
           {policy === 'cookie-policy' && 'Cookie & Storage Policy'}
         </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#3D524C]">
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#334155]">
           Structured legal placeholder tailored for GharCare across India&apos;s DPDP Act, EU GDPR, and US COPPA/CCPA. Replace bracketed entity details and have qualified legal counsel review before broad commercial launch.
         </p>
 
@@ -86,8 +86,8 @@ export function LegalPoliciesPage({
                 aria-current={active ? 'page' : undefined}
                 className={`inline-flex min-h-[40px] items-center gap-2 rounded-lg border px-3.5 text-sm font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'border-[#142320] bg-[#142320] text-white'
-                    : 'border-[#CFC4AE] bg-[#FFFDF9] text-[#3D524C] hover:border-[#142320] hover:text-[#142320]'
+                    ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                    : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#334155] hover:border-[#0F172A] hover:text-[#0F172A]'
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -99,9 +99,9 @@ export function LegalPoliciesPage({
       </header>
 
       {policy === 'privacy' && (
-        <article className="space-y-5 rounded-xl border border-[#E2D9C8] bg-[#FFFDF9] p-5 sm:p-7 text-sm leading-relaxed text-[#3D524C]">
+        <article className="space-y-5 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-7 text-sm leading-relaxed text-[#334155]">
           <section className="space-y-2">
-            <h2 className="font-display text-lg font-semibold text-[#142320]">
+            <h2 className="font-display text-lg font-semibold text-[#0F172A]">
               1. Data Fiduciary / Controller &amp; Scope
             </h2>
             <p>
@@ -109,8 +109,8 @@ export function LegalPoliciesPage({
             </p>
           </section>
 
-          <section className="space-y-2 border-t border-[#EFEAE0] pt-5">
-            <h2 className="font-display text-lg font-semibold text-[#142320]">
+          <section className="space-y-2 border-t border-[#EDF2F8] pt-5">
+            <h2 className="font-display text-lg font-semibold text-[#0F172A]">
               2. Data We Collect &amp; Purpose Limitation
             </h2>
             <ul className="list-disc space-y-1.5 pl-5">
@@ -129,8 +129,8 @@ export function LegalPoliciesPage({
             </ul>
           </section>
 
-          <section className="space-y-2 border-t border-[#EFEAE0] pt-5">
-            <h2 className="font-display text-lg font-semibold text-[#142320]">
+          <section className="space-y-2 border-t border-[#EDF2F8] pt-5">
+            <h2 className="font-display text-lg font-semibold text-[#0F172A]">
               3. Children&apos;s &amp; Minor Protection (DPDP, COPPA, GDPR-K)
             </h2>
             <p>
@@ -138,8 +138,8 @@ export function LegalPoliciesPage({
             </p>
           </section>
 
-          <section className="space-y-2 border-t border-[#EFEAE0] pt-5">
-            <h2 className="font-display text-lg font-semibold text-[#142320]">
+          <section className="space-y-2 border-t border-[#EDF2F8] pt-5">
+            <h2 className="font-display text-lg font-semibold text-[#0F172A]">
               4. Your Statutory Data Rights
             </h2>
             <p>
@@ -147,7 +147,7 @@ export function LegalPoliciesPage({
               <button
                 type="button"
                 onClick={() => onNavigate('privacy-controls')}
-                className="font-semibold text-[#145C52] underline underline-offset-2 cursor-pointer"
+                className="font-semibold text-[#1652A8] underline underline-offset-2 cursor-pointer"
               >
                 Privacy &amp; Data Controls
               </button>
@@ -155,15 +155,15 @@ export function LegalPoliciesPage({
             </p>
           </section>
 
-          <section className="space-y-2 border-t border-[#EFEAE0] pt-5">
-            <h2 className="font-display text-lg font-semibold text-[#142320]">
+          <section className="space-y-2 border-t border-[#EDF2F8] pt-5">
+            <h2 className="font-display text-lg font-semibold text-[#0F172A]">
               5. Retention, Security &amp; Grievance Redressal
             </h2>
             <p>
               We retain workspace data only while your account remains active or until you request permanent erasure. For privacy inquiries, data protection complaints, or DPDP Grievance Officer contact, email{' '}
               <a
                 href={`mailto:${GRIEVANCE_OFFICER_EMAIL}`}
-                className="font-semibold text-[#145C52] underline underline-offset-2"
+                className="font-semibold text-[#1652A8] underline underline-offset-2"
               >
                 {GRIEVANCE_OFFICER_EMAIL}
               </a>{' '}
@@ -171,7 +171,7 @@ export function LegalPoliciesPage({
               <button
                 type="button"
                 onClick={() => onNavigate('grievance')}
-                className="font-semibold text-[#145C52] underline underline-offset-2 cursor-pointer"
+                className="font-semibold text-[#1652A8] underline underline-offset-2 cursor-pointer"
               >
                 Grievance Officer / Data Protection Contact
               </button>{' '}
@@ -182,9 +182,9 @@ export function LegalPoliciesPage({
       )}
 
       {policy === 'terms' && (
-        <article className="space-y-5 rounded-xl border border-[#E2D9C8] bg-[#FFFDF9] p-5 sm:p-7 text-sm leading-relaxed text-[#3D524C]">
+        <article className="space-y-5 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-7 text-sm leading-relaxed text-[#334155]">
           <section className="space-y-2">
-            <h2 className="font-display text-lg font-semibold text-[#142320]">
+            <h2 className="font-display text-lg font-semibold text-[#0F172A]">
               1. Medical Disclaimer &amp; Educational Scope
             </h2>
             <p className="rounded-lg border border-[#F3D8A8] bg-[#FEF7E8] px-4 py-3 font-semibold text-[#78350F]">
@@ -195,8 +195,8 @@ export function LegalPoliciesPage({
             </p>
           </section>
 
-          <section className="space-y-2 border-t border-[#EFEAE0] pt-5">
-            <h2 className="font-display text-lg font-semibold text-[#142320]">
+          <section className="space-y-2 border-t border-[#EDF2F8] pt-5">
+            <h2 className="font-display text-lg font-semibold text-[#0F172A]">
               2. Account Eligibility &amp; Caregiver Invites
             </h2>
             <ul className="list-disc space-y-1.5 pl-5">
@@ -206,8 +206,8 @@ export function LegalPoliciesPage({
             </ul>
           </section>
 
-          <section className="space-y-2 border-t border-[#EFEAE0] pt-5">
-            <h2 className="font-display text-lg font-semibold text-[#142320]">
+          <section className="space-y-2 border-t border-[#EDF2F8] pt-5">
+            <h2 className="font-display text-lg font-semibold text-[#0F172A]">
               3. Acceptable Use &amp; Security
             </h2>
             <p>
@@ -215,8 +215,8 @@ export function LegalPoliciesPage({
             </p>
           </section>
 
-          <section className="space-y-2 border-t border-[#EFEAE0] pt-5">
-            <h2 className="font-display text-lg font-semibold text-[#142320]">
+          <section className="space-y-2 border-t border-[#EDF2F8] pt-5">
+            <h2 className="font-display text-lg font-semibold text-[#0F172A]">
               4. Governing Law &amp; Entity Placeholder
             </h2>
             <p>
@@ -227,9 +227,9 @@ export function LegalPoliciesPage({
       )}
 
       {policy === 'refund-policy' && (
-        <article className="space-y-5 rounded-xl border border-[#E2D9C8] bg-[#FFFDF9] p-5 sm:p-7 text-sm leading-relaxed text-[#3D524C]">
+        <article className="space-y-5 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-7 text-sm leading-relaxed text-[#334155]">
           <section className="space-y-2">
-            <h2 className="font-display text-lg font-semibold text-[#142320]">
+            <h2 className="font-display text-lg font-semibold text-[#0F172A]">
               1. Free Core Access &amp; Future Paid Plans
             </h2>
             <p>
@@ -237,8 +237,8 @@ export function LegalPoliciesPage({
             </p>
           </section>
 
-          <section className="space-y-2 border-t border-[#EFEAE0] pt-5">
-            <h2 className="font-display text-lg font-semibold text-[#142320]">
+          <section className="space-y-2 border-t border-[#EDF2F8] pt-5">
+            <h2 className="font-display text-lg font-semibold text-[#0F172A]">
               2. Cancellation &amp; 14-Day Cooling-Off Window
             </h2>
             <ul className="list-disc space-y-1.5 pl-5">
@@ -254,15 +254,15 @@ export function LegalPoliciesPage({
             </ul>
           </section>
 
-          <section className="space-y-2 border-t border-[#EFEAE0] pt-5">
-            <h2 className="font-display text-lg font-semibold text-[#142320]">
+          <section className="space-y-2 border-t border-[#EDF2F8] pt-5">
+            <h2 className="font-display text-lg font-semibold text-[#0F172A]">
               3. How to Request a Refund
             </h2>
             <p>
               Email <strong>[billing@gharcare.example]</strong> or contact{' '}
               <a
                 href={`mailto:${GRIEVANCE_OFFICER_EMAIL}`}
-                className="font-semibold text-[#145C52] underline underline-offset-2"
+                className="font-semibold text-[#1652A8] underline underline-offset-2"
               >
                 {GRIEVANCE_OFFICER_EMAIL}
               </a>{' '}
@@ -273,9 +273,9 @@ export function LegalPoliciesPage({
       )}
 
       {policy === 'cookie-policy' && (
-        <article className="space-y-5 rounded-xl border border-[#E2D9C8] bg-[#FFFDF9] p-5 sm:p-7 text-sm leading-relaxed text-[#3D524C]">
+        <article className="space-y-5 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-7 text-sm leading-relaxed text-[#334155]">
           <section className="space-y-2">
-            <h2 className="font-display text-lg font-semibold text-[#142320]">
+            <h2 className="font-display text-lg font-semibold text-[#0F172A]">
               1. Consent-First Blocking Standard
             </h2>
             <p>
@@ -283,42 +283,42 @@ export function LegalPoliciesPage({
             </p>
           </section>
 
-          <section className="space-y-3 border-t border-[#EFEAE0] pt-5">
-            <h2 className="font-display text-lg font-semibold text-[#142320]">
+          <section className="space-y-3 border-t border-[#EDF2F8] pt-5">
+            <h2 className="font-display text-lg font-semibold text-[#0F172A]">
               2. Categories of Cookies &amp; Local Storage
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#E2D9C8] text-xs font-semibold text-[#61756F]">
+                  <tr className="border-b border-[#E2E8F0] text-xs font-semibold text-[#64748B]">
                     <th className="py-2.5 pr-4">Category</th>
                     <th className="py-2.5 pr-4">Purpose</th>
                     <th className="py-2.5">Default state</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EFEAE0]">
+                <tbody className="divide-y divide-[#EDF2F8]">
                   <tr>
-                    <td className="py-3 pr-4 font-semibold text-[#142320]">Strictly Essential</td>
+                    <td className="py-3 pr-4 font-semibold text-[#0F172A]">Strictly Essential</td>
                     <td className="py-3 pr-4">Firebase Auth session persistence, security CSRF/origin protection, selected reading language, and storing your cookie consent choice.</td>
-                    <td className="py-3 font-medium text-[#145C52]">Always active</td>
+                    <td className="py-3 font-medium text-[#1652A8]">Always active</td>
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 font-semibold text-[#142320]">Analytics (Non-Essential)</td>
+                    <td className="py-3 pr-4 font-semibold text-[#0F172A]">Analytics (Non-Essential)</td>
                     <td className="py-3 pr-4">Aggregated usability metrics to improve clarity of care plans. Blocked until explicit opt-in; never active for minors.</td>
-                    <td className="py-3 font-medium text-[#61756F]">Blocked by default</td>
+                    <td className="py-3 font-medium text-[#64748B]">Blocked by default</td>
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 font-semibold text-[#142320]">Personalization (Non-Essential)</td>
+                    <td className="py-3 pr-4 font-semibold text-[#0F172A]">Personalization (Non-Essential)</td>
                     <td className="py-3 pr-4">Optional non-essential interface preferences beyond accessibility text size. Blocked until explicit opt-in; never active for minors.</td>
-                    <td className="py-3 font-medium text-[#61756F]">Blocked by default</td>
+                    <td className="py-3 font-medium text-[#64748B]">Blocked by default</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </section>
 
-          <section className="space-y-3 border-t border-[#EFEAE0] pt-5">
-            <h2 className="font-display text-lg font-semibold text-[#142320]">
+          <section className="space-y-3 border-t border-[#EDF2F8] pt-5">
+            <h2 className="font-display text-lg font-semibold text-[#0F172A]">
               3. Manage Your Cookie Choices
             </h2>
             <p>
@@ -327,7 +327,7 @@ export function LegalPoliciesPage({
             <button
               type="button"
               onClick={onOpenCookieSettings}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#142320] px-4 text-sm font-semibold text-white hover:bg-[#145C52] transition-colors cursor-pointer"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#0F172A] px-4 text-sm font-semibold text-white hover:bg-[#1652A8] transition-colors cursor-pointer"
             >
               <Cookie className="h-4 w-4" aria-hidden="true" />
               Open Cookie Preferences
@@ -341,7 +341,7 @@ export function LegalPoliciesPage({
         <button
           type="button"
           onClick={() => onNavigate('privacy-controls')}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#145C52] px-5 text-sm font-semibold text-white hover:bg-[#0E473F] transition-colors cursor-pointer"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#1652A8] px-5 text-sm font-semibold text-white hover:bg-[#103F85] transition-colors cursor-pointer"
         >
           <FileText className="h-4 w-4" aria-hidden="true" />
           Privacy &amp; Data Controls
@@ -350,7 +350,7 @@ export function LegalPoliciesPage({
         <button
           type="button"
           onClick={() => onNavigate('grievance')}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-5 text-sm font-semibold text-[#142320] hover:border-[#142320] transition-colors cursor-pointer"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-5 text-sm font-semibold text-[#0F172A] hover:border-[#0F172A] transition-colors cursor-pointer"
         >
           Grievance Officer / Data Protection Contact
         </button>

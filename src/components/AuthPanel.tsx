@@ -42,8 +42,8 @@ export function SignInPrompt({
   onNavigate,
 }: SignInPromptProps) {
   return (
-    <section className="mx-auto max-w-2xl overflow-hidden rounded-xl border border-[#E2D9C8] bg-[#FFFDF9]">
-      <div className="bg-[#142320] px-5 py-5 sm:px-8 sm:py-6 text-[#F7F3EC]">
+    <section className="mx-auto max-w-2xl overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FFFFFF]">
+      <div className="bg-[#0F172A] px-5 py-5 sm:px-8 sm:py-6 text-[#F5F7FB]">
         <div className="flex items-start gap-3">
           <ShieldCheck
             className="mt-0.5 h-6 w-6 shrink-0 text-[#93B4FB]"
@@ -62,7 +62,7 @@ export function SignInPrompt({
       </div>
 
       <div className="p-5 sm:p-8">
-        <p className="text-[0.98rem] leading-relaxed text-[#3D524C]">
+        <p className="text-[0.98rem] leading-relaxed text-[#334155]">
           {description}
         </p>
 
@@ -77,7 +77,7 @@ export function SignInPrompt({
             type="button"
             disabled={loading}
             onClick={onSignIn}
-            className="inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-lg bg-[#145C52] px-6 text-base font-semibold text-white transition-colors hover:bg-[#163CA8] disabled:opacity-60 cursor-pointer"
+            className="inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-lg bg-[#1652A8] px-6 text-base font-semibold text-white transition-colors hover:bg-[#163CA8] disabled:opacity-60 cursor-pointer"
           >
             {loading ? (
               <Loader2 className="h-5 w-5 animate-spin shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -88,14 +88,14 @@ export function SignInPrompt({
           </button>
         </div>
 
-        <p className="mt-4 text-sm text-[#61756F]">
+        <p className="mt-4 text-sm text-[#64748B]">
           Each user sees only their own data or a linked patient&apos;s data shared with a one-time invite code. Review our{' '}
           {onNavigate ? (
             <>
               <button
                 type="button"
                 onClick={() => onNavigate('privacy')}
-                className="font-semibold text-[#145C52] underline underline-offset-2 hover:text-[#163CA8] cursor-pointer"
+                className="font-semibold text-[#1652A8] underline underline-offset-2 hover:text-[#163CA8] cursor-pointer"
               >
                 Privacy Policy
               </button>
@@ -103,7 +103,7 @@ export function SignInPrompt({
               <button
                 type="button"
                 onClick={() => onNavigate('terms')}
-                className="font-semibold text-[#145C52] underline underline-offset-2 hover:text-[#163CA8] cursor-pointer"
+                className="font-semibold text-[#1652A8] underline underline-offset-2 hover:text-[#163CA8] cursor-pointer"
               >
                 Terms of Service
               </button>
@@ -274,21 +274,21 @@ export function RoleOnboarding({
   };
 
   return (
-    <section className="mx-auto max-w-3xl rounded-xl border border-[#E2D9C8] bg-[#FFFDF9] p-5 sm:p-8">
-      <p className="text-xs font-medium text-[#61756F]">
+    <section className="mx-auto max-w-3xl rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-8">
+      <p className="text-xs font-medium text-[#64748B]">
         Account setup &amp; privacy verification
       </p>
-      <h1 className="mt-1.5 font-display text-[clamp(1.5rem,4vw,2rem)] font-semibold text-[#142320]">
+      <h1 className="mt-1.5 font-display text-[clamp(1.5rem,4vw,2rem)] font-semibold text-[#0F172A]">
         Complete your GharCare profile
       </h1>
-      <p className="mt-2 text-sm leading-relaxed text-[#3D524C]">
+      <p className="mt-2 text-sm leading-relaxed text-[#334155]">
         Choose your role, confirm your region and date of birth for age protection (India DPDP, EU GDPR-K, US COPPA), and review our privacy terms.
       </p>
 
       {/* Name, Region & Date of Birth */}
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
-          <label htmlFor="onboarding-name" className="block text-sm font-medium text-[#142320]">
+          <label htmlFor="onboarding-name" className="block text-sm font-medium text-[#0F172A]">
             Your name (shown to linked family members)
           </label>
           <input
@@ -297,12 +297,12 @@ export function RoleOnboarding({
             maxLength={120}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="mt-1.5 min-h-[46px] w-full max-w-md rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-4 text-sm text-[#142320]"
+            className="mt-1.5 min-h-[46px] w-full max-w-md rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-4 text-sm text-[#0F172A]"
           />
         </div>
 
         <div>
-          <label htmlFor="onboarding-region" className="block text-sm font-medium text-[#142320]">
+          <label htmlFor="onboarding-region" className="block text-sm font-medium text-[#0F172A]">
             Country / Privacy jurisdiction
           </label>
           <select
@@ -312,7 +312,7 @@ export function RoleOnboarding({
               setRegion(e.target.value as PrivacyRegion);
               resetVpcIfNeeded();
             }}
-            className="mt-1.5 min-h-[46px] w-full rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-3.5 text-sm text-[#142320]"
+            className="mt-1.5 min-h-[46px] w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-sm text-[#0F172A]"
           >
             {REGION_OPTIONS.map((opt) => (
               <option key={opt.id} value={opt.id}>
@@ -320,14 +320,14 @@ export function RoleOnboarding({
               </option>
             ))}
           </select>
-          <p className="mt-1 text-xs text-[#61756F]">
+          <p className="mt-1 text-xs text-[#64748B]">
             {REGION_OPTIONS.find((opt) => opt.id === region)?.framework}
           </p>
         </div>
 
         <div>
-          <label htmlFor="onboarding-dob" className="block text-sm font-medium text-[#142320]">
-            Date of birth <span className="text-[#C83E37]">*</span>
+          <label htmlFor="onboarding-dob" className="block text-sm font-medium text-[#0F172A]">
+            Date of birth <span className="text-[#DC2626]">*</span>
           </label>
           <input
             id="onboarding-dob"
@@ -340,15 +340,15 @@ export function RoleOnboarding({
               setDateOfBirth(e.target.value);
               resetVpcIfNeeded();
             }}
-            className="mt-1.5 min-h-[46px] w-full rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-3.5 text-sm text-[#142320]"
+            className="mt-1.5 min-h-[46px] w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-sm text-[#0F172A]"
           />
           {dobEntered && !dobValid && (
-            <p className="mt-1 text-xs font-medium text-[#C83E37]">
+            <p className="mt-1 text-xs font-medium text-[#DC2626]">
               Please enter a valid date of birth in the past.
             </p>
           )}
           {dobValid && !isMinor && (
-            <p className="mt-1 text-xs font-medium text-[#145C52]">
+            <p className="mt-1 text-xs font-medium text-[#1652A8]">
               Age verified ({age} years old) — eligible for standard account setup.
             </p>
           )}
@@ -369,7 +369,7 @@ export function RoleOnboarding({
               aria-hidden="true"
             />
             <div className="min-w-0 space-y-1">
-              <h2 className="font-display text-base font-semibold text-[#142320]">
+              <h2 className="font-display text-base font-semibold text-[#0F172A]">
                 Parental consent required (under age {regionThreshold})
               </h2>
               <p className="text-sm leading-relaxed text-[#78350F]">
@@ -378,10 +378,10 @@ export function RoleOnboarding({
             </div>
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-lg border border-[#E6C994] bg-[#FFFDF9]/80 px-3.5 py-3 text-xs leading-relaxed text-[#3D524C]">
-            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#145C52]" aria-hidden="true" />
+          <div className="flex items-start gap-2.5 rounded-lg border border-[#E6C994] bg-[#FFFFFF]/80 px-3.5 py-3 text-xs leading-relaxed text-[#334155]">
+            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#1652A8]" aria-hidden="true" />
             <span>
-              <strong className="font-semibold text-[#142320]">Automatic Minor Protection:</strong>{' '}
+              <strong className="font-semibold text-[#0F172A]">Automatic Minor Protection:</strong>{' '}
               Behavioral tracking, targeted advertising, and non-essential analytics are permanently disabled for this account.
             </span>
           </div>
@@ -390,7 +390,7 @@ export function RoleOnboarding({
             <div className="space-y-4 pt-1">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="vpc-parent-name" className="block text-xs font-semibold text-[#142320]">
+                  <label htmlFor="vpc-parent-name" className="block text-xs font-semibold text-[#0F172A]">
                     Parent / legal guardian full name
                   </label>
                   <input
@@ -403,11 +403,11 @@ export function RoleOnboarding({
                       setChallengeToken(null);
                     }}
                     placeholder="e.g. Sunita Sharma"
-                    className="mt-1 min-h-[42px] w-full rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-3 text-sm text-[#142320]"
+                    className="mt-1 min-h-[42px] w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-sm text-[#0F172A]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="vpc-parent-email" className="block text-xs font-semibold text-[#142320]">
+                  <label htmlFor="vpc-parent-email" className="block text-xs font-semibold text-[#0F172A]">
                     Parent / legal guardian email
                   </label>
                   <input
@@ -420,7 +420,7 @@ export function RoleOnboarding({
                       setChallengeToken(null);
                     }}
                     placeholder="parent@example.com"
-                    className="mt-1 min-h-[42px] w-full rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-3 text-sm text-[#142320]"
+                    className="mt-1 min-h-[42px] w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-sm text-[#0F172A]"
                   />
                 </div>
               </div>
@@ -430,7 +430,7 @@ export function RoleOnboarding({
                   type="button"
                   disabled={vpcBusy}
                   onClick={() => void handleRequestParentalCode()}
-                  className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#142320] px-4 text-sm font-semibold text-white hover:bg-[#145C52] disabled:opacity-60 transition-colors cursor-pointer"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#0F172A] px-4 text-sm font-semibold text-white hover:bg-[#1652A8] disabled:opacity-60 transition-colors cursor-pointer"
                 >
                   {vpcBusy ? (
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -442,21 +442,21 @@ export function RoleOnboarding({
               </div>
 
               {challengeToken && (
-                <div className="space-y-3 rounded-lg border border-[#E2D9C8] bg-[#FFFDF9] p-4">
-                  <p className="text-sm text-[#3D524C]">
+                <div className="space-y-3 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-4">
+                  <p className="text-sm text-[#334155]">
                     {deliveryMode === 'email' ? (
                       <>
                         A 6-digit verification code has been sent to{' '}
-                        <strong className="font-semibold text-[#142320]">{parentEmail}</strong>.
+                        <strong className="font-semibold text-[#0F172A]">{parentEmail}</strong>.
                       </>
                     ) : (
                       <>
                         Verification challenge created for{' '}
-                        <strong className="font-semibold text-[#142320]">{parentEmail}</strong>.
+                        <strong className="font-semibold text-[#0F172A]">{parentEmail}</strong>.
                         {previewCode && (
                           <>
                             {' '}Preview mode code:{' '}
-                            <span className="font-mono text-base font-bold tracking-widest text-[#145C52]">
+                            <span className="font-mono text-base font-bold tracking-widest text-[#1652A8]">
                               {previewCode}
                             </span>
                           </>
@@ -467,7 +467,7 @@ export function RoleOnboarding({
 
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
                     <div className="flex-1">
-                      <label htmlFor="vpc-code-input" className="block text-xs font-semibold text-[#142320]">
+                      <label htmlFor="vpc-code-input" className="block text-xs font-semibold text-[#0F172A]">
                         Enter 6-digit verification code
                       </label>
                       <input
@@ -480,7 +480,7 @@ export function RoleOnboarding({
                           setVerificationCode(e.target.value.replace(/\D/g, '').slice(0, 6))
                         }
                         placeholder="123456"
-                        className="mt-1 min-h-[44px] w-full max-w-[200px] rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-3.5 font-mono text-base font-semibold tracking-widest text-[#142320]"
+                        className="mt-1 min-h-[44px] w-full max-w-[200px] rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 font-mono text-base font-semibold tracking-widest text-[#0F172A]"
                       />
                     </div>
 
@@ -488,7 +488,7 @@ export function RoleOnboarding({
                       type="button"
                       disabled={vpcBusy || verificationCode.length !== 6 || !parentAffirmed}
                       onClick={() => void handleVerifyParentalCode()}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#145C52] px-5 text-sm font-semibold text-white hover:bg-[#115536] disabled:bg-[#CFC4AE] disabled:text-[#61756F] disabled:cursor-not-allowed transition-colors cursor-pointer"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#1652A8] px-5 text-sm font-semibold text-white hover:bg-[#115536] disabled:bg-[#CBD5E1] disabled:text-[#64748B] disabled:cursor-not-allowed transition-colors cursor-pointer"
                     >
                       {vpcBusy ? (
                         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -499,12 +499,12 @@ export function RoleOnboarding({
                     </button>
                   </div>
 
-                  <label className="flex items-start gap-2.5 pt-1 text-xs leading-relaxed text-[#3D524C] cursor-pointer">
+                  <label className="flex items-start gap-2.5 pt-1 text-xs leading-relaxed text-[#334155] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={parentAffirmed}
                       onChange={(e) => setParentAffirmed(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 rounded border-[#94A3B8] accent-[#145C52]"
+                      className="mt-0.5 h-4 w-4 rounded border-[#94A3B8] accent-[#1652A8]"
                     />
                     <span>
                       I confirm that I am the parent or lawful guardian of this minor, I have reviewed the GharCare Privacy Policy, and I authorize creation of this tracking-free account.
@@ -514,7 +514,7 @@ export function RoleOnboarding({
               )}
 
               {vpcError && (
-                <p role="alert" className="text-sm font-medium text-[#C83E37]">
+                <p role="alert" className="text-sm font-medium text-[#DC2626]">
                   {vpcError}
                 </p>
               )}
@@ -522,7 +522,7 @@ export function RoleOnboarding({
           ) : (
             <div
               role="status"
-              className="flex items-start gap-2.5 rounded-lg border border-[#B8DFD4] bg-[#EAF6EF] px-4 py-3 text-sm font-medium text-[#145C52]"
+              className="flex items-start gap-2.5 rounded-lg border border-[#BFDBFE] bg-[#EAF6EF] px-4 py-3 text-sm font-medium text-[#1652A8]"
             >
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
               <span>
@@ -536,8 +536,8 @@ export function RoleOnboarding({
 
       {/* Role Selection */}
       <div className="mt-6">
-        <p className="text-sm font-medium text-[#142320]">
-          How will you use GharCare? <span className="text-[#C83E37]">*</span>
+        <p className="text-sm font-medium text-[#0F172A]">
+          How will you use GharCare? <span className="text-[#DC2626]">*</span>
         </p>
         <div className="mt-2.5 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <button
@@ -546,15 +546,15 @@ export function RoleOnboarding({
             aria-pressed={chosenRole === 'patient'}
             className={`flex flex-col items-start rounded-xl border-2 p-4 sm:p-5 text-left transition-colors cursor-pointer ${
               chosenRole === 'patient'
-                ? 'border-[#145C52] bg-[#E6F1ED]'
-                : 'border-[#E2D9C8] bg-[#F7F3EC] hover:border-[#94A3B8]'
+                ? 'border-[#1652A8] bg-[#EAF2FC]'
+                : 'border-[#E2E8F0] bg-[#F5F7FB] hover:border-[#94A3B8]'
             }`}
           >
-            <UserCheck className="h-5 w-5 text-[#145C52]" strokeWidth={1.9} aria-hidden="true" />
-            <span className="mt-3 font-display text-lg font-semibold text-[#142320]">
+            <UserCheck className="h-5 w-5 text-[#1652A8]" strokeWidth={1.9} aria-hidden="true" />
+            <span className="mt-3 font-display text-lg font-semibold text-[#0F172A]">
               I am a Patient
             </span>
-            <span className="mt-1.5 text-sm leading-relaxed text-[#3D524C]">
+            <span className="mt-1.5 text-sm leading-relaxed text-[#334155]">
               Manage your own discharge summary, daily checklist, Food Guide, 2 AM Drill, and invite family caregivers with a one-time code.
             </span>
           </button>
@@ -565,15 +565,15 @@ export function RoleOnboarding({
             aria-pressed={chosenRole === 'caregiver'}
             className={`flex flex-col items-start rounded-xl border-2 p-4 sm:p-5 text-left transition-colors cursor-pointer ${
               chosenRole === 'caregiver'
-                ? 'border-[#145C52] bg-[#E6F1ED]'
-                : 'border-[#E2D9C8] bg-[#F7F3EC] hover:border-[#94A3B8]'
+                ? 'border-[#1652A8] bg-[#EAF2FC]'
+                : 'border-[#E2E8F0] bg-[#F5F7FB] hover:border-[#94A3B8]'
             }`}
           >
-            <Users className="h-5 w-5 text-[#145C52]" strokeWidth={1.9} aria-hidden="true" />
-            <span className="mt-3 font-display text-lg font-semibold text-[#142320]">
+            <Users className="h-5 w-5 text-[#1652A8]" strokeWidth={1.9} aria-hidden="true" />
+            <span className="mt-3 font-display text-lg font-semibold text-[#0F172A]">
               I am a Caregiver
             </span>
-            <span className="mt-1.5 text-sm leading-relaxed text-[#3D524C]">
+            <span className="mt-1.5 text-sm leading-relaxed text-[#334155]">
               Enter an 8-character invite code from a patient to view and support their care plan, notes, and contacts.
             </span>
           </button>
@@ -581,13 +581,13 @@ export function RoleOnboarding({
       </div>
 
       {/* Explicit Unchecked Consent Checkbox */}
-      <div className="mt-6 rounded-xl border border-[#E2D9C8] bg-[#F7F3EC] p-4">
-        <label className="flex items-start gap-3 text-sm leading-relaxed text-[#3D524C] cursor-pointer">
+      <div className="mt-6 rounded-xl border border-[#E2E8F0] bg-[#F5F7FB] p-4">
+        <label className="flex items-start gap-3 text-sm leading-relaxed text-[#334155] cursor-pointer">
           <input
             type="checkbox"
             checked={consentChecked}
             onChange={(e) => setConsentChecked(e.target.checked)}
-            className="mt-1 h-4 w-4 shrink-0 rounded border-[#94A3B8] accent-[#145C52]"
+            className="mt-1 h-4 w-4 shrink-0 rounded border-[#94A3B8] accent-[#1652A8]"
           />
           <span>
             I have read and agree to the GharCare{' '}
@@ -596,7 +596,7 @@ export function RoleOnboarding({
                 <button
                   type="button"
                   onClick={() => onNavigate('privacy')}
-                  className="font-semibold text-[#145C52] underline underline-offset-2 hover:text-[#163CA8] cursor-pointer"
+                  className="font-semibold text-[#1652A8] underline underline-offset-2 hover:text-[#163CA8] cursor-pointer"
                 >
                   Privacy Policy
                 </button>
@@ -604,7 +604,7 @@ export function RoleOnboarding({
                 <button
                   type="button"
                   onClick={() => onNavigate('terms')}
-                  className="font-semibold text-[#145C52] underline underline-offset-2 hover:text-[#163CA8] cursor-pointer"
+                  className="font-semibold text-[#1652A8] underline underline-offset-2 hover:text-[#163CA8] cursor-pointer"
                 >
                   Terms of Service
                 </button>
@@ -612,7 +612,7 @@ export function RoleOnboarding({
                 <button
                   type="button"
                   onClick={() => onNavigate('cookie-policy')}
-                  className="font-semibold text-[#145C52] underline underline-offset-2 hover:text-[#163CA8] cursor-pointer"
+                  className="font-semibold text-[#1652A8] underline underline-offset-2 hover:text-[#163CA8] cursor-pointer"
                 >
                   Cookie Policy
                 </button>
@@ -632,7 +632,7 @@ export function RoleOnboarding({
       )}
 
       <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-[#61756F]">
+        <p className="text-xs text-[#64748B]">
           {!dobValid
             ? 'Enter your date of birth to continue.'
             : isMinor && !parentVerified
@@ -648,7 +648,7 @@ export function RoleOnboarding({
           type="button"
           disabled={!canContinue}
           onClick={handleContinue}
-          className="inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#142320] px-7 text-base font-semibold text-white hover:bg-[#145C52] disabled:bg-[#CFC4AE] disabled:text-[#61756F] disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#0F172A] px-7 text-base font-semibold text-white hover:bg-[#1652A8] disabled:bg-[#CBD5E1] disabled:text-[#64748B] disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           {loading ? (
             <Loader2 className="h-5 w-5 animate-spin shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -682,18 +682,18 @@ export function RedeemInviteForm({
   };
 
   return (
-    <section className="mx-auto max-w-2xl rounded-xl border border-[#E2D9C8] bg-[#FFFDF9] p-5 sm:p-8">
+    <section className="mx-auto max-w-2xl rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-8">
       <div className="flex items-start gap-3">
         <KeyRound
-          className="mt-0.5 h-6 w-6 shrink-0 text-[#145C52]"
+          className="mt-0.5 h-6 w-6 shrink-0 text-[#1652A8]"
           strokeWidth={1.9}
           aria-hidden="true"
         />
         <div className="min-w-0">
-          <h2 className="font-display text-xl sm:text-2xl font-bold text-[#142320]">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0F172A]">
             Link to a patient with an invite code
           </h2>
-          <p className="mt-1.5 text-[0.95rem] leading-relaxed text-[#3D524C]">
+          <p className="mt-1.5 text-[0.95rem] leading-relaxed text-[#334155]">
             Ask the patient to open the <strong>Caregiver</strong> page in their GharCare account and generate an 8-character invite code.
           </p>
         </div>
@@ -711,12 +711,12 @@ export function RedeemInviteForm({
           onChange={(e) => setCode(e.target.value.toUpperCase())}
           placeholder="e.g. GH7K9M2P"
           autoComplete="off"
-          className="min-h-[50px] min-w-0 flex-1 rounded-lg border border-[#CFC4AE] bg-[#FFFDF9] px-4 font-mono text-lg sm:text-xl font-semibold tracking-widest uppercase text-[#142320] placeholder:font-sans placeholder:font-normal placeholder:tracking-normal placeholder:text-[#7A8790]"
+          className="min-h-[50px] min-w-0 flex-1 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-4 font-mono text-lg sm:text-xl font-semibold tracking-widest uppercase text-[#0F172A] placeholder:font-sans placeholder:font-normal placeholder:tracking-normal placeholder:text-[#7A8790]"
         />
         <button
           type="submit"
           disabled={loading || code.trim().length < 8}
-          className="inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#145C52] px-6 text-base font-semibold text-white hover:bg-[#163CA8] disabled:bg-[#CFC4AE] disabled:text-[#61756F] disabled:cursor-not-allowed whitespace-nowrap transition-colors cursor-pointer"
+          className="inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#1652A8] px-6 text-base font-semibold text-white hover:bg-[#163CA8] disabled:bg-[#CBD5E1] disabled:text-[#64748B] disabled:cursor-not-allowed whitespace-nowrap transition-colors cursor-pointer"
         >
           {loading ? (
             <Loader2 className="h-4 w-4 animate-spin shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -734,7 +734,7 @@ export function RedeemInviteForm({
       {success && (
         <p
           role="status"
-          className="mt-4 flex items-start gap-2 rounded-lg border border-[#B8DFD4] bg-[#EAF6EF] px-4 py-3 text-[0.95rem] font-semibold text-[#145C52]"
+          className="mt-4 flex items-start gap-2 rounded-lg border border-[#BFDBFE] bg-[#EAF6EF] px-4 py-3 text-[0.95rem] font-semibold text-[#1652A8]"
         >
           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={2} aria-hidden="true" />
           <span>{success}</span>
