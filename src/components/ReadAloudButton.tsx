@@ -24,23 +24,18 @@ interface ReadAloudButtonProps {
 
 const PCM_SAMPLE_RATE = 24000;
 
-function findBestVoice(
+function findBestBrowserVoice(
   voices: SpeechSynthesisVoice[],
-  lang: AppLanguage,
-  localOnly = false
+  lang: AppLanguage
 ): SpeechSynthesisVoice | null {
   if (!voices.length) return null;
-
-  const pool = localOnly ? voices.filter((v) => v.localService) : voices;
-  if (!pool.length) return null;
 
   const lowerMatch = (v: SpeechSynthesisVoice, prefix: string, keyword: string) =>
     v.lang.toLowerCase().startsWith(prefix) ||
     v.name.toLowerCase().includes(keyword);
 
-  // Always prefer local OS voices first to avoid Chrome's multi-second cloud voice lag
-  const localPool = pool.filter((v) => v.localService);
-  const searchOrder = localPool.length > 0 && !localOnly ? [localPool, pool] : [pool];
+  const localPool = voices.filter((v) => v.localService);
+  const searchOrder = localPool.length > 0 ? [localPool, voices] : [voices];
 
   for (const list of searchOrder) {
     if (lang === 'te') {
@@ -59,8 +54,6 @@ function findBestVoice(
   return null;
 }
 
-// Split long text into short sentences so browser SpeechSynthesis starts immediately
-// and never hits Chrome's long-utterance stall / 15-second cut-off bug.
 function splitIntoSpeechChunks(rawText: string, maxChunkChars = 170): string[] {
   const cleaned = rawText.replace(/\s+/g, ' ').trim();
   if (!cleaned) return [];
@@ -110,6 +103,22 @@ function pcm16BytesToFloat32(bytes: Uint8Array): Float32Array<ArrayBuffer> {
   return out;
 }
 
+async function buildOptionalAuthHeaders(): Promise<Record<string, string>> {
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  };
+  const user = auth.currentUser;
+  if (user) {
+    try {
+      const idToken = await user.getIdToken();
+      headers.Authorization = `Bearer ${idToken}`;
+    } catch {
+      // Proceed cleanly without auth header (server allows guest playback)
+    }
+  }
+  return headers;
+}
+
 export function ReadAloudButton({
   text = '',
   getText,
@@ -139,12 +148,13 @@ export function ReadAloudButton({
   const [loadingAudio, setLoadingAudio] = useState(false);
   const [errorNotice, setErrorNotice] = useState<string | null>(null);
   const [supported, setSupported] = useState(true);
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const [voicesLoaded, setVoicesLoaded] = useState(false);
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const activeSourcesRef = useRef<Set<AudioBufferSourceNode>>(new Set());
+  const htmlAudioRef = useRef<HTMLAudioElement | null>(null);
+  const htmlAudioUrlRef = useRef<string | null>(null);
   const pcmCacheRef = useRef<Map<string, Uint8Array>>(new Map());
+  const wavCacheRef = useRef<Map<string, Blob>>(new Map());
   const abortRef = useRef<AbortController | null>(null);
   const playbackSessionRef = useRef(0);
 
@@ -164,6 +174,22 @@ export function ReadAloudButton({
     }
     activeSourcesRef.current.clear();
 
+    if (htmlAudioRef.current) {
+      try {
+        htmlAudioRef.current.onended = null;
+        htmlAudioRef.current.onerror = null;
+        htmlAudioRef.current.pause();
+        htmlAudioRef.current.src = '';
+      } catch {
+        // Ignore cleanup errors
+      }
+      htmlAudioRef.current = null;
+    }
+    if (htmlAudioUrlRef.current) {
+      URL.revokeObjectURL(htmlAudioUrlRef.current);
+      htmlAudioUrlRef.current = null;
+    }
+
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
@@ -176,34 +202,13 @@ export function ReadAloudButton({
       typeof window !== 'undefined' && 'speechSynthesis' in window;
     setSupported(isSupported);
 
-    let prevHandler: ((this: SpeechSynthesis, ev: Event) => unknown) | null = null;
-    let timer = 0;
-
-    if (isSupported) {
-      const loadVoices = () => {
-        const list = window.speechSynthesis.getVoices();
-        setVoices(list);
-        if (list.length > 0) setVoicesLoaded(true);
-      };
-
-      loadVoices();
-      const synth = window.speechSynthesis;
-      prevHandler = synth.onvoiceschanged;
-      synth.onvoiceschanged = () => {
-        loadVoices();
-      };
-      timer = window.setTimeout(() => setVoicesLoaded(true), 500);
-    }
-
-    const cache = pcmCacheRef.current;
+    const pcmCache = pcmCacheRef.current;
+    const wavCache = wavCacheRef.current;
 
     return () => {
-      if (timer) window.clearTimeout(timer);
-      if (isSupported) {
-        window.speechSynthesis.onvoiceschanged = prevHandler;
-      }
       stopAllPlayback();
-      cache.clear();
+      pcmCache.clear();
+      wavCache.clear();
       if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
         void audioCtxRef.current.close().catch(() => {});
         audioCtxRef.current = null;
@@ -218,12 +223,7 @@ export function ReadAloudButton({
   }, [lang, text, resetKey]);
 
   const langName = lang === 'te' ? 'Telugu' : lang === 'hi' ? 'Hindi' : 'English';
-  const signedIn = Boolean(auth.currentUser);
-  const missingVoiceText =
-    noVoiceMessage ||
-    (!signedIn && lang !== 'en'
-      ? voiceCopy.signInForVoice(langName)
-      : voiceCopy.noVoiceAvailable(langName));
+  const missingVoiceText = noVoiceMessage || voiceCopy.noVoiceAvailable(langName);
 
   const ensureAudioContext = (): AudioContext | null => {
     if (typeof window === 'undefined') return null;
@@ -279,8 +279,7 @@ export function ReadAloudButton({
     ctx: AudioContext | null,
     spokenText: string
   ): Promise<boolean> => {
-    const user = auth.currentUser;
-    if (!useServerSpeech || !user || !ctx) return false;
+    if (!useServerSpeech || !ctx) return false;
 
     const sessionId = ++playbackSessionRef.current;
     const boundedText = spokenText.slice(0, 3500);
@@ -305,13 +304,10 @@ export function ReadAloudButton({
     abortRef.current = controller;
 
     try {
-      const idToken = await user.getIdToken();
+      const headers = await buildOptionalAuthHeaders();
       const response = await fetch('/api/speak-text-stream', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${idToken}`,
-        },
+        headers,
         body: JSON.stringify({
           text: boundedText,
           lang,
@@ -452,6 +448,91 @@ export function ReadAloudButton({
     }
   };
 
+  const playUnaryServerAudio = async (spokenText: string): Promise<boolean> => {
+    if (!useServerSpeech) return false;
+
+    const sessionId = ++playbackSessionRef.current;
+    const boundedText = spokenText.slice(0, 3500);
+    if (!boundedText.trim()) return false;
+    const cacheKey = `${lang}::${boundedText}`;
+
+    const playBlob = async (blob: Blob): Promise<boolean> => {
+      if (playbackSessionRef.current !== sessionId) return true;
+      const url = URL.createObjectURL(blob);
+      htmlAudioUrlRef.current = url;
+      const audio = new Audio(url);
+      htmlAudioRef.current = audio;
+
+      audio.onended = () => {
+        if (playbackSessionRef.current === sessionId) {
+          setSpeaking(false);
+        }
+        if (htmlAudioUrlRef.current === url) {
+          URL.revokeObjectURL(url);
+          htmlAudioUrlRef.current = null;
+        }
+      };
+      audio.onerror = () => {
+        if (playbackSessionRef.current === sessionId) {
+          setSpeaking(false);
+        }
+      };
+
+      setLoadingAudio(false);
+      setSpeaking(true);
+      try {
+        await audio.play();
+        return true;
+      } catch {
+        setSpeaking(false);
+        return false;
+      }
+    };
+
+    const cachedWav = wavCacheRef.current.get(cacheKey);
+    if (cachedWav) {
+      return playBlob(cachedWav);
+    }
+
+    setLoadingAudio(true);
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    try {
+      const headers = await buildOptionalAuthHeaders();
+      const response = await fetch('/api/speak-text', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          text: boundedText,
+          lang,
+        }),
+        signal: controller.signal,
+      });
+
+      if (!response.ok) return false;
+      const blob = await response.blob();
+      if (blob.size < 44) return false;
+
+      if (wavCacheRef.current.size >= 6) {
+        const oldestKey = wavCacheRef.current.keys().next().value;
+        if (oldestKey) wavCacheRef.current.delete(oldestKey);
+      }
+      wavCacheRef.current.set(cacheKey, blob);
+      return await playBlob(blob);
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        return true;
+      }
+      return false;
+    } finally {
+      setLoadingAudio(false);
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+      }
+    }
+  };
+
   const speakWithBrowserVoice = (voice: SpeechSynthesisVoice, spokenText: string) => {
     const sessionId = ++playbackSessionRef.current;
     window.speechSynthesis.cancel();
@@ -502,61 +583,27 @@ export function ReadAloudButton({
 
     setErrorNotice(null);
 
-    // Unlock AudioContext synchronously within the click gesture so streaming audio plays immediately
+    // Unlock AudioContext synchronously inside user click so streaming audio plays immediately
     const ctx = ensureAudioContext();
-    const currentVoices = supported ? window.speechSynthesis.getVoices() : [];
-    const fastLocalVoice = findBestVoice(currentVoices, lang, true);
-    const anyBrowserVoice = findBestVoice(currentVoices, lang, false);
 
-    // 1. For English: instant chunked local OS voice if installed (<50ms), else fast streaming server TTS
-    if (lang === 'en') {
-      if (fastLocalVoice) {
-        speakWithBrowserVoice(fastLocalVoice, spokenText);
-        return;
-      }
-      const streamed = await playStreamingServerAudio(ctx, spokenText);
-      if (streamed) return;
-
-      if (anyBrowserVoice) {
-        speakWithBrowserVoice(anyBrowserVoice, spokenText);
-        return;
-      }
-      setVoices(currentVoices);
-      setVoicesLoaded(true);
-      setErrorNotice(supported ? missingVoiceText : resolvedUnsupported);
-      return;
-    }
-
-    // 2. For Hindi & Telugu: fast streaming server TTS (with auto-translation on English pages)
+    // 1. Always prioritize authentic native-speaker Gemini TTS streaming for en, te, and hi
     const streamed = await playStreamingServerAudio(ctx, spokenText);
     if (streamed) return;
 
-    // Fallback to chunked browser voice if offline or signed out
-    if (anyBrowserVoice) {
-      speakWithBrowserVoice(anyBrowserVoice, spokenText);
+    // 2. Fallback to unary WAV server audio if WebAudio streaming is unavailable
+    const unaryPlayed = await playUnaryServerAudio(spokenText);
+    if (unaryPlayed) return;
+
+    // 3. Offline fallback: matching-language browser voice only if server is unreachable
+    const currentVoices = supported ? window.speechSynthesis.getVoices() : [];
+    const matchedBrowserVoice = findBestBrowserVoice(currentVoices, lang);
+    if (matchedBrowserVoice) {
+      speakWithBrowserVoice(matchedBrowserVoice, spokenText);
       return;
     }
 
-    setVoices(currentVoices);
-    setVoicesLoaded(true);
     setErrorNotice(supported ? missingVoiceText : resolvedUnsupported);
   };
-
-  const canUseServer = useServerSpeech && signedIn;
-  const localMatch = findBestVoice(voices, lang, false);
-  const showProactiveMissing =
-    !iconOnly &&
-    !compact &&
-    !canUseServer &&
-    (!supported || (voicesLoaded && !localMatch));
-
-  const visibleNotice =
-    errorNotice ||
-    (showProactiveMissing
-      ? !supported
-        ? resolvedUnsupported
-        : missingVoiceText
-      : null);
 
   if (iconOnly) {
     const iconBtnStyle =
@@ -630,7 +677,7 @@ export function ReadAloudButton({
         )}
       </button>
 
-      {visibleNotice && (
+      {errorNotice && (
         <p
           role="status"
           className={`flex max-w-md items-start gap-2 rounded-lg border px-3 py-2 text-xs font-semibold leading-snug ${
@@ -645,7 +692,7 @@ export function ReadAloudButton({
             }`}
             aria-hidden="true"
           />
-          <span>{visibleNotice}</span>
+          <span>{errorNotice}</span>
         </p>
       )}
     </div>

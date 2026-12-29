@@ -1,18 +1,23 @@
 import { FileText } from 'lucide-react';
 import type { DischargeSummary } from '../types/gharcare';
+import { APP_UI_COPY, type AppLanguage } from '../utils/i18n';
 
 interface SampleNoticeProps {
   summary: DischargeSummary;
   onUploadClick?: () => void;
   nightMode?: boolean;
+  language?: AppLanguage;
 }
 
 export function SampleNotice({
   summary,
   onUploadClick,
   nightMode = false,
+  language = 'en',
 }: SampleNoticeProps) {
   if (!summary.isSample) return null;
+
+  const copy = APP_UI_COPY[language].sampleNotice;
 
   return (
     <div
@@ -37,10 +42,11 @@ export function SampleNotice({
               nightMode ? 'text-[#EBF4F7]' : 'text-[#0F172A]'
             }`}
           >
-            Sample data:
+            {copy.prefix}
           </strong>{' '}
-          Fictional example for{' '}
-          <strong className="font-semibold">Mr. Ramesh Patel</strong>. Upload your own discharge paper to save a real Care Plan.
+          {copy.bodyBeforeName}{' '}
+          <strong className="font-semibold">Mr. Ramesh Patel</strong>
+          {copy.bodyAfterName}
         </p>
       </div>
       {onUploadClick && (
@@ -53,7 +59,7 @@ export function SampleNotice({
               : 'text-[#1652A8] hover:bg-[#EAF2FC]'
           }`}
         >
-          Upload yours →
+          {copy.uploadYours}
         </button>
       )}
     </div>

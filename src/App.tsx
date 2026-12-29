@@ -20,6 +20,7 @@ import { LegalPoliciesPage, type LegalPolicyRoute } from './pages/LegalPoliciesP
 import { GrievancePage } from './pages/GrievancePage';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { FamilyChatDrawer } from './components/FamilyChatDrawer';
+import { PageAutoTranslator } from './components/PageAutoTranslator';
 import { PrivacyControlsPanel } from './components/PrivacyControlsPanel';
 import { ReminderAlertBanner } from './components/ReminderAlertBanner';
 import { ReportProblemModal } from './components/ReportProblemModal';
@@ -198,6 +199,7 @@ export default function App() {
     const saved = loadFromStorage<string>(STORAGE_KEYS.language, 'en');
     return saved === 'te' || saved === 'hi' ? saved : 'en';
   });
+  const [translatingPage, setTranslatingPage] = useState(false);
 
   const [authReady, setAuthReady] = useState(false);
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
@@ -370,6 +372,11 @@ export default function App() {
       metaTheme.setAttribute('content', theme === 'dark' ? '#0A1514' : '#0F1D32');
     }
   }, [theme]);
+
+  // Sync HTML lang attribute with active UI language
+  useEffect(() => {
+    document.documentElement.lang = language === 'te' ? 'te' : language === 'hi' ? 'hi' : 'en';
+  }, [language]);
 
   const handleToggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
@@ -1829,6 +1836,7 @@ export default function App() {
         <div className="space-y-8">
           <HomePage
             summary={summary}
+            language={language}
             userProfile={userProfile}
             reminderSchedule={reminderSchedule}
             checkedTasks={checkedTasks}
@@ -2025,15 +2033,22 @@ export default function App() {
   };
 
   return (
-    <Layout
-      currentPage={currentPage}
-      onNavigate={navigate}
-      textScale={textScale}
-      onChangeTextScale={handleChangeTextScale}
-      language={language}
-      onChangeLanguage={handleChangeLanguage}
-      theme={theme}
-      onToggleTheme={handleToggleTheme}
+    <>
+      <PageAutoTranslator
+        language={language}
+        routeKey={currentPage}
+        onTranslatingChange={setTranslatingPage}
+      />
+      <Layout
+        currentPage={currentPage}
+        onNavigate={navigate}
+        textScale={textScale}
+        onChangeTextScale={handleChangeTextScale}
+        language={language}
+        onChangeLanguage={handleChangeLanguage}
+        translatingPage={translatingPage}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       userProfile={userProfile}
       authSignedIn={Boolean(firebaseUser)}
       onSignIn={handleSignIn}
@@ -2129,5 +2144,6 @@ export default function App() {
         onNavigate={navigate}
       />
     </Layout>
+    </>
   );
 }

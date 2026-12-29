@@ -1,15 +1,19 @@
 import { Info } from 'lucide-react';
-import { MANDATORY_DISCLAIMER } from '../types/gharcare';
+import { APP_UI_COPY, type AppLanguage } from '../utils/i18n';
 
 interface DisclaimerBannerProps {
   compact?: boolean;
   nightMode?: boolean;
+  language?: AppLanguage;
 }
 
 export function DisclaimerBanner({
   compact = false,
   nightMode = false,
+  language = 'en',
 }: DisclaimerBannerProps) {
+  const disclaimerText = APP_UI_COPY[language].disclaimer;
+
   return (
     <div
       role="note"
@@ -33,7 +37,7 @@ export function DisclaimerBanner({
           aria-hidden="true"
         />
         <p className="leading-snug font-normal break-words">
-          {MANDATORY_DISCLAIMER}
+          {disclaimerText}
         </p>
       </div>
     </div>

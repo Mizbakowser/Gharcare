@@ -7,7 +7,7 @@ import {
   X,
 } from 'lucide-react';
 import type { CaregiverNote, UserProfile } from '../types/gharcare';
-import { GLOBAL_VOICE_COPY, type AppLanguage } from '../utils/i18n';
+import { APP_UI_COPY, GLOBAL_VOICE_COPY, type AppLanguage } from '../utils/i18n';
 import { FamilyCareJournal } from './FamilyCareJournal';
 
 interface FamilyChatDrawerProps {
@@ -58,6 +58,7 @@ export function FamilyChatDrawer({
   onOpenCaregiverHub,
 }: FamilyChatDrawerProps) {
   const voiceCopy = GLOBAL_VOICE_COPY[language];
+  const drawerCopy = APP_UI_COPY[language].chatDrawer;
 
   // Lock background page scroll while drawer is open and support Escape key
   useEffect(() => {
@@ -122,8 +123,8 @@ export function FamilyChatDrawer({
                 </h2>
                 <p className="text-xs text-[#CBD5E1] truncate">
                   {activePatientId
-                    ? `${patientName} · Live notes & handovers`
-                    : 'Live family notes & shift handovers'}
+                    ? drawerCopy.liveSubtitle(patientName)
+                    : drawerCopy.defaultSubtitle}
                 </p>
               </div>
             </div>
@@ -137,7 +138,7 @@ export function FamilyChatDrawer({
                 }}
                 className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#2A4870] bg-[#162A45] px-2.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#1E385C] whitespace-nowrap cursor-pointer"
               >
-                Full view
+                {drawerCopy.fullView}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
               <button
@@ -161,10 +162,10 @@ export function FamilyChatDrawer({
               </div>
               <div className="space-y-1.5 max-w-xs">
                 <h3 className="font-display text-lg font-semibold text-[#0F172A]">
-                  Sign in to open Family Care Chat
+                  {drawerCopy.signInTitle}
                 </h3>
                 <p className="text-sm text-[#334155]">
-                  Share real-time medicine updates, meal notes, and shift handovers with linked family caregivers.
+                  {drawerCopy.signInBody}
                 </p>
               </div>
               <button
@@ -176,7 +177,7 @@ export function FamilyChatDrawer({
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#1652A8] px-5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#103F85] cursor-pointer"
               >
                 <LogIn className="h-4 w-4" aria-hidden="true" />
-                Sign in with Google
+                {drawerCopy.signInBtn}
               </button>
             </div>
           ) : !activePatientId ? (
@@ -186,10 +187,10 @@ export function FamilyChatDrawer({
               </div>
               <div className="space-y-1.5 max-w-xs">
                 <h3 className="font-display text-lg font-semibold text-[#0F172A]">
-                  Link a patient to start chatting
+                  {drawerCopy.linkTitle}
                 </h3>
                 <p className="text-sm text-[#334155]">
-                  Enter your patient&apos;s 6-character share code in Caregiver Hub to join their live family chat journal.
+                  {drawerCopy.linkBody}
                 </p>
               </div>
               <button
@@ -200,7 +201,7 @@ export function FamilyChatDrawer({
                 }}
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#1652A8] px-5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#103F85] cursor-pointer"
               >
-                Open Caregiver Hub
+                {drawerCopy.openCaregiverHub}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>

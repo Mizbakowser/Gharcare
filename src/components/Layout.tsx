@@ -21,14 +21,13 @@ import {
   X,
 } from 'lucide-react';
 import {
-  MANDATORY_DISCLAIMER,
   type CareAlert,
   type CaregiverLinkRecord,
   type PageId,
   type TextScale,
   type UserProfile,
 } from '../types/gharcare';
-import { type AppLanguage } from '../utils/i18n';
+import { APP_UI_COPY, type AppLanguage } from '../utils/i18n';
 import { DisclaimerBanner } from './DisclaimerBanner';
 import { GharCareLogo } from './GharCareLogo';
 import { PageVoiceBar } from './PageVoiceBar';
@@ -40,6 +39,7 @@ interface LayoutProps {
   onChangeTextScale: (scale: TextScale) => void;
   language: AppLanguage;
   onChangeLanguage: (lang: AppLanguage) => void;
+  translatingPage?: boolean;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   userProfile: UserProfile | null;
@@ -59,43 +59,6 @@ interface LayoutProps {
   children: ReactNode;
 }
 
-const TOP_BAR_NAV: Array<{
-  id: PageId;
-  label: string;
-}> = [
-  { id: 'home', label: 'Dashboard' },
-  { id: 'care-plan', label: 'Care Plan' },
-  { id: 'food-guide', label: 'Food Guide' },
-  { id: 'reminders', label: 'Reminders' },
-];
-
-const DRAWER_PRIMARY_NAV: Array<{
-  id: PageId;
-  label: string;
-  Icon: typeof Home;
-}> = [
-  { id: 'home', label: 'Dashboard', Icon: Home },
-  { id: 'care-plan', label: 'Care Plan', Icon: ClipboardCheck },
-  { id: 'food-guide', label: 'Food Guide', Icon: Utensils },
-  { id: 'reminders', label: 'Reminders', Icon: AlarmClock },
-  { id: 'drill', label: '2 AM Drill', Icon: Moon },
-  { id: 'caregiver', label: 'Caregiver Hub', Icon: Users },
-  { id: 'home-nurse', label: 'Request Home Nurse', Icon: Stethoscope },
-  { id: 'upload', label: 'Upload Summary', Icon: FileUp },
-  { id: 'about', label: 'About', Icon: Info },
-];
-
-const MOBILE_BOTTOM_PAGES: Array<{
-  id: PageId;
-  label: string;
-  Icon: typeof Home;
-}> = [
-  { id: 'home', label: 'Home', Icon: Home },
-  { id: 'care-plan', label: 'Plan', Icon: ClipboardCheck },
-  { id: 'food-guide', label: 'Food', Icon: Utensils },
-  { id: 'reminders', label: 'Remind', Icon: AlarmClock },
-];
-
 function getProfileInitials(name?: string): string {
   if (!name?.trim()) return '';
   const parts = name.trim().split(/\s+/);
@@ -110,6 +73,7 @@ export function Layout({
   onChangeTextScale,
   language,
   onChangeLanguage,
+  translatingPage = false,
   theme,
   onToggleTheme,
   userProfile,
@@ -132,6 +96,31 @@ export function Layout({
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const pageContentRef = useRef<HTMLDivElement | null>(null);
   const profileContainerRef = useRef<HTMLDivElement | null>(null);
+
+  const ui = APP_UI_COPY[language];
+  const topBarNav: Array<{ id: PageId; label: string }> = [
+    { id: 'home', label: ui.nav.dashboard },
+    { id: 'care-plan', label: ui.nav.carePlan },
+    { id: 'food-guide', label: ui.nav.foodGuide },
+    { id: 'reminders', label: ui.nav.reminders },
+  ];
+  const drawerPrimaryNav: Array<{ id: PageId; label: string; Icon: typeof Home }> = [
+    { id: 'home', label: ui.nav.dashboard, Icon: Home },
+    { id: 'care-plan', label: ui.nav.carePlan, Icon: ClipboardCheck },
+    { id: 'food-guide', label: ui.nav.foodGuide, Icon: Utensils },
+    { id: 'reminders', label: ui.nav.reminders, Icon: AlarmClock },
+    { id: 'drill', label: ui.nav.drill, Icon: Moon },
+    { id: 'caregiver', label: ui.nav.caregiverHub, Icon: Users },
+    { id: 'home-nurse', label: ui.nav.homeNurse, Icon: Stethoscope },
+    { id: 'upload', label: ui.nav.uploadSummary, Icon: FileUp },
+    { id: 'about', label: ui.nav.about, Icon: Info },
+  ];
+  const mobileBottomPages: Array<{ id: PageId; label: string; Icon: typeof Home }> = [
+    { id: 'home', label: ui.nav.mobileHome, Icon: Home },
+    { id: 'care-plan', label: ui.nav.mobilePlan, Icon: ClipboardCheck },
+    { id: 'food-guide', label: ui.nav.mobileFood, Icon: Utensils },
+    { id: 'reminders', label: ui.nav.mobileRemind, Icon: AlarmClock },
+  ];
 
   const nightMode = currentPage === 'drill';
   const isDark = !nightMode && theme === 'dark';
@@ -232,6 +221,7 @@ export function Layout({
             <button
               type="button"
               onClick={() => handleNav('home')}
+              data-no-translate="true"
               className="min-h-[40px] flex items-center text-left cursor-pointer"
             >
               <GharCareLogo nightMode={nightMode} darkSurface={!nightMode} size="sm" />
@@ -256,7 +246,7 @@ export function Layout({
             aria-label="All workspace pages"
             className="flex-1 overflow-y-auto px-3 py-4 space-y-1"
           >
-            {DRAWER_PRIMARY_NAV.map(({ id, label, Icon }) => {
+            {drawerPrimaryNav.map(({ id, label, Icon }) => {
               const active = currentPage === id && !chatDrawerOpen;
               return (
                 <button
@@ -311,7 +301,7 @@ export function Layout({
                       strokeWidth={2.1}
                       aria-hidden="true"
                     />
-                    <span className="truncate">Family Chat</span>
+                    <span className="truncate">{ui.nav.familyChat}</span>
                   </span>
                   {unreadChatCount > 0 && (
                     <span className="inline-flex min-w-[20px] h-5 items-center justify-center rounded-full bg-[#DC2626] px-1.5 font-mono text-[11px] font-bold text-white tabular-nums">
@@ -356,6 +346,7 @@ export function Layout({
             <button
               type="button"
               onClick={() => handleNav('home')}
+              data-no-translate="true"
               className="min-h-[40px] flex items-center text-left cursor-pointer"
             >
               <GharCareLogo nightMode={nightMode} darkSurface={isDark} size="sm" />
@@ -367,7 +358,7 @@ export function Layout({
             aria-label="Primary quick links"
             className="hidden md:flex items-center gap-6"
           >
-            {TOP_BAR_NAV.map((item) => {
+            {topBarNav.map((item) => {
               const active = currentPage === item.id && !chatDrawerOpen;
               return (
                 <button
@@ -406,11 +397,7 @@ export function Layout({
                 type="button"
                 onClick={handleChatToggle}
                 aria-pressed={chatDrawerOpen}
-                aria-label={
-                  unreadChatCount > 0
-                    ? `Family Care Chat (${unreadChatCount} unread)`
-                    : 'Family Care Chat'
-                }
+                aria-label={ui.nav.familyChat}
                 className={`hidden md:inline-flex min-h-[38px] items-center justify-center gap-2 rounded-lg px-3.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   chatDrawerOpen
                     ? nightMode
@@ -422,7 +409,7 @@ export function Layout({
                 }`}
               >
                 <MessageSquareText className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Chat</span>
+                <span>{ui.nav.chatShort}</span>
                 {unreadChatCount > 0 && (
                   <span className="inline-flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-[#DC2626] px-1 font-mono text-[10px] font-bold text-white tabular-nums">
                     {unreadChatCount > 9 ? '9+' : unreadChatCount}
@@ -441,7 +428,7 @@ export function Layout({
                 }}
                 aria-expanded={profileMenuOpen}
                 aria-haspopup="menu"
-                aria-label="Open profile and settings"
+                aria-label={ui.profile.label}
                 className={`inline-flex min-h-[40px] items-center gap-2 rounded-full border pl-1.5 pr-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                   profileMenuOpen
                     ? nightMode
@@ -454,6 +441,7 @@ export function Layout({
               >
                 <span
                   aria-hidden="true"
+                  data-no-translate="true"
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                     nightMode
                       ? 'bg-[#173652] text-[#5EEAD4]'
@@ -471,7 +459,7 @@ export function Layout({
                 <span className="hidden sm:inline max-w-[100px] truncate">
                   {authSignedIn && userProfile?.displayName
                     ? userProfile.displayName.split(/\s+/)[0]
-                    : 'Profile'}
+                    : ui.profile.label}
                 </span>
               </button>
 
@@ -503,8 +491,8 @@ export function Layout({
                             }`}
                           >
                             {userProfile.role === 'patient'
-                              ? 'Patient account'
-                              : 'Caregiver account'}
+                              ? ui.profile.patientAccount
+                              : ui.profile.caregiverAccount}
                           </p>
                         </div>
 
@@ -517,7 +505,7 @@ export function Layout({
                                   nightMode ? 'text-[#8BA6BD]' : 'text-[#64748B]'
                                 }`}
                               >
-                                Viewing patient
+                                {ui.profile.viewingPatient}
                               </label>
                               <select
                                 id="profile-patient-select"
@@ -540,13 +528,13 @@ export function Layout({
                       </>
                     ) : (
                       <div className="space-y-1">
-                        <p className="text-sm font-semibold">Guest Mode</p>
+                        <p className="text-sm font-semibold">{ui.profile.guestMode}</p>
                         <p
                           className={`text-xs ${
                             nightMode ? 'text-[#8BA6BD]' : 'text-[#64748B]'
                           }`}
                         >
-                          Sign in to save your Care Plan and sync with family.
+                          {ui.profile.guestHint}
                         </p>
                       </div>
                     )}
@@ -559,11 +547,11 @@ export function Layout({
                         nightMode ? 'text-[#8BA6BD]' : 'text-[#64748B]'
                       }`}
                     >
-                      Appearance
+                      {ui.profile.appearance}
                     </p>
                     <div
                       role="group"
-                      aria-label="Color theme"
+                      aria-label={ui.profile.appearance}
                       className={`grid grid-cols-2 gap-1 rounded-xl border p-1 ${
                         nightMode
                           ? 'border-[#1E3750] bg-[#081320]'
@@ -587,7 +575,7 @@ export function Layout({
                         }`}
                       >
                         <Sun className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        Light
+                        {ui.profile.light}
                       </button>
                       <button
                         type="button"
@@ -606,7 +594,7 @@ export function Layout({
                         }`}
                       >
                         <Moon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        Dark
+                        {ui.profile.dark}
                       </button>
                     </div>
                   </div>
@@ -618,11 +606,12 @@ export function Layout({
                         nightMode ? 'text-[#8BA6BD]' : 'text-[#64748B]'
                       }`}
                     >
-                      Text size
+                      {ui.profile.textSize}
                     </p>
                     <div
                       role="group"
-                      aria-label="Text size"
+                      aria-label={ui.profile.textSize}
+                      data-no-translate="true"
                       className={`grid grid-cols-3 gap-1 rounded-xl border p-1 ${
                         nightMode
                           ? 'border-[#1E3750] bg-[#081320]'
@@ -641,7 +630,7 @@ export function Layout({
                           type="button"
                           onClick={() => onChangeTextScale(option.id)}
                           aria-pressed={textScale === option.id}
-                          aria-label={`Text size ${option.id}`}
+                          aria-label={`${ui.profile.textSize} ${option.label}`}
                           className={`min-h-[34px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                             textScale === option.id
                               ? nightMode
@@ -679,7 +668,7 @@ export function Layout({
                         }`}
                         aria-hidden="true"
                       />
-                      <span className="truncate">Privacy &amp; Data Controls</span>
+                      <span className="truncate">{ui.profile.privacyControls}</span>
                     </button>
 
                     {!authSignedIn ? (
@@ -696,7 +685,7 @@ export function Layout({
                         }`}
                       >
                         <LogIn className="h-4 w-4 shrink-0" aria-hidden="true" />
-                        Sign in
+                        {ui.profile.signIn}
                       </button>
                     ) : (
                       <button
@@ -717,7 +706,7 @@ export function Layout({
                           }`}
                           aria-hidden="true"
                         />
-                        Sign out
+                        {ui.profile.signOut}
                       </button>
                     )}
                   </div>
@@ -729,7 +718,7 @@ export function Layout({
       </header>
 
       {/* Quiet Global Medical Disclaimer Strip */}
-      <DisclaimerBanner nightMode={nightMode} />
+      <DisclaimerBanner nightMode={nightMode} language={language} />
 
       {/* Main Centered Content Area */}
       <main className="mx-auto w-full max-w-[1080px] flex-1 px-4 pt-5 pb-28 sm:px-8 sm:pt-7 lg:px-12 lg:pb-20">
@@ -740,6 +729,7 @@ export function Layout({
           contentRef={pageContentRef}
           resetKey={currentPage}
           nightMode={nightMode}
+          translatingPage={translatingPage}
         />
 
         {/* Unacknowledged Caregiver Problem Alert */}
@@ -767,23 +757,22 @@ export function Layout({
                       nightMode ? 'text-[#F6B4B1]' : 'text-[#B91C1C]'
                     }`}
                   >
-                    Urgent in-app alert
+                    {ui.alertBanner.urgentAlert}
                     {unacknowledgedAlerts.length > 1
-                      ? ` (${unacknowledgedAlerts.length} unseen)`
+                      ? ui.alertBanner.unseenCount(unacknowledgedAlerts.length)
                       : ''}{' '}
-                    · Reported by {latestAlert.reportedByName}
+                    · {ui.alertBanner.reportedBy(latestAlert.reportedByName)}
                   </p>
-                  <p lang="en" className="text-base font-bold break-words">
+                  <p className="text-base font-bold break-words">
                     {latestAlert.reportedItem}
                   </p>
                   {latestAlert.sourceLine && (
                     <p
-                      lang="en"
                       className={`text-xs break-words ${
                         nightMode ? 'text-[#D6B8B7]' : 'text-[#64748B]'
                       }`}
                     >
-                      Source line: &ldquo;{latestAlert.sourceLine}&rdquo;
+                      {ui.alertBanner.sourceLine}: &ldquo;{latestAlert.sourceLine}&rdquo;
                     </p>
                   )}
                   {latestAlert.details && (
@@ -796,7 +785,7 @@ export function Layout({
                     </p>
                   )}
                   <p className="pt-0.5 text-sm font-semibold">
-                    Please contact the doctor, or call 108 in an emergency.
+                    {ui.alertBanner.contactDoctor}
                   </p>
                 </div>
               </div>
@@ -807,7 +796,7 @@ export function Layout({
                   className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#DC2626] px-3.5 text-sm font-semibold text-white hover:bg-[#B91C1C] whitespace-nowrap transition-colors"
                 >
                   <PhoneCall className="h-4 w-4" aria-hidden="true" />
-                  Call 108
+                  {ui.alertBanner.call108}
                 </a>
                 {currentPage !== 'caregiver' && (
                   <button
@@ -819,7 +808,7 @@ export function Layout({
                         : 'border-[#FECACA] bg-[#FFFFFF] text-[#0F172A] hover:bg-[#FEF2F2]'
                     }`}
                   >
-                    View alerts
+                    {ui.alertBanner.viewAlerts}
                   </button>
                 )}
                 {onAcknowledgeAlert && (
@@ -832,7 +821,7 @@ export function Layout({
                         : 'border-[#FECACA] bg-[#FFFFFF] text-[#0F172A] hover:bg-[#FEF2F2]'
                     }`}
                   >
-                    Mark as seen
+                    {ui.alertBanner.markAsSeen}
                   </button>
                 )}
               </div>
@@ -857,19 +846,20 @@ export function Layout({
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="max-w-xl space-y-1">
               <p
+                data-no-translate="true"
                 className={`font-display text-base font-semibold ${
                   nightMode ? 'text-[#F1F8FA]' : 'text-[#0F172A]'
                 }`}
               >
                 GharCare
               </p>
-              <p className="text-sm font-medium">{MANDATORY_DISCLAIMER}</p>
+              <p className="text-sm font-medium">{ui.disclaimer}</p>
               <p
                 className={`text-xs ${
                   nightMode ? 'text-[#8BA6BD]' : 'text-[#64748B]'
                 }`}
               >
-                Always confirm medication doses and warning signs with your doctor or licensed pharmacist.
+                {ui.footerSub}
               </p>
             </div>
           </div>
@@ -886,28 +876,28 @@ export function Layout({
               onClick={() => handleNav('privacy')}
               className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
             >
-              Privacy Policy
+              {ui.footer.privacyPolicy}
             </button>
             <button
               type="button"
               onClick={() => handleNav('terms')}
               className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
             >
-              Terms of Service
+              {ui.footer.termsOfService}
             </button>
             <button
               type="button"
               onClick={() => handleNav('refund-policy')}
               className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
             >
-              Refund Policy
+              {ui.footer.refundPolicy}
             </button>
             <button
               type="button"
               onClick={() => handleNav('cookie-policy')}
               className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
             >
-              Cookie Policy
+              {ui.footer.cookiePolicy}
             </button>
             {onOpenCookieSettings && (
               <button
@@ -915,7 +905,7 @@ export function Layout({
                 onClick={onOpenCookieSettings}
                 className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
               >
-                Cookie Settings
+                {ui.footer.cookieSettings}
               </button>
             )}
             <button
@@ -923,7 +913,7 @@ export function Layout({
               onClick={() => handleNav('privacy-controls')}
               className="min-h-[34px] font-medium hover:underline whitespace-nowrap cursor-pointer"
             >
-              Privacy &amp; Data Controls
+              {ui.footer.privacyControls}
             </button>
             <button
               type="button"
@@ -932,7 +922,7 @@ export function Layout({
                 nightMode ? 'text-[#5EEAD4]' : 'text-[#1652A8]'
               }`}
             >
-              Grievance Officer / Data Protection Contact
+              {ui.footer.grievanceOfficer}
             </button>
           </div>
         </div>
@@ -948,7 +938,7 @@ export function Layout({
         }`}
       >
         <div className="grid grid-cols-5 h-[62px] items-center">
-          {MOBILE_BOTTOM_PAGES.map(({ id, label, Icon }) => {
+          {mobileBottomPages.map(({ id, label, Icon }) => {
             const active =
               !chatDrawerOpen &&
               (currentPage === id ||
@@ -994,11 +984,7 @@ export function Layout({
             type="button"
             onClick={handleChatToggle}
             aria-pressed={chatDrawerOpen}
-            aria-label={
-              unreadChatCount > 0
-                ? `Family Chat (${unreadChatCount} unread)`
-                : 'Family Chat'
-            }
+            aria-label={ui.nav.familyChat}
             className={`relative flex h-full min-h-[48px] min-w-0 flex-col items-center justify-center gap-0.5 px-1 text-[11px] font-semibold transition-colors cursor-pointer ${
               nightMode
                 ? chatDrawerOpen
@@ -1029,7 +1015,7 @@ export function Layout({
                 </span>
               )}
             </span>
-            <span className="truncate max-w-full leading-tight">Chat</span>
+            <span className="truncate max-w-full leading-tight">{ui.nav.mobileChat}</span>
           </button>
         </div>
       </nav>

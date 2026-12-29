@@ -26,9 +26,11 @@ import {
 import { buildMedicationTimeline, formatHourLabel } from '../utils/medicationTimeline';
 import { buildDayByDayPlan } from '../utils/carePlanDays';
 import { formatTime12h, toLocalDateIso } from '../utils/reminders';
+import { APP_UI_COPY, type AppLanguage, type AppUiCopy } from '../utils/i18n';
 
 interface HomePageProps {
   summary: DischargeSummary;
+  language?: AppLanguage;
   userProfile: UserProfile | null;
   reminderSchedule: ReminderScheduleRecord | null;
   checkedTasks: Record<string, boolean>;
@@ -70,11 +72,11 @@ interface TodayTimelineEntry {
 
 const DEFAULT_TIMELINE_VISIBLE = 5;
 
-function getGreetingPrefix(date: Date): string {
+function getGreetingPrefix(date: Date, copy: AppUiCopy['home']): string {
   const hour = date.getHours();
-  if (hour < 12) return 'Good morning';
-  if (hour < 17) return 'Good afternoon';
-  return 'Good evening';
+  if (hour < 12) return copy.goodMorning;
+  if (hour < 17) return copy.goodAfternoon;
+  return copy.goodEvening;
 }
 
 function parseHHMMToMinutes(hhmm: string): number | null {
@@ -88,24 +90,28 @@ function parseHHMMToMinutes(hhmm: string): number | null {
   return h * 60 + m;
 }
 
-function formatCountdown(diffMs: number): { label: string; isDueNow: boolean } {
+function formatCountdown(
+  diffMs: number,
+  copy: AppUiCopy['home']
+): { label: string; isDueNow: boolean } {
   if (diffMs <= 60_000) {
-    return { label: 'Due now', isDueNow: true };
+    return { label: copy.dueNow, isDueNow: true };
   }
   const totalMinutes = Math.ceil(diffMs / 60_000);
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
   if (hours === 0) {
-    return { label: `In ${minutes}m`, isDueNow: false };
+    return { label: copy.inMinutes(minutes), isDueNow: false };
   }
   if (minutes === 0) {
-    return { label: `In ${hours}h`, isDueNow: false };
+    return { label: copy.inHours(hours), isDueNow: false };
   }
-  return { label: `In ${hours}h ${minutes}m`, isDueNow: false };
+  return { label: copy.inHoursMinutes(hours, minutes), isDueNow: false };
 }
 
 export function HomePage({
   summary,
+  language = 'en',
   userProfile,
   reminderSchedule,
   checkedTasks,
@@ -123,6 +129,7 @@ export function HomePage({
   onQuickAddNote,
   onLoadSample,
 }: HomePageProps) {
+  const copy = APP_UI_COPY[language].home;
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [showAllTimeline, setShowAllTimeline] = useState(false);
   const [quickChatText, setQuickChatText] = useState('');
@@ -177,8 +184,8 @@ export function HomePage({
   }, [userProfile]);
 
   const greetingHeading = firstName
-    ? `${getGreetingPrefix(now)}, ${firstName}`
-    : getGreetingPrefix(now);
+    ? `${getGreetingPrefix(now, copy)}, ${firstName}`
+    : getGreetingPrefix(now, copy);
 
   const timelineRows = useMemo(
     () => buildMedicationTimeline(summary.medications, 1, 8),
@@ -299,7 +306,7 @@ export function HomePage({
           entries.push({
             key,
             sortMinutes: 24 * 60 + 10,
-            timeLabel: 'As needed',
+            timeLabel: copy.slotAsNeeded,
             title: row.medication.name,
             detail: row.medication.dose,
             kind: 'as-needed',
@@ -367,12 +374,12 @@ export function HomePage({
             : 24 * 60 + 20;
         const slotLabel =
           item.slot === 'morning'
-            ? 'Morning'
+            ? copy.slotMorning
             : item.slot === 'afternoon'
-            ? 'Afternoon'
+            ? copy.slotAfternoon
             : item.slot === 'evening'
-            ? 'Evening'
-            : 'Anytime';
+            ? copy.slotEvening
+            : copy.slotAnytime;
         entries.push({
           key: item.key,
           sortMinutes: slotMinutes,
@@ -387,7 +394,7 @@ export function HomePage({
 
     entries.sort((a, b) => a.sortMinutes - b.sortMinutes);
     return entries;
-  }, [timelineRows, reminderSchedule, summary, checkedTasks]);
+  }, [timelineRows, reminderSchedule, summary, checkedTasks, copy]);
 
   const visibleTimeline = showAllTimeline
     ? todayTimeline
@@ -395,14 +402,16 @@ export function HomePage({
   const hiddenCount = Math.max(0, todayTimeline.length - DEFAULT_TIMELINE_VISIBLE);
 
   const countdown = nextMedicine
-    ? formatCountdown(nextMedicine.targetMs - nowMs)
+    ? formatCountdown(nextMedicine.targetMs - nowMs, copy)
     : null;
 
-  const formattedDate = now.toLocaleDateString('en-IN', {
+  const dateLocale = language === 'te' ? 'te-IN' : language === 'hi' ? 'hi-IN' : 'en-IN';
+  const formattedDate = now.toLocaleDateString(dateLocale, {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
   });
+  const doneToday = copy.doneToday(completedTaskCount, totalTasks);
 
   return (
     <div className="space-y-9">
@@ -417,9 +426,9 @@ export function HomePage({
           </h1>
           <p className="pt-0.5 text-sm text-[#64748B] tabular-nums">
             <span className="font-semibold text-[#1652A8]">
-              {completedTaskCount} of {totalTasks}
+              {doneToday.count}
             </span>{' '}
-            done today
+            {doneToday.suffix}
           </p>
         </div>
 
@@ -429,7 +438,7 @@ export function HomePage({
           className="inline-flex min-h-[42px] w-full sm:w-auto shrink-0 items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#0F172A] hover:border-[#1652A8] hover:text-[#1652A8] transition-colors whitespace-nowrap cursor-pointer"
         >
           <FileUp className="h-4 w-4 shrink-0 text-[#1652A8]" aria-hidden="true" />
-          Upload summary
+          {copy.uploadSummary}
         </button>
       </header>
 
@@ -444,7 +453,7 @@ export function HomePage({
           >
             <div className="flex items-center justify-between gap-3 text-xs font-semibold">
               <span id="next-medicine-heading" className="text-[#64748B]">
-                Next medicine
+                {copy.nextMedicine}
               </span>
 
               {nextMedicine && countdown && (
@@ -474,7 +483,7 @@ export function HomePage({
                   <p className="pt-1 font-mono text-sm font-semibold tabular-nums text-[#1652A8]">
                     {nextMedicine.timeLabel}
                     <span className="font-sans font-medium text-[#64748B]">
-                      {nextMedicine.isTomorrow ? ' · Tomorrow' : ' · Today'}
+                      {nextMedicine.isTomorrow ? ` · ${copy.tomorrow}` : ` · ${copy.today}`}
                     </span>
                   </p>
                 </div>
@@ -482,7 +491,7 @@ export function HomePage({
                 {recentSlide ? (
                   <SlidePillConfirm
                     confirmed
-                    confirmedLabel={`Taken · ${recentSlide.medicineName}`}
+                    confirmedLabel={`${copy.takenPrefix} · ${recentSlide.medicineName}`}
                     onConfirm={() => {}}
                     onUndo={() => {
                       const undoKey = recentSlide.key;
@@ -493,8 +502,8 @@ export function HomePage({
                 ) : nextMedicine.checklistKey && !nextMedicine.isTomorrow ? (
                   <SlidePillConfirm
                     key={nextMedicine.id}
-                    label="Slide pill to mark taken"
-                    confirmedLabel={`Taken · ${nextMedicine.medicineName}`}
+                    label={copy.slidePillLabel}
+                    confirmedLabel={`${copy.takenPrefix} · ${nextMedicine.medicineName}`}
                     onConfirm={() => {
                       const key = nextMedicine.checklistKey!;
                       setRecentSlide({
@@ -513,7 +522,7 @@ export function HomePage({
                     onClick={() => onNavigate('reminders')}
                     className="min-h-[36px] font-semibold text-[#1652A8] hover:underline whitespace-nowrap cursor-pointer"
                   >
-                    Set reminder times
+                    {copy.setReminderTimes}
                   </button>
                   <span aria-hidden="true" className="text-[#CBD5E1]">·</span>
                   <button
@@ -521,21 +530,21 @@ export function HomePage({
                     onClick={() => onNavigate('care-plan')}
                     className="min-h-[36px] font-semibold text-[#334155] hover:text-[#0F172A] hover:underline whitespace-nowrap cursor-pointer"
                   >
-                    View Care Plan
+                    {copy.viewCarePlan}
                   </button>
                 </div>
               </>
             ) : (
               <div className="space-y-4">
                 <p className="text-sm sm:text-base leading-relaxed text-[#334155]">
-                  No medicine is scheduled next. Open your Care Plan or upload a discharge summary.
+                  {copy.noNextMedicine}
                 </p>
                 <button
                   type="button"
                   onClick={() => onNavigate('care-plan')}
                   className="inline-flex min-h-[42px] items-center gap-1.5 text-sm font-semibold text-[#1652A8] hover:underline cursor-pointer"
                 >
-                  Open Care Plan
+                  {copy.openCarePlan}
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>
               </div>
@@ -560,10 +569,10 @@ export function HomePage({
                 />
                 <div className="min-w-0">
                   <span className="block text-sm font-semibold text-[#0F172A]">
-                    2 AM Drill
+                    {copy.drillTitle}
                   </span>
                   <span className="block text-xs text-[#64748B]">
-                    Calm night-mode care practice
+                    {copy.drillSub}
                   </span>
                 </div>
               </div>
@@ -586,12 +595,12 @@ export function HomePage({
                 />
                 <div className="min-w-0">
                   <span className="block text-sm font-semibold text-[#0F172A]">
-                    Ask Before You Leave
+                    {copy.askTitle}
                   </span>
                   <span className="block text-xs text-[#64748B]">
                     {unresolvedAskCount > 0
-                      ? `${unresolvedAskCount} doctor ${unresolvedAskCount === 1 ? 'question' : 'questions'} to confirm`
-                      : 'Questions for your doctor'}
+                      ? copy.askSubCount(unresolvedAskCount)
+                      : copy.askSubDefault}
                   </span>
                 </div>
               </div>
@@ -604,7 +613,7 @@ export function HomePage({
 
           {/* Compact, Minimal Family Care Chat Strip (No nested boxes) */}
           <section
-            aria-label="Family Care Chat"
+            aria-label={copy.familyChatTitle}
             className="rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6 space-y-4"
           >
             <div className="flex items-center justify-between gap-3">
@@ -615,11 +624,11 @@ export function HomePage({
                   aria-hidden="true"
                 />
                 <h2 className="font-display text-sm font-semibold text-[#0F172A] truncate">
-                  Family Care Chat
+                  {copy.familyChatTitle}
                 </h2>
                 {unreadChatCount > 0 && (
                   <span className="font-mono text-xs font-semibold text-[#DC2626] tabular-nums whitespace-nowrap">
-                    · {unreadChatCount} new
+                    {copy.newMessages(unreadChatCount)}
                   </span>
                 )}
               </div>
@@ -635,7 +644,7 @@ export function HomePage({
                 }
                 className="inline-flex min-h-[34px] items-center gap-1 text-xs font-semibold text-[#1652A8] hover:underline whitespace-nowrap cursor-pointer"
               >
-                Open chat
+                {copy.openChat}
                 <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </button>
             </div>
@@ -648,7 +657,7 @@ export function HomePage({
                 <span className="mx-1.5 text-[#CBD5E1]" aria-hidden="true">·</span>
                 <span className="font-mono text-xs text-[#64748B] tabular-nums">
                   {latestFamilyNote.createdAtMs
-                    ? new Date(latestFamilyNote.createdAtMs).toLocaleTimeString('en-IN', {
+                    ? new Date(latestFamilyNote.createdAtMs).toLocaleTimeString(dateLocale, {
                         hour: 'numeric',
                         minute: '2-digit',
                       })
@@ -659,7 +668,7 @@ export function HomePage({
               </p>
             ) : (
               <p className="text-xs sm:text-sm text-[#64748B]">
-                Share a quick handover or care update with family.
+                {copy.chatEmptyHint}
               </p>
             )}
 
@@ -669,7 +678,7 @@ export function HomePage({
                 className="flex items-center gap-2"
               >
                 <label htmlFor="home-quick-chat-input" className="sr-only">
-                  Quick family care note
+                  {copy.quickNotePlaceholder}
                 </label>
                 <input
                   id="home-quick-chat-input"
@@ -677,7 +686,7 @@ export function HomePage({
                   maxLength={500}
                   value={quickChatText}
                   onChange={(e) => setQuickChatText(e.target.value)}
-                  placeholder="Write a quick note..."
+                  placeholder={copy.quickNotePlaceholder}
                   className="min-h-[42px] flex-1 min-w-0 rounded-xl border border-[#E2E8F0] bg-[#F5F7FB] px-3.5 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#1652A8] focus:bg-[#FFFFFF] transition-colors"
                 />
                 <button
@@ -705,7 +714,7 @@ export function HomePage({
                 }
                 className="inline-flex min-h-[38px] items-center gap-1.5 text-sm font-semibold text-[#1652A8] hover:underline cursor-pointer"
               >
-                Write a family note
+                {copy.writeFamilyNote}
                 <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </button>
             )}
@@ -722,7 +731,7 @@ export function HomePage({
                 }}
                 className="min-h-[36px] text-xs font-semibold text-[#64748B] hover:text-[#0F172A] hover:underline cursor-pointer"
               >
-                Load sample summary
+                {copy.loadSampleSummary}
               </button>
             </div>
           )}
@@ -738,21 +747,21 @@ export function HomePage({
               id="todays-timeline-heading"
               className="font-display text-base font-semibold text-[#0F172A]"
             >
-              Today&apos;s timeline
+              {copy.todaysTimeline}
             </h2>
             <button
               type="button"
               onClick={() => onNavigate('care-plan')}
               className="inline-flex min-h-[34px] items-center gap-1 text-xs font-semibold text-[#1652A8] hover:underline whitespace-nowrap cursor-pointer"
             >
-              Full plan
+              {copy.fullPlan}
               <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </button>
           </div>
 
           {visibleTimeline.length === 0 ? (
             <p className="py-4 text-sm text-[#64748B]">
-              No steps yet. Upload a discharge summary to see today&apos;s schedule.
+              {copy.noStepsYet}
             </p>
           ) : (
             <>
@@ -785,7 +794,6 @@ export function HomePage({
                         <div className="relative z-10 min-w-0 flex-1">
                           <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                             <p
-                              lang="en"
                               className={`text-sm sm:text-[0.95rem] font-semibold leading-snug break-words transition-colors duration-300 ${
                                 item.checked
                                   ? 'text-[#64748B] line-through decoration-[#0D9488]/55'
@@ -801,7 +809,7 @@ export function HomePage({
                                     justChecked ? 'dose-badge-enter' : ''
                                   }`}
                                 >
-                                  Taken ·
+                                  {copy.takenPrefix} ·
                                 </span>
                               )}
                               <span
@@ -839,12 +847,12 @@ export function HomePage({
                     {showAllTimeline ? (
                       <>
                         <ChevronUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        Show fewer
+                        {copy.showFewer}
                       </>
                     ) : (
                       <>
                         <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        Show {hiddenCount} more
+                        {copy.showMore(hiddenCount)}
                       </>
                     )}
                   </button>
@@ -856,7 +864,11 @@ export function HomePage({
       </div>
 
       {/* Quiet Sample Notice if viewing demonstration summary */}
-      <SampleNotice summary={summary} onUploadClick={() => onNavigate('upload')} />
+      <SampleNotice
+        summary={summary}
+        language={language}
+        onUploadClick={() => onNavigate('upload')}
+      />
     </div>
   );
 }

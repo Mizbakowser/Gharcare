@@ -60,7 +60,7 @@ const inFlightRequests = new Map<string, Promise<TranslatedPlan>>();
 
 function cacheKey(summary: DischargeSummary, lang: Exclude<AppLanguage, 'en'>): string {
   const stamp = `${summary.medications.length}-${summary.dailyTasks.length}-${summary.restrictions?.length ?? 0}-${summary.warningSigns.length}-${summary.followUps.length}`;
-  return `gharcare_tr_v1_${summary.id}_${stamp}_${lang}`;
+  return `gharcare_tr_v2_${summary.id}_${stamp}_${lang}`;
 }
 
 export function getCachedTranslation(
@@ -105,18 +105,22 @@ export async function translateCarePlan(
   if (existingPromise) return existingPromise;
 
   const task = (async () => {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+    };
     const user = auth.currentUser;
-    if (!user) {
-      throw new Error('Please sign in to translate Care Plan instructions.');
+    if (user) {
+      try {
+        const idToken = await user.getIdToken();
+        if (idToken) headers.Authorization = `Bearer ${idToken}`;
+      } catch {
+        // Proceed with optional auth if token refresh fails
+      }
     }
 
-    const idToken = await user.getIdToken();
     const response = await fetch('/api/translate-plan', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${idToken}`,
-      },
+      headers,
       body: JSON.stringify({
         targetLang: lang,
         content: {

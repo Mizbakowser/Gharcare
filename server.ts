@@ -145,13 +145,13 @@ const aiExtractLimiter = createRateLimiter({
 const aiTranslateLimiter = createRateLimiter({
   name: 'ai-translate',
   windowMs: 5 * 60 * 1000,
-  maxRequests: 25,
+  maxRequests: 80,
   keyByUser: true,
 });
 const aiSpeakLimiter = createRateLimiter({
   name: 'ai-speak',
   windowMs: 5 * 60 * 1000,
-  maxRequests: 30,
+  maxRequests: 45,
   keyByUser: true,
 });
 const parentalConsentLimiter = createRateLimiter({
@@ -347,6 +347,21 @@ function requireAuth(errorMessage: string) {
   };
 }
 
+// Soft auth for public-accessible translation & native Read Aloud endpoints (rate-limited by UID or IP)
+async function optionalAuth(req: Request, _res: Response, next: NextFunction) {
+  const authHeader = req.headers.authorization || '';
+  if (authHeader.startsWith('Bearer ')) {
+    const idToken = authHeader.slice('Bearer '.length).trim();
+    try {
+      const authUser = await verifyFirebaseIdToken(idToken);
+      (req as AuthenticatedRequest).authUser = authUser;
+    } catch {
+      // Fall back to IP-keyed rate limiting cleanly without blocking guests
+    }
+  }
+  next();
+}
+
 // ---- Zod Request Validation Schemas ----
 const ExtractSummaryRequestSchema = z
   .object({
@@ -429,6 +444,13 @@ const SpeakTextRequestSchema = z
   .object({
     text: z.string().trim().min(1).max(3500),
     lang: z.enum(['en', 'te', 'hi']).optional().default('en'),
+  })
+  .strict();
+
+const TranslateTextsRequestSchema = z
+  .object({
+    targetLang: z.enum(['te', 'hi']),
+    texts: z.array(z.string().min(1).max(900)).min(1).max(80),
   })
   .strict();
 
@@ -1230,11 +1252,22 @@ const TRANSLATE_SCHEMA = {
 
 // Bounded in-memory translation cache so repeated switches/reloads never re-hit Gemini quota
 const translationCache = new Map<string, Record<string, unknown>>();
-const MAX_CACHE_ENTRIES = 50;
+const MAX_CACHE_ENTRIES = 60;
+
+const PURE_NATIVE_GLOSSARY: Record<'te' | 'hi', string> = {
+  te: `FORBIDDEN English transliterations (NEVER write English words in Telugu script!):
+- NEVER write: అప్‌లోడ్, డిశ్చార్జ్, రిమైండర్, రిమైండర్స్, సెట్, స్లైడ్, మోడ్, అప్‌డేట్, షేర్, హ్యాండోవర్, ప్లాన్, కేర్ ప్లాన్, చాట్, ఫ్యామిలీ చాట్, ప్రొఫైల్, డ్యాష్‌బోర్డ్, ఫుడ్ గైడ్, సైన్ ఇన్, సైన్ అవుట్, క్విజ్, టైమ్‌లైన్, ప్రాక్టీస్, చెక్‌లిస్ట్, ప్రింట్, రిపోర్ట్, అలర్ట్, నోటిఫికేషన్, గెస్ట్, థీమ్, ప్రైవసీ, డేటా, యాక్సెస్, లింక్, కోడ్, షెడ్యూల్, ప్రోగ్రెస్, రీసెట్, కాంటాక్ట్, లాగ్.
+- ALWAYS translate by true Telugu meaning instead:
+  Upload -> పంపండి / చేర్చండి | Discharge -> ఆసుపత్రి నుండి విడుదల | Reminder -> జ్ఞాపిక | Set -> నిర్ణయించండి | Slide -> జరపండి | Update -> సమాచారం | Share -> పంచుకోండి | Handover -> బాధ్యత అప్పగింత | Care Plan -> సంరక్షణ ప్రణాళిక | Chat -> సంభాషణ | Profile -> వ్యక్తిగత వివరాలు | Dashboard -> ప్రధాన పుట | Food Guide -> ఆహార మార్గదర్శి | Sign in -> ప్రవేశించండి | Sign out -> నిష్క్రమించండి | Quiz -> అవగాహన పరీక్ష | Timeline -> సమయ పట్టిక | Practice -> అభ్యాసం | Checklist -> పనుల జాబితా | Print -> ముద్రించండి | Report -> నివేదించండి | Alert -> హెచ్చరిక | Notification -> సూచన | Guest -> అతిథి | Privacy -> గోప్యత | Schedule -> సమయ ప్రణాళిక | Reset -> మళ్లీ ప్రారంభించండి | Contact -> సంప్రదింపు | Log -> నమోదు | Doctor -> వైద్యుడు | Clinic -> వైద్యశాల | Hospital -> ఆసుపత్రి | Morning -> ఉదయం | Afternoon -> మధ్యాహ్నం | Evening -> సాయంత్రం | Night -> రాత్రి.`,
+  hi: `FORBIDDEN English transliterations (NEVER write English words in Devanagari script!):
+- NEVER write: अपलोड, डिस्चार्ज, रिमाइंडर, रिमाइंडर्स, सेट, स्लाइड, मोड, अपडेट, शेयर, हैंडओवर, प्लान, केयर प्लान, चैट, फ़ैमिली चैट, प्रोफ़ाइल, डैशबोर्ड, फ़ुड गाइड, साइन इन, साइन आउट, क्विज़, टाइमलाइन, प्रैक्टिस, चेकलिस्ट, प्रिंट, रिपोर्ट, अलर्ट, नोटिफ़िकेशन, गेस्ट, थीम, प्राइवेसी, डेटा, एक्सेस, लिंक, कोड, शेड्यूल, प्रोग्रेस, रीसेट, कॉन्टैक्ट, लॉग.
+- ALWAYS translate by true Hindi meaning instead:
+  Upload -> जोड़ें / भेजें | Discharge -> अस्पताल से छुट्टी | Reminder -> स्मरण-पत्र / याद दिलाना | Set -> तय करें | Slide -> खिसकाएं | Update -> जानकारी | Share -> साझा करें | Handover -> ज़िम्मेदारी सौंपना | Care Plan -> देखभाल योजना | Chat -> संवाद | Profile -> व्यक्तिगत विवरण | Dashboard -> मुख्य पृष्ठ | Food Guide -> आहार मार्गदर्शिका | Sign in -> प्रवेश करें | Sign out -> बाहर निकलें | Quiz -> समझ जाँच | Timeline -> समय-सारणी | Practice -> अभ्यास | Checklist -> कार्य सूची | Print -> प्रिंट निकालें / छापें | Report -> सूचना दें | Alert -> चेतावनी | Notification -> सूचना | Guest -> अतिथि | Privacy -> गोपनीयता | Schedule -> समय-सारणी | Reset -> पुनः शुरू करें | Contact -> संपर्क | Log -> विवरण | Doctor -> चिकित्सक / डॉक्टर | Clinic -> चिकित्सालय | Hospital -> अस्पताल | Morning -> सुबह | Afternoon -> दोपहर | Evening -> शाम | Night -> रात.`,
+};
 
 app.post(
   '/api/translate-plan',
-  requireAuth('Please sign in to translate your Care Plan.'),
+  optionalAuth,
   aiTranslateLimiter,
   async (req: Request, res: Response) => {
     try {
@@ -1283,7 +1316,7 @@ app.post(
       const payloadJson = JSON.stringify(safePayload);
       const cacheKeyHash = crypto
         .createHash('sha256')
-        .update(`${targetLang}::${payloadJson}`)
+        .update(`v2:${targetLang}::${payloadJson}`)
         .digest('hex');
 
       const cachedResult = translationCache.get(cacheKeyHash);
@@ -1293,15 +1326,16 @@ app.post(
       }
 
       const langName = targetLang === 'te' ? 'Telugu (తెలుగు)' : 'Hindi (हिन्दी)';
-      const systemInstruction = `You are a careful, plain-language medical translator for GharCare.
-Translate the provided discharge care plan instructions into simple, warm, everyday ${langName} script that patients and family members who do not speak English fluently can easily understand.
+      const systemInstruction = `You are a careful, native ${langName} plain-language medical translator for GharCare.
+Translate the provided discharge care plan instructions by MEANING into pure, warm, everyday native ${langName} that patients and family members who do not speak English fluently can easily understand.
 
-STRICT SAFETY RULES — NEVER BREAK THESE:
-1. Keep EVERY medicine name, brand/generic drug name, number, unit, dose, strength, temperature, date, doctor name, and hospital name EXACTLY as written in English/digits (e.g., "Amoxicillin-Clavulanate 875/125 mg", "500 mg", "1 L", "100.4°F (38°C)", "7-10 days", "2 Jan 2027", "Dr. Kavita Rao"). Do NOT transliterate drug names or change any number/dose!
-2. Translate ALL explanation sentences, timing words, food/rest instructions, restrictions, warning symptoms, actions, and checklists into natural, clear, simple ${langName} script (never Romanized/English-letter Telugu or Hindi).
-3. Keep every item's exact "id" unchanged.
-4. NEVER add, guess, omit, or change any medical meaning or instruction. If a field is empty, return "".
-5. If a phrase says "Ask your doctor", translate it naturally ("వైద్యుడిని అడగండి" for Telugu, "डॉक्टर से पूछें" for Hindi).`;
+STRICT RULES — NEVER BREAK THESE:
+1. Keep ONLY exact medicine/drug names, numbers, doses, strengths, temperatures, dates, person names, and hospital names unchanged (e.g., "Amoxicillin-Clavulanate 875/125 mg", "500 mg", "1 L", "100.4°F (38°C)", "Dr. Kavita Rao").
+2. Translate ALL explanation sentences, timing words, food/rest instructions, restrictions, warning symptoms, actions, and checklists by MEANING into pure, natural ${langName}. NEVER phonetically convert/transliterate English words into ${langName} script!
+3. ${PURE_NATIVE_GLOSSARY[targetLang]}
+4. Keep every item's exact "id" unchanged.
+5. NEVER add, guess, omit, or change any medical meaning or instruction. If a field is empty, return "".
+6. If a phrase says "Ask your doctor", translate it naturally ("వైద్యుడిని అడగండి" for Telugu, "डॉक्टर से पूछें" for Hindi).`;
 
       const ai = getGeminiClient();
       const interaction = await ai.interactions.create({
@@ -1362,20 +1396,161 @@ STRICT SAFETY RULES — NEVER BREAK THESE:
   }
 );
 
-// ---- Speak Care Plan text in English, Telugu, or Hindi (Gemini TTS v1beta) ----
+// ---- Batch Pure-Native UI & Page Text Translator (/api/translate-texts) ----
+const uiStringCache = new Map<string, string>();
+const MAX_UI_STRING_CACHE = 4000;
+
+function setUiStringCache(key: string, value: string) {
+  if (uiStringCache.size >= MAX_UI_STRING_CACHE && !uiStringCache.has(key)) {
+    const first = uiStringCache.keys().next().value;
+    if (first) uiStringCache.delete(first);
+  }
+  uiStringCache.set(key, value);
+}
+
+app.post(
+  '/api/translate-texts',
+  optionalAuth,
+  aiTranslateLimiter,
+  async (req: Request, res: Response) => {
+    try {
+      const parsedBody = TranslateTextsRequestSchema.safeParse(req.body || {});
+      if (!parsedBody.success) {
+        res.status(400).json({ error: 'Invalid translation batch payload.' });
+        return;
+      }
+
+      const { targetLang, texts } = parsedBody.data;
+      const results: string[] = new Array(texts.length).fill('');
+      const missingEntries: Array<{ idx: number; text: string }> = [];
+
+      texts.forEach((raw, idx) => {
+        const key = `${targetLang}::${raw}`;
+        const hit = uiStringCache.get(key);
+        if (hit !== undefined) {
+          results[idx] = hit;
+        } else {
+          missingEntries.push({ idx, text: raw });
+        }
+      });
+
+      if (missingEntries.length === 0) {
+        res.json({ translations: results });
+        return;
+      }
+
+      const langName = targetLang === 'te' ? 'Telugu (తెలుగు)' : 'Hindi (हिन्दी)';
+      const systemInstruction = `You are a native ${langName} healthcare UX translator for GharCare.
+Translate EVERY string in the input "texts" array BY ITS TRUE MEANING into pure, warm, idiomatic, everyday native ${langName}.
+
+CRITICAL RULES:
+1. NEVER transliterate or phonetically convert English words into ${langName} letters. Translate the meaning completely into real native ${langName} words.
+2. ${PURE_NATIVE_GLOSSARY[targetLang]}
+3. SAFETY RULE — NEVER transliterate or translate prescription medicine/drug names or chemical names (e.g., keep "Amoxicillin-Clavulanate", "Paracetamol", "Pantoprazole", "Amlodipine", "Salbutamol", "ORS" in exact Latin/English letters), keep exact numeric doses and units ("500 mg", "625 mg", "1.5–2 L", "100.4°F", "108"), person/clinic proper nouns ("Dr. Kavita Rao", "Mr. Ramesh Patel"), email addresses, and "GharCare" verbatim.
+4. Translate time-of-day words like "AM", "PM", "Today", "Tomorrow", "Morning", "Afternoon", "Evening", "Night" naturally into ${langName} when part of a phrase.
+5. Preserve any leading or trailing punctuation accurately, and NEVER add English words in parentheses after the translation.
+6. Return JSON {"translations": [...]} with the EXACT same array length and order as the input.`;
+
+      const ai = getGeminiClient();
+      const interaction = await ai.interactions.create({
+        model: 'gemini-3.5-flash-lite',
+        system_instruction: systemInstruction,
+        input: JSON.stringify({ texts: missingEntries.map((e) => e.text) }),
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: {
+            type: 'object',
+            properties: {
+              translations: {
+                type: 'array',
+                items: { type: 'string' },
+              },
+            },
+            required: ['translations'],
+          },
+        },
+        generation_config: {
+          thinking_level: 'minimal',
+        },
+        store: false,
+      });
+
+      const outputRaw = interaction.output_text?.trim();
+      if (!outputRaw) {
+        res.status(502).json({ error: 'Empty translation response from Gemini.' });
+        return;
+      }
+
+      let parsed: { translations?: unknown };
+      try {
+        parsed = JSON.parse(outputRaw) as { translations?: unknown };
+      } catch {
+        res.status(502).json({ error: 'Malformed translation response from Gemini.' });
+        return;
+      }
+
+      const translatedList = Array.isArray(parsed.translations) ? parsed.translations : [];
+      missingEntries.forEach((entry, pos) => {
+        const translated =
+          typeof translatedList[pos] === 'string' && translatedList[pos].trim()
+            ? translatedList[pos].trim()
+            : entry.text;
+        results[entry.idx] = translated;
+        if (translated !== entry.text) {
+          setUiStringCache(`${targetLang}::${entry.text}`, translated);
+        }
+      });
+
+      res.json({ translations: results });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      console.error('Translate texts error:', message);
+      if (message === 'MISSING_GEMINI_KEY') {
+        res.status(503).json({
+          error: 'Gemini API key is not configured on the server. Please check Settings > Secrets.',
+        });
+        return;
+      }
+      if (message.includes('RESOURCE_EXHAUSTED') || message.includes('429')) {
+        res.status(429).json({
+          error: 'Translation limit reached for a moment. Please wait a few seconds and try again.',
+        });
+        return;
+      }
+      res.status(502).json({ error: 'Could not translate page text right now.' });
+    }
+  }
+);
+
+// ---- Speak Care Plan & Page Text in Native English, Telugu, or Hindi (Gemini TTS v1beta) ----
 const speechPcmCache = new Map<string, Buffer>();
-const MAX_SPEECH_CACHE_ENTRIES = 24;
+const MAX_SPEECH_CACHE_ENTRIES = 32;
 const MAX_CACHED_PCM_BYTES = 8 * 1024 * 1024; // 8 MB cap per cached clip
 
 function getSpeechVoiceParams(lang: 'en' | 'te' | 'hi') {
-  const bcp47 = lang === 'te' ? 'te-IN' : lang === 'hi' ? 'hi-IN' : 'en-IN';
-  const style =
-    lang === 'te'
-      ? 'Warm, calm, clear Telugu healthcare reader speaking gently for patients and families. Pronounce English medicine names and numbers clearly.'
-      : lang === 'hi'
-      ? 'Warm, calm, clear Hindi healthcare reader speaking gently for patients and families. Pronounce English medicine names and numbers clearly.'
-      : 'Warm, calm, clear Indian English healthcare reader speaking gently for patients and families.';
-  return { bcp47, style };
+  if (lang === 'te') {
+    return {
+      bcp47: 'te-IN',
+      voice: 'Aoede',
+      style:
+        'Authentic native Telugu speaker from Andhra Pradesh and Telangana speaking naturally with warm, calm, clear native Telugu pronunciation and gentle family-friendly pacing. Never sound robotic or foreign.',
+    };
+  }
+  if (lang === 'hi') {
+    return {
+      bcp47: 'hi-IN',
+      voice: 'Zephyr',
+      style:
+        'Authentic native Hindi speaker from India speaking naturally with warm, calm, clear native Hindi pronunciation and gentle family-friendly pacing. Never sound robotic or foreign.',
+    };
+  }
+  return {
+    bcp47: 'en-IN',
+    voice: 'Kore',
+    style:
+      'Authentic, warm, clear native Indian English healthcare reader speaking gently and naturally for patients and families at home.',
+  };
 }
 
 function setSpeechPcmCache(key: string, pcm: Buffer) {
@@ -1388,26 +1563,41 @@ function setSpeechPcmCache(key: string, pcm: Buffer) {
 }
 
 const spokenTranslationCache = new Map<string, string>();
-const MAX_SPOKEN_TRANSLATION_CACHE = 48;
+const MAX_SPOKEN_TRANSLATION_CACHE = 64;
 
-function alreadyMatchesTargetScript(text: string, lang: 'te' | 'hi'): boolean {
+function cleanVisualSymbolsForSpeech(text: string): string {
+  return text
+    .replace(/[·•|→←↔]/g, ', ')
+    .replace(/\s*[—–]\s*/g, ', ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Strict check: only skip spoken translation if the text is overwhelmingly already in pure native script
+// AND has no untranslated English prose phrases left inside.
+function isAlreadyPureNativeSpeech(text: string, lang: 'te' | 'hi'): boolean {
   const letters = text.match(/\p{L}/gu) || [];
   if (letters.length === 0) return true;
-  const regex = lang === 'te' ? /[\u0C00-\u0C7F]/g : /[\u0900-\u097F]/g;
-  const scriptMatches = text.match(regex) || [];
-  return scriptMatches.length / letters.length >= 0.22;
+  const targetRegex = lang === 'te' ? /[\u0C00-\u0C7F]/g : /[\u0900-\u097F]/g;
+  const targetMatches = text.match(targetRegex) || [];
+  const targetRatio = targetMatches.length / letters.length;
+  if (targetRatio < 0.78) return false;
+  // Also catch any remaining multi-word English UI phrases (e.g. "Care Plan", "Read Aloud", "Next medicine")
+  const englishPhrases = text.match(/\b[A-Za-z]{2,}\s+[A-Za-z]{2,}\b/g) || [];
+  return englishPhrases.length <= 1;
 }
 
 async function prepareSpokenTextForLanguage(
   rawText: string,
   lang: 'en' | 'te' | 'hi'
 ): Promise<string> {
-  if (lang === 'en') return rawText;
-  if (alreadyMatchesTargetScript(rawText, lang)) return rawText;
+  const cleaned = cleanVisualSymbolsForSpeech(rawText);
+  if (lang === 'en') return cleaned;
+  if (isAlreadyPureNativeSpeech(cleaned, lang)) return cleaned;
 
   const cacheKey = crypto
     .createHash('sha256')
-    .update(`spoken:${lang}:${rawText}`)
+    .update(`spoken-v2:${lang}:${cleaned}`)
     .digest('hex');
   const cached = spokenTranslationCache.get(cacheKey);
   if (cached) return cached;
@@ -1417,13 +1607,16 @@ async function prepareSpokenTextForLanguage(
     const ai = getGeminiClient();
     const interaction = await ai.interactions.create({
       model: 'gemini-3.5-flash-lite',
-      system_instruction: `You are a calm, caring healthcare voice translator for GharCare.
-Translate the provided screen text into natural, clear, spoken ${langLabel} script so it sounds warm and easy to follow when read aloud.
-RULES:
-1. Keep every medicine name, drug dosage, number, clock time, date, doctor name, and emergency number (like 108) EXACTLY unchanged.
-2. Output ONLY the clean spoken ${langLabel} text (no markdown, no bullets, no headings syntax, no commentary).
-3. Keep the meaning faithful without adding new medical advice.`,
-      input: rawText.slice(0, 2800),
+      system_instruction: `You are an authentic native ${langLabel} healthcare narrator for GharCare.
+Translate and adapt the provided screen text into completely natural, warm, flowing SPOKEN ${langLabel} so a native ${langLabel} speaker can read it aloud effortlessly.
+
+STRICT RULES:
+1. Translate EVERY English word, heading, button label, and sentence by MEANING into pure, everyday spoken ${langLabel}. NEVER transliterate English words into ${langLabel} script!
+2. ${PURE_NATIVE_GLOSSARY[lang]}
+3. Speak clock times, units, and dates naturally in ${langLabel} (e.g. "8:00 AM" -> "${lang === 'te' ? 'ఉదయం 8 గంటలకు' : 'सुबह 8 बजे'}", "5 days" -> "${lang === 'te' ? '5 రోజులు' : '5 दिन'}").
+4. Keep exact medicine/drug names (e.g., Amoxicillin, Paracetamol, Amlodipine), exact dose numbers (500 mg, 1 L), doctor/patient names, and emergency number 108 clear and accurate.
+5. Output ONLY clean, flowing spoken ${langLabel} sentences with natural punctuation (no markdown, no bullet symbols, no parentheses with English translations, no commentary).`,
+      input: cleaned.slice(0, 2800),
       generation_config: {
         thinking_level: 'minimal',
       },
@@ -1439,20 +1632,22 @@ RULES:
       return translated;
     }
   } catch (err) {
-    console.warn('Spoken page translation fallback to raw text:', err);
+    console.warn('Spoken page translation fallback to cleaned text:', err);
   }
-  return rawText;
+  return cleaned;
 }
 
 // Low-latency streaming PCM endpoint (24kHz, mono, 16-bit LE raw PCM)
 app.post(
   '/api/speak-text-stream',
-  requireAuth('Please sign in to play spoken instructions.'),
+  optionalAuth,
   aiSpeakLimiter,
   async (req: Request, res: Response) => {
     let clientDisconnected = false;
-    req.on('close', () => {
-      clientDisconnected = true;
+    res.on('close', () => {
+      if (!res.writableEnded) {
+        clientDisconnected = true;
+      }
     });
 
     try {
@@ -1465,7 +1660,7 @@ app.post(
       const { text: boundedText, lang } = parsedBody.data;
       const cacheKey = crypto
         .createHash('sha256')
-        .update(`pcm24k:${lang}:${boundedText}`)
+        .update(`pcm24k-v2:${lang}:${boundedText}`)
         .digest('hex');
 
       const cachedPcm = speechPcmCache.get(cacheKey);
@@ -1478,7 +1673,7 @@ app.post(
         return;
       }
 
-      const { bcp47, style } = getSpeechVoiceParams(lang);
+      const { bcp47, voice, style } = getSpeechVoiceParams(lang);
       const textToSpeak = await prepareSpokenTextForLanguage(boundedText, lang);
       if (clientDisconnected) return;
       const audioAi = getAudioGeminiClient();
@@ -1501,7 +1696,7 @@ app.post(
           speech_config: [
             {
               language: bcp47,
-              voice: 'Kore',
+              voice,
             },
           ],
         },
@@ -1581,7 +1776,7 @@ app.post(
 
 app.post(
   '/api/speak-text',
-  requireAuth('Please sign in to play spoken instructions.'),
+  optionalAuth,
   aiSpeakLimiter,
   async (req: Request, res: Response) => {
     try {
@@ -1592,7 +1787,7 @@ app.post(
       }
 
       const { text: boundedText, lang } = parsedBody.data;
-      const { bcp47, style } = getSpeechVoiceParams(lang);
+      const { bcp47, voice, style } = getSpeechVoiceParams(lang);
       const textToSpeak = await prepareSpokenTextForLanguage(boundedText, lang);
 
       const audioAi = getAudioGeminiClient();
@@ -1615,7 +1810,7 @@ app.post(
           speech_config: [
             {
               language: bcp47,
-              voice: 'Kore',
+              voice,
             },
           ],
         },
