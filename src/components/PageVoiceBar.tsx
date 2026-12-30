@@ -29,14 +29,16 @@ export function PageVoiceBar({
 
   return (
     <div className="no-print no-read-aloud mb-6 flex flex-wrap items-center justify-between gap-3">
-      {/* Minimal Borderless Language Switcher */}
+      {/* Clean Segmented Language Switcher */}
       <div className="flex flex-wrap items-center gap-2.5">
         <div
           role="group"
           aria-label={copy.languageLabel}
           data-no-translate="true"
-          className={`inline-flex items-center gap-0.5 rounded-lg p-0.5 ${
-            nightMode ? 'bg-[#0F2237]' : 'bg-[#EDF2F8]/80'
+          className={`inline-flex items-center gap-0.5 rounded-xl border p-0.5 ${
+            nightMode
+              ? 'border-[#1E3750] bg-[#0F2237]'
+              : 'border-[#DCEAE6] bg-[#EBF5F2]/80'
           }`}
         >
           {LANGUAGE_OPTIONS.map((opt) => {
@@ -48,14 +50,14 @@ export function PageVoiceBar({
                 onClick={() => onChangeLanguage(opt.id)}
                 aria-pressed={active}
                 lang={opt.id}
-                className={`min-h-[34px] rounded-md px-3 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                className={`min-h-[34px] rounded-lg px-3 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   active
                     ? nightMode
-                      ? 'bg-[#173350] text-[#5EEAD4]'
-                      : 'bg-[#FFFFFF] text-[#0F172A] shadow-[0_1px_2px_rgba(20,35,32,0.06)]'
+                      ? 'bg-[#103239] text-[#5EEAD4]'
+                      : 'bg-[#FFFFFF] text-[#0F2537] shadow-[0_1px_2px_rgba(15,37,55,0.08)]'
                     : nightMode
                     ? 'text-[#8BA6BD] hover:text-[#F1F8FA]'
-                    : 'text-[#64748B] hover:text-[#0F172A]'
+                    : 'text-[#5B7083] hover:text-[#0F2537]'
                 }`}
               >
                 {opt.nativeLabel}
@@ -69,7 +71,7 @@ export function PageVoiceBar({
             role="status"
             aria-live="polite"
             className={`inline-flex items-center gap-1.5 text-xs font-medium ${
-              nightMode ? 'text-[#5EEAD4]' : 'text-[#1652A8]'
+              nightMode ? 'text-[#5EEAD4]' : 'text-[#0D6E6E]'
             }`}
           >
             <Loader2 className="h-3.5 w-3.5 animate-spin shrink-0" aria-hidden="true" />

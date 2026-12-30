@@ -182,14 +182,14 @@ export function SlidePillConfirm({
       aria-valuetext={progress >= CONFIRM_THRESHOLD ? 'Release to mark taken' : label}
       aria-disabled={disabled}
       onKeyDown={handleKeyDown}
-      className={`relative select-none touch-none overflow-hidden rounded-full border border-[#E2E8F0] bg-[#EDF2F8] shadow-inner transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1652A8] ${
+      className={`relative select-none touch-none overflow-hidden rounded-full border border-[#DCEAE6] bg-[#EBF5F2] shadow-inner transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E] ${
         compact ? 'h-[48px]' : 'h-[58px]'
       } ${disabled ? 'opacity-60 pointer-events-none' : ''}`}
     >
       {/* Progressive Emerald Fill Behind the Pill */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-y-0 left-0 rounded-full bg-[#1652A8] ${
+        className={`pointer-events-none absolute inset-y-0 left-0 rounded-full bg-[#0D6E6E] ${
           isDragging ? '' : 'transition-[width] duration-300 ease-out'
         }`}
         style={{
@@ -234,9 +234,9 @@ export function SlidePillConfirm({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
-        className={`absolute top-1.5 left-1.5 flex items-center justify-center rounded-full bg-[#1652A8] text-[#FFFFFF] shadow-[0_4px_14px_rgba(22,82,168,0.32)] ring-1 ring-[#2563EB] cursor-grab active:cursor-grabbing ${
+        className={`absolute top-1.5 left-1.5 flex items-center justify-center rounded-full bg-[#0D6E6E] text-[#FFFFFF] shadow-[0_4px_14px_rgba(13,110,110,0.32)] ring-1 ring-[#128484] cursor-grab active:cursor-grabbing ${
           compact ? 'h-[36px] w-[60px]' : 'h-[46px] w-[72px]'
-        } ${isDragging ? 'scale-[1.02]' : 'transition-transform duration-300 ease-out hover:bg-[#103F85]'}`}
+        } ${isDragging ? 'scale-[1.02]' : 'transition-transform duration-300 ease-out hover:bg-[#095555]'}`}
         style={{
           transform: `translate3d(${thumbX}px, 0, 0)`,
         }}
@@ -244,11 +244,11 @@ export function SlidePillConfirm({
         {/* Two-tone capsule accent split */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-1/2 rounded-r-full bg-[#2563EB]/75 border-l border-[#60A5FA]/60"
+          className="pointer-events-none absolute inset-y-0 right-0 w-1/2 rounded-r-full bg-[#128484]/75 border-l border-[#5EEAD4]/60"
         />
         <span className="relative z-10 flex items-center gap-1">
           <Pill
-            className={`text-[#60A5FA] ${compact ? 'h-4 w-4' : 'h-[18px] w-[18px]'}`}
+            className={`text-[#5EEAD4] ${compact ? 'h-4 w-4' : 'h-[18px] w-[18px]'}`}
             strokeWidth={2.3}
             aria-hidden="true"
           />

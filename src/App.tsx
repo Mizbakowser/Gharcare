@@ -25,6 +25,8 @@ import { PrivacyControlsPanel } from './components/PrivacyControlsPanel';
 import { ReminderAlertBanner } from './components/ReminderAlertBanner';
 import { ReportProblemModal } from './components/ReportProblemModal';
 import { ErrorState, LoadingState } from './components/StatePanels';
+import { WorkspaceInfoPanel } from './components/WorkspaceInfoPanel';
+import type { WorkspaceAudience } from './components/ui/DesignSystem';
 import { SAMPLE_DISCHARGE_SUMMARY } from './data/sampleSummary';
 import {
   acknowledgePatientAlert,
@@ -38,6 +40,7 @@ import {
   createUserAccount,
   deletePatientContact,
   deletePatientNote,
+  deletePatientSummary,
   deleteUserAccountCascade,
   ensurePatientWorkspace,
   exportUserDataBundle,
@@ -49,6 +52,7 @@ import {
   fetchPatientContacts,
   fetchPatientInvites,
   fetchPatientNotes,
+  fetchPatientSummaries,
   fetchPatientSummary,
   fetchPatientWorkspace,
   fetchReminderSchedule,
@@ -59,15 +63,20 @@ import {
   saveDrillSession,
   saveReminderSchedule,
   saveSummaryToFirestore,
+  selectActivePatientSummary,
   subscribePatientAlerts,
   subscribePatientNotes,
   updateHomeNurseRequestStatus,
   updatePatientFields,
   updateSummaryMedications,
+  updateUserDisplayName,
   updateUserPrivacySettings,
   type AccountOnboardingCompliance,
 } from './utils/firebaseData';
-import type { MedicationSupplyPatch } from './components/MedicationRefillTracker';
+import {
+  getEffectiveSupply,
+  type MedicationSupplyPatch,
+} from './components/MedicationRefillTracker';
 import {
   buildConfirmedReminderSchedule,
   DEFAULT_SNOOZE_MINUTES,
@@ -229,6 +238,7 @@ export default function App() {
       return SAMPLE_DISCHARGE_SUMMARY;
     }
   });
+  const [savedSummaries, setSavedSummaries] = useState<DischargeSummary[]>([]);
   const [hasConfirmedSummary, setHasConfirmedSummary] = useState(false);
   const [checkedTasks, setCheckedTasks] = useState<Record<string, boolean>>({});
   const [checkedShift, setCheckedShift] = useState<Record<string, boolean>>({});
@@ -300,6 +310,43 @@ export default function App() {
     loadCookieConsent()
   );
   const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
+  const [workspaceView, setWorkspaceView] = useState<WorkspaceAudience>(() => {
+    try {
+      return window.localStorage.getItem('gharcare_workspace_view_v1') === 'hospital-staff'
+        ? 'hospital-staff'
+        : 'patient-family';
+    } catch {
+      return 'patient-family';
+    }
+  });
+  const [rightPanelOpen, setRightPanelOpen] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('gharcare_right_panel_open_v1') !== 'false';
+    } catch {
+      return true;
+    }
+  });
+
+  const handleChangeWorkspaceView = useCallback((view: WorkspaceAudience) => {
+    setWorkspaceView(view);
+    try {
+      window.localStorage.setItem('gharcare_workspace_view_v1', view);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const handleToggleRightPanel = useCallback(() => {
+    setRightPanelOpen((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem('gharcare_right_panel_open_v1', String(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  }, []);
 
   // Path & hash navigation (supports /privacy, /terms, /refund-policy, /cookie-policy, /grievance, /privacy-controls)
   useEffect(() => {
@@ -450,6 +497,7 @@ export default function App() {
 
         const activeViewer = viewerUid || auth.currentUser?.uid || '';
         const [
+          summariesRes,
           notesRes,
           contactsRes,
           askRes,
@@ -459,6 +507,7 @@ export default function App() {
           invitesRes,
           caregiversRes,
         ] = await Promise.allSettled([
+          fetchPatientSummaries(patientId, 25),
           fetchPatientNotes(patientId),
           fetchPatientContacts(patientId),
           fetchAskBeforeLeavingItems(patientId),
@@ -472,6 +521,13 @@ export default function App() {
           role === 'patient' ? fetchPatientInvites(patientId) : Promise.resolve([]),
           role === 'patient' ? fetchLinkedCaregivers(patientId) : Promise.resolve([]),
         ]);
+
+        if (summariesRes.status === 'fulfilled') {
+          setSavedSummaries(summariesRes.value);
+        } else {
+          console.warn('Could not load summary library:', summariesRes.reason);
+          setSavedSummaries(loadedSummary ? [loadedSummary] : []);
+        }
 
         if (notesRes.status === 'fulfilled') {
           setNotes(notesRes.value);
@@ -566,6 +622,7 @@ export default function App() {
         setActivePatientId(null);
         setHasConfirmedSummary(false);
         setSummary(SAMPLE_DISCHARGE_SUMMARY);
+        setSavedSummaries([]);
         setCheckedTasks({});
         setCheckedShift({});
         setNotes([]);
@@ -1050,6 +1107,7 @@ export default function App() {
       );
       setHasConfirmedSummary(true);
       setSummary(saved);
+      setSavedSummaries((prev) => [saved, ...prev.filter((item) => item.id !== saved.id)]);
       setCheckedTasks({});
       setCheckedShift({});
       setDrillSession(null);
@@ -1062,6 +1120,39 @@ export default function App() {
     } finally {
       setSavingSummary(false);
     }
+  };
+
+  const handleSelectSavedSummary = async (summaryId: string) => {
+    if (!activePatientId || !userProfile) return;
+    const chosen = savedSummaries.find((s) => s.id === summaryId);
+    if (!chosen) return;
+    await selectActivePatientSummary(activePatientId, summaryId);
+    setSummary(chosen);
+    setHasConfirmedSummary(true);
+    const savedRem = await fetchReminderSchedule(activePatientId, chosen.id).catch(() => null);
+    setReminderSchedule(
+      buildConfirmedReminderSchedule(chosen, activePatientId, userProfile.uid, savedRem)
+    );
+    const savedDrill = await fetchDrillSession(activePatientId, userProfile.uid, chosen.id).catch(
+      () => null
+    );
+    setDrillSession(savedDrill);
+    setActiveReminderAlerts([]);
+    setSnoozedReminders([]);
+    firedReminderKeysRef.current.clear();
+  };
+
+  const handleDeleteSavedSummary = async (summaryId: string) => {
+    if (!activePatientId || !userProfile || userProfile.role !== 'patient') return;
+    if (summaryId === summary.id) return;
+    await deletePatientSummary(activePatientId, summaryId);
+    setSavedSummaries((prev) => prev.filter((item) => item.id !== summaryId));
+  };
+
+  const handleUpdateDisplayName = async (nextName: string) => {
+    if (!userProfile) return;
+    const updated = await updateUserDisplayName(userProfile.uid, userProfile.role, nextName);
+    setUserProfile((prev) => (prev ? { ...prev, displayName: updated } : prev));
   };
 
   const handleLoadSample = async () => {
@@ -1769,6 +1860,7 @@ export default function App() {
           setActivePatientId(null);
           setHasConfirmedSummary(false);
           setSummary(SAMPLE_DISCHARGE_SUMMARY);
+          setSavedSummaries([]);
           setNotes([]);
           setContacts([]);
           setAlerts([]);
@@ -1795,6 +1887,10 @@ export default function App() {
   const completedTaskCount = dayOnePlan
     ? dayOnePlan.items.filter((item) => checkedTasks[item.key]).length
     : summary.dailyTasks.filter((t) => checkedTasks[t.id]).length;
+  const lowSupplyCount = useMemo(
+    () => summary.medications.filter((m) => getEffectiveSupply(m).isLow).length,
+    [summary.medications]
+  );
 
   const isProtectedPage =
     currentPage === 'upload' ||
@@ -1932,14 +2028,48 @@ export default function App() {
         <div className="space-y-8">
           <HomePage
             summary={summary}
+            savedSummaries={savedSummaries}
+            hasConfirmedSummary={hasConfirmedSummary}
+            workspaceView={workspaceView}
+            onChangeWorkspaceView={handleChangeWorkspaceView}
             language={language}
             userProfile={userProfile}
             reminderSchedule={reminderSchedule}
+            activeReminderAlerts={activeReminderAlerts}
             checkedTasks={checkedTasks}
             onToggleTask={(taskId) => void handleToggleTask(taskId)}
             completedTaskCount={completedTaskCount}
             totalTaskCount={dayOneTotalTasks}
             unresolvedAskCount={unresolvedAskCount}
+            askBeforeLeavingItems={askBeforeLeavingItems}
+            homeNurseRequests={homeNurseRequests}
+            alerts={alerts}
+            contacts={effectiveContacts}
+            linkedCaregiverCount={linkedCaregivers.length}
+            linkedCaregivers={linkedCaregivers}
+            linkedPatients={linkedPatients}
+            activePatientId={activePatientId}
+            invites={invites}
+            inviteBusy={inviteBusy}
+            inviteError={inviteError}
+            onCreateInvite={
+              userProfile?.role === 'patient' ? handleCreateInvite : undefined
+            }
+            onSelectPatient={handleSelectPatient}
+            onSelectSavedSummary={
+              activePatientId && userProfile ? handleSelectSavedSummary : undefined
+            }
+            onDeleteSavedSummary={
+              activePatientId && userProfile?.role === 'patient'
+                ? handleDeleteSavedSummary
+                : undefined
+            }
+            onUpdateDisplayName={userProfile ? handleUpdateDisplayName : undefined}
+            onAcknowledgeAlert={handleAcknowledgeAlert}
+            onReminderAction={handleReminderAction}
+            onOpenReportProblem={
+              activePatientId && userProfile ? () => setReportModalOpen(true) : undefined
+            }
             onNavigate={navigate}
             onOpenAskBeforeLeaving={openAskBeforeLeaving}
             onOpenFamilyJournal={openFamilyJournal}
@@ -1976,8 +2106,18 @@ export default function App() {
       return (
         <UploadPage
           summary={summary}
+          savedSummaries={savedSummaries}
+          canDeleteSummary={userProfile?.role === 'patient'}
           saving={savingSummary}
           onApplySummary={handleApplySummary}
+          onSelectSavedSummary={
+            activePatientId && userProfile ? handleSelectSavedSummary : undefined
+          }
+          onDeleteSavedSummary={
+            activePatientId && userProfile?.role === 'patient'
+              ? handleDeleteSavedSummary
+              : undefined
+          }
           onLoadSample={handleLoadSample}
           onNavigate={navigate}
         />
@@ -2160,31 +2300,66 @@ export default function App() {
         translatingPage={translatingPage}
         theme={theme}
         onToggleTheme={handleToggleTheme}
-      userProfile={userProfile}
-      authSignedIn={Boolean(firebaseUser)}
-      onSignIn={handleSignIn}
-      onSignOut={handleSignOut}
-      linkedPatients={linkedPatients}
-      activePatientId={activePatientId}
-      onSelectPatient={handleSelectPatient}
-      alerts={alerts}
-      onAcknowledgeAlert={handleAcknowledgeAlert}
-      onOpenCookieSettings={() => setCookieSettingsOpen(true)}
-      unreadChatCount={unreadChatCount}
-      chatDrawerOpen={chatDrawerOpen}
-      onOpenChatDrawer={handleOpenChatDrawer}
-      onToggleChatDrawer={() => {
-        if (chatDrawerOpen) {
-          setChatDrawerOpen(false);
-        } else {
-          handleOpenChatDrawer();
+        workspaceView={workspaceView}
+        onChangeWorkspaceView={handleChangeWorkspaceView}
+        activePatientName={summary.patientName}
+        rightPanelOpen={
+          rightPanelOpen &&
+          currentPage !== 'drill' &&
+          !isPublicLegalOrInfoPage &&
+          !(firebaseUser && !userProfile)
         }
-      }}
-    >
+        onToggleRightPanel={
+          currentPage !== 'drill' && !isPublicLegalOrInfoPage
+            ? handleToggleRightPanel
+            : undefined
+        }
+        rightPanel={
+          currentPage !== 'drill' && !isPublicLegalOrInfoPage ? (
+            <WorkspaceInfoPanel
+              workspaceView={workspaceView}
+              summary={summary}
+              hasConfirmedSummary={hasConfirmedSummary}
+              completedTaskCount={completedTaskCount}
+              totalTaskCount={dayOneTotalTasks}
+              lowSupplyCount={lowSupplyCount}
+              alerts={alerts}
+              contacts={effectiveContacts}
+              linkedCaregiverCount={linkedCaregivers.length}
+              canReportProblem={Boolean(activePatientId && userProfile)}
+              onNavigate={navigate}
+              onOpenReportProblem={
+                activePatientId && userProfile ? () => setReportModalOpen(true) : undefined
+              }
+              onClose={handleToggleRightPanel}
+            />
+          ) : undefined
+        }
+        userProfile={userProfile}
+        authSignedIn={Boolean(firebaseUser)}
+        onSignIn={handleSignIn}
+        onSignOut={handleSignOut}
+        linkedPatients={linkedPatients}
+        activePatientId={activePatientId}
+        onSelectPatient={handleSelectPatient}
+        alerts={alerts}
+        onAcknowledgeAlert={handleAcknowledgeAlert}
+        onOpenCookieSettings={() => setCookieSettingsOpen(true)}
+        unreadChatCount={unreadChatCount}
+        chatDrawerOpen={chatDrawerOpen}
+        onOpenChatDrawer={handleOpenChatDrawer}
+        onToggleChatDrawer={() => {
+          if (chatDrawerOpen) {
+            setChatDrawerOpen(false);
+          } else {
+            handleOpenChatDrawer();
+          }
+        }}
+      >
       {userProfile && userProfile.consentAccepted === false && currentPage !== 'privacy-controls' && (
         <div
           role="status"
-          className="no-print mb-5 flex flex-col gap-3 rounded-xl border border-[#FDE68A] bg-[#FEF7E6] p-4 text-sm text-[#6B3F0B] sm:flex-row sm:items-center sm:justify-between"
+          className="no-print mb-5 flex flex-col gap-3 rounded-xl border border-[#F5D799] bg-[#FEF8EC] p-4 text-sm text-[#6B3F0B] sm:flex-row sm:items-center sm:justify-between"
         >
           <span>
             Your data processing consent is currently withdrawn and non-essential tracking is disabled. You can export your data, restore consent, or permanently erase your account anytime.
@@ -2192,7 +2367,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => navigate('privacy-controls')}
-            className="inline-flex min-h-[38px] shrink-0 items-center justify-center rounded-lg bg-[#1652A8] px-3.5 text-xs font-semibold text-white hover:bg-[#103F85] transition-colors cursor-pointer"
+            className="inline-flex min-h-[38px] shrink-0 items-center justify-center rounded-lg bg-[#0D6E6E] px-3.5 text-xs font-semibold text-white hover:bg-[#095555] transition-colors cursor-pointer"
           >
             Open Privacy &amp; Data Controls
           </button>

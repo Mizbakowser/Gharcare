@@ -16,25 +16,32 @@ export function LoadingState({
     <div
       role="status"
       aria-live="polite"
-      className={`flex items-start gap-3 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] ${
-        compact ? 'p-4' : 'mx-auto max-w-2xl p-6 sm:p-8'
+      className={`rounded-2xl border border-[#DCEAE6] bg-[#FFFFFF] shadow-[0_1px_2px_rgba(15,37,55,0.03)] ${
+        compact ? 'p-4' : 'mx-auto max-w-2xl p-6 sm:p-8 space-y-5'
       }`}
     >
-      <Loader2
-        className="mt-0.5 h-5 w-5 shrink-0 animate-spin text-[#1652A8]"
-        strokeWidth={2}
-        aria-hidden="true"
-      />
-      <div className="min-w-0 space-y-1">
-        <p className="font-display text-base sm:text-lg font-semibold text-[#0F172A]">
-          {title}
-        </p>
-        {description && (
-          <p className="text-sm leading-relaxed text-[#334155] break-words">
-            {description}
+      <div className="flex items-start gap-3">
+        <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#E6F5F3] text-[#0D6E6E]">
+          <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2.2} aria-hidden="true" />
+        </span>
+        <div className="min-w-0 space-y-1">
+          <p className="font-display text-base sm:text-lg font-semibold text-[#0F2537]">
+            {title}
           </p>
-        )}
+          {description && (
+            <p className="text-sm leading-relaxed text-[#5B7083] break-words">
+              {description}
+            </p>
+          )}
+        </div>
       </div>
+
+      {!compact && (
+        <div className="space-y-2.5 border-t border-[#EBF5F2] pt-4">
+          <div className="skeleton-line h-3.5 w-3/4 rounded-md" />
+          <div className="skeleton-line h-3.5 w-1/2 rounded-md" />
+        </div>
+      )}
     </div>
   );
 }
@@ -56,31 +63,31 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div
-      className={`rounded-xl border p-6 text-center sm:p-10 ${
+      className={`rounded-2xl border p-6 text-center sm:p-10 ${
         nightMode
           ? 'border-[#1E3750] bg-[#0F2237]'
-          : 'border-[#E2E8F0] bg-[#FFFFFF]'
+          : 'border-[#DCEAE6] bg-[#FFFFFF] shadow-[0_1px_2px_rgba(15,37,55,0.03)]'
       }`}
     >
       <div
-        className={`mx-auto flex h-12 w-12 items-center justify-center rounded-xl ${
+        className={`mx-auto flex h-12 w-12 items-center justify-center rounded-xl border ${
           nightMode
-            ? 'bg-[#15314B] text-[#2DD4BF]'
-            : 'bg-[#EAF2FC] text-[#1652A8]'
+            ? 'border-[#1D585E] bg-[#103239] text-[#2DD4BF]'
+            : 'border-[#B7E1DC] bg-[#E6F5F3] text-[#0D6E6E]'
         }`}
       >
-        <Icon className="h-6 w-6" strokeWidth={1.9} aria-hidden="true" />
+        <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
       </div>
       <h2
-        className={`mt-4 font-display text-xl font-semibold ${
-          nightMode ? 'text-[#F1F8FA]' : 'text-[#0F172A]'
+        className={`mt-4 font-display text-lg sm:text-xl font-semibold text-balance ${
+          nightMode ? 'text-[#F1F8FA]' : 'text-[#0F2537]'
         }`}
       >
         {title}
       </h2>
       <p
-        className={`mx-auto mt-2 max-w-md text-[0.95rem] leading-relaxed break-words ${
-          nightMode ? 'text-[#A8C0D4]' : 'text-[#334155]'
+        className={`mx-auto mt-2 max-w-md text-sm leading-relaxed break-words ${
+          nightMode ? 'text-[#A8C0D4]' : 'text-[#5B7083]'
         }`}
       >
         {description}
@@ -108,24 +115,24 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className={`rounded-xl border border-[#FECACA] bg-[#FEF2F2] text-[#8F2A25] ${
+      className={`rounded-2xl border border-[#F9C9C4] bg-[#FFF2F0] text-[#8F231B] ${
         compact ? 'p-3.5 sm:p-4' : 'mx-auto max-w-2xl p-5 sm:p-6'
       }`}
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex min-w-0 items-start gap-2.5">
           <AlertCircle
-            className="mt-0.5 h-5 w-5 shrink-0 text-[#DC2626]"
+            className="mt-0.5 h-5 w-5 shrink-0 text-[#D14338]"
             strokeWidth={2}
             aria-hidden="true"
           />
           <div className="min-w-0 space-y-1">
             {title && (
-              <p className="font-display text-base font-semibold text-[#0F172A]">
+              <p className="font-display text-base font-semibold text-[#0F2537]">
                 {title}
               </p>
             )}
-            <p className="text-sm font-semibold leading-snug break-words">
+            <p className="text-sm font-medium leading-snug break-words">
               {message}
             </p>
           </div>
@@ -134,7 +141,7 @@ export function ErrorState({
           <button
             type="button"
             onClick={onRetry}
-            className="inline-flex min-h-[42px] w-full sm:w-auto shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#EAB4B1] bg-[#FFFFFF] px-3.5 text-sm font-semibold text-[#8F2A25] transition-colors hover:bg-[#FFF8F7] whitespace-nowrap cursor-pointer"
+            className="inline-flex min-h-[40px] w-full sm:w-auto shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#F2B3AC] bg-[#FFFFFF] px-3.5 text-xs sm:text-sm font-semibold text-[#9E241C] transition-colors hover:bg-[#FFF8F7] whitespace-nowrap cursor-pointer"
           >
             <RotateCcw className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
             {retryLabel}

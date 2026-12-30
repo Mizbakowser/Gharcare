@@ -25,13 +25,13 @@ export function SampleNotice({
       className={`no-print flex flex-col gap-2.5 rounded-xl border px-4 py-3 sm:flex-row sm:items-center sm:justify-between ${
         nightMode
           ? 'border-[#1E3750] bg-[#0D1E32]/70 text-[#A8C0D4]'
-          : 'border-[#E2E8F0] bg-[#FFFFFF]/60 text-[#64748B]'
+          : 'border-[#DCEAE6] bg-[#FFFFFF]/60 text-[#5B7083]'
       }`}
     >
       <div className="flex min-w-0 items-center gap-2">
         <FileText
           className={`h-3.5 w-3.5 shrink-0 ${
-            nightMode ? 'text-[#2DD4BF]' : 'text-[#1652A8]'
+            nightMode ? 'text-[#2DD4BF]' : 'text-[#0D6E6E]'
           }`}
           strokeWidth={2}
           aria-hidden="true"
@@ -39,7 +39,7 @@ export function SampleNotice({
         <p className="text-xs sm:text-sm leading-snug break-words">
           <strong
             className={`font-semibold ${
-              nightMode ? 'text-[#F1F8FA]' : 'text-[#0F172A]'
+              nightMode ? 'text-[#F1F8FA]' : 'text-[#0F2537]'
             }`}
           >
             {copy.prefix}
@@ -56,7 +56,7 @@ export function SampleNotice({
           className={`inline-flex min-h-[34px] shrink-0 items-center justify-center rounded-lg px-3 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
             nightMode
               ? 'text-[#5EEAD4] hover:bg-[#132942]'
-              : 'text-[#1652A8] hover:bg-[#EAF2FC]'
+              : 'text-[#0D6E6E] hover:bg-[#E6F5F3]'
           }`}
         >
           {copy.uploadYours}

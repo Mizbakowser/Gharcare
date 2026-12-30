@@ -339,27 +339,27 @@ export function FamilyCareJournal({
       className={
         compact
           ? 'flex h-full min-h-0 flex-col bg-[#FFFFFF] overflow-hidden'
-          : 'rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] overflow-hidden shadow-[0_1px_2px_rgba(17,42,38,0.03),0_10px_28px_-16px_rgba(17,42,38,0.1)]'
+          : 'rounded-2xl border border-[#DCEAE6] bg-[#FFFFFF] overflow-hidden shadow-[0_1px_2px_rgba(17,42,38,0.03),0_10px_28px_-16px_rgba(17,42,38,0.1)]'
       }
     >
       {/* Journal Header (Full Page View) */}
       {!compact && (
-        <div className="flex flex-col gap-3 border-b border-[#E2E8F0] bg-[#F5F7FB] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="flex flex-col gap-3 border-b border-[#DCEAE6] bg-[#F4FAF8] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <MessageSquareText
-                className="h-5 w-5 shrink-0 text-[#1652A8]"
+                className="h-5 w-5 shrink-0 text-[#0D6E6E]"
                 strokeWidth={2}
                 aria-hidden="true"
               />
               <h2
                 id="family-chat-journal-heading"
-                className="font-display text-lg font-semibold text-[#0F172A]"
+                className="font-display text-lg font-semibold text-[#0F2537]"
               >
                 Family care chat journal
               </h2>
             </div>
-            <p className="mt-1 text-xs sm:text-sm text-[#334155]">
+            <p className="mt-1 text-xs sm:text-sm text-[#344B5E]">
               Live timestamped notes and shift handovers shared between {patientName} and linked caregivers.
             </p>
           </div>
@@ -368,7 +368,7 @@ export function FamilyCareJournal({
             <button
               type="button"
               onClick={() => void handleCopyLatestHandover()}
-              className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#FDE68A] bg-[#FEF7E6] px-3.5 text-xs font-semibold text-[#B45309] transition-colors hover:bg-[#EDF2F8] whitespace-nowrap cursor-pointer"
+              className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#FDE68A] bg-[#FEF8EC] px-3.5 text-xs font-semibold text-[#B45309] transition-colors hover:bg-[#EBF5F2] whitespace-nowrap cursor-pointer"
             >
               {copiedHandover ? (
                 <>
@@ -388,7 +388,7 @@ export function FamilyCareJournal({
 
       {/* Clean Filter Strip */}
       <div
-        className={`flex items-center gap-1.5 overflow-x-auto border-b border-[#EDF2F8] bg-[#FFFFFF] py-2 ${
+        className={`flex items-center gap-1.5 overflow-x-auto border-b border-[#EBF5F2] bg-[#FFFFFF] py-2 ${
           compact ? 'px-3.5' : 'px-4 sm:px-6'
         }`}
       >
@@ -396,7 +396,7 @@ export function FamilyCareJournal({
           <button
             type="button"
             onClick={() => void handleCopyLatestHandover()}
-            className="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-lg border border-[#FDE68A] bg-[#FEF7E6] px-2.5 text-xs font-semibold text-[#B45309] whitespace-nowrap cursor-pointer"
+            className="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-lg border border-[#FDE68A] bg-[#FEF8EC] px-2.5 text-xs font-semibold text-[#B45309] whitespace-nowrap cursor-pointer"
           >
             {copiedHandover ? (
               <>
@@ -421,8 +421,8 @@ export function FamilyCareJournal({
               aria-pressed={active}
               className={`min-h-[34px] shrink-0 rounded-lg px-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 active
-                  ? 'bg-[#0F172A] text-[#FFFFFF]'
-                  : 'border border-[#E2E8F0] bg-[#F5F7FB] text-[#334155] hover:border-[#1652A8]'
+                  ? 'bg-[#0F2537] text-[#FFFFFF]'
+                  : 'border border-[#DCEAE6] bg-[#F4FAF8] text-[#344B5E] hover:border-[#0D6E6E]'
               }`}
             >
               {cat}
@@ -447,21 +447,21 @@ export function FamilyCareJournal({
           aria-label="Family care chat messages"
           className={
             compact
-              ? 'flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#F5F7FB] px-3.5 py-4 space-y-4'
-              : 'max-h-[480px] min-h-[280px] overflow-y-auto overscroll-contain bg-[#F5F7FB] px-4 py-5 sm:px-6 space-y-5'
+              ? 'flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#F4FAF8] px-3.5 py-4 space-y-4'
+              : 'max-h-[480px] min-h-[280px] overflow-y-auto overscroll-contain bg-[#F4FAF8] px-4 py-5 sm:px-6 space-y-5'
           }
         >
           {groupedByDate.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-10 text-center space-y-2.5">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF2FC] text-[#1652A8]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F5F3] text-[#0D6E6E]">
                 <MessageSquareText className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
               </div>
-              <p className="font-display text-base font-semibold text-[#0F172A]">
+              <p className="font-display text-base font-semibold text-[#0F2537]">
                 {filterCat === 'All'
                   ? 'Start your family care chat'
                   : `No ${filterCat.toLowerCase()} notes yet`}
               </p>
-              <p className="max-w-xs text-sm leading-relaxed text-[#64748B]">
+              <p className="max-w-xs text-sm leading-relaxed text-[#5B7083]">
                 Tap a quick update below or type a note to share medicine times, meals, and shift handovers.
               </p>
             </div>
@@ -470,11 +470,11 @@ export function FamilyCareJournal({
               <div key={group.key} className="space-y-3">
                 {/* Date Divider */}
                 <div className="flex items-center gap-3">
-                  <div className="h-px flex-1 bg-[#E2E8F0]" aria-hidden="true" />
-                  <span className="font-mono text-[11px] font-semibold text-[#64748B] tracking-wide">
+                  <div className="h-px flex-1 bg-[#DCEAE6]" aria-hidden="true" />
+                  <span className="font-mono text-[11px] font-semibold text-[#5B7083] tracking-wide">
                     {group.label}
                   </span>
-                  <div className="h-px flex-1 bg-[#E2E8F0]" aria-hidden="true" />
+                  <div className="h-px flex-1 bg-[#DCEAE6]" aria-hidden="true" />
                 </div>
 
                 <div className="space-y-2.5">
@@ -501,7 +501,7 @@ export function FamilyCareJournal({
                       return (
                         <article
                           key={note.id}
-                          className="rounded-2xl border border-[#FDE68A] bg-[#FEF7E6] p-3.5 sm:p-4 space-y-2"
+                          className="rounded-2xl border border-[#FDE68A] bg-[#FEF8EC] p-3.5 sm:p-4 space-y-2"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs font-semibold text-[#B45309]">
@@ -538,7 +538,7 @@ export function FamilyCareJournal({
                                   disabled={deletingId === note.id}
                                   onClick={() => void handleDelete(note.id)}
                                   aria-label="Delete shift handover"
-                                  className="flex h-7 w-7 items-center justify-center rounded-md text-[#B45309] hover:bg-[#FEF2F2] hover:text-[#DC2626] disabled:opacity-50 cursor-pointer"
+                                  className="flex h-7 w-7 items-center justify-center rounded-md text-[#B45309] hover:bg-[#FFF2F0] hover:text-[#D14338] disabled:opacity-50 cursor-pointer"
                                 >
                                   {deletingId === note.id ? (
                                     <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -551,13 +551,13 @@ export function FamilyCareJournal({
                           </div>
 
                           {note.handoverSummary && (
-                            <p className="inline-flex items-center gap-1.5 rounded-lg border border-[#FDE68A] bg-[#FFFFFF] px-2.5 py-1 font-mono text-[11px] text-[#334155]">
-                              <ClipboardList className="h-3.5 w-3.5 shrink-0 text-[#1652A8]" aria-hidden="true" />
+                            <p className="inline-flex items-center gap-1.5 rounded-lg border border-[#FDE68A] bg-[#FFFFFF] px-2.5 py-1 font-mono text-[11px] text-[#344B5E]">
+                              <ClipboardList className="h-3.5 w-3.5 shrink-0 text-[#0D6E6E]" aria-hidden="true" />
                               <span>{note.handoverSummary}</span>
                             </p>
                           )}
 
-                          <p className="whitespace-pre-wrap text-sm sm:text-[15px] leading-relaxed text-[#0F172A] break-words">
+                          <p className="whitespace-pre-wrap text-sm sm:text-[15px] leading-relaxed text-[#0F2537] break-words">
                             {note.text}
                           </p>
                         </article>
@@ -572,7 +572,7 @@ export function FamilyCareJournal({
                         {!isMine && (
                           <span
                             aria-hidden="true"
-                            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#CBD5E1] bg-[#EAF2FC] text-[11px] font-bold text-[#1652A8]"
+                            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#C2D9D3] bg-[#E6F5F3] text-[11px] font-bold text-[#0D6E6E]"
                           >
                             {getInitials(note.author)}
                           </span>
@@ -581,14 +581,14 @@ export function FamilyCareJournal({
                         <article
                           className={`max-w-[85%] sm:max-w-[78%] rounded-2xl px-3.5 py-2.5 space-y-1 ${
                             isMine
-                              ? 'rounded-br-sm bg-[#1652A8] text-[#FFFFFF]'
-                              : 'rounded-bl-sm border border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]'
+                              ? 'rounded-br-sm bg-[#0D6E6E] text-[#FFFFFF]'
+                              : 'rounded-bl-sm border border-[#DCEAE6] bg-[#FFFFFF] text-[#0F2537]'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2.5">
                             <p
                               className={`text-[11px] font-semibold truncate ${
-                                isMine ? 'text-[#5EEAD4]' : 'text-[#1652A8]'
+                                isMine ? 'text-[#5EEAD4]' : 'text-[#0D6E6E]'
                               }`}
                             >
                               {isMine ? 'You' : note.author}
@@ -600,7 +600,7 @@ export function FamilyCareJournal({
                               <time
                                 title={fullTooltip}
                                 className={`font-mono text-[11px] tabular-nums mr-0.5 ${
-                                  isMine ? 'text-[#D6ECE7]' : 'text-[#64748B]'
+                                  isMine ? 'text-[#D6ECE7]' : 'text-[#5B7083]'
                                 }`}
                               >
                                 {exactTime}
@@ -621,8 +621,8 @@ export function FamilyCareJournal({
                                   aria-label="Delete care note"
                                   className={`flex h-7 w-7 items-center justify-center rounded-md transition-colors disabled:opacity-50 cursor-pointer ${
                                     isMine
-                                      ? 'text-[#D6ECE7] hover:bg-[#103F85] hover:text-white'
-                                      : 'text-[#64748B] hover:bg-[#FEF2F2] hover:text-[#DC2626]'
+                                      ? 'text-[#D6ECE7] hover:bg-[#095555] hover:text-white'
+                                      : 'text-[#5B7083] hover:bg-[#FFF2F0] hover:text-[#D14338]'
                                   }`}
                                 >
                                   {deletingId === note.id ? (
@@ -637,7 +637,7 @@ export function FamilyCareJournal({
 
                           <p
                             className={`whitespace-pre-wrap text-sm sm:text-[15px] leading-relaxed break-words ${
-                              isMine ? 'text-[#FFFFFF]' : 'text-[#0F172A]'
+                              isMine ? 'text-[#FFFFFF]' : 'text-[#0F2537]'
                             }`}
                           >
                             {note.text}
@@ -657,7 +657,7 @@ export function FamilyCareJournal({
           <button
             type="button"
             onClick={() => scrollToLatest('smooth')}
-            className="absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#1652A8] shadow-md transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+            className="absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#C2D9D3] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#0D6E6E] shadow-md transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
           >
             <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
             Jump to latest
@@ -668,7 +668,7 @@ export function FamilyCareJournal({
       {/* Streamlined, Thumb-Friendly Composer */}
       <form
         onSubmit={handleSubmit}
-        className={`border-t border-[#E2E8F0] bg-[#FFFFFF] space-y-2.5 ${
+        className={`border-t border-[#DCEAE6] bg-[#FFFFFF] space-y-2.5 ${
           compact ? 'px-3.5 pt-2.5 pb-3 pb-safe' : 'p-4 sm:px-5 sm:py-4'
         }`}
       >
@@ -680,7 +680,7 @@ export function FamilyCareJournal({
                 key={phrase.label}
                 type="button"
                 onClick={() => handleQuickPhrase(phrase)}
-                className="min-h-[32px] shrink-0 rounded-lg border border-[#E2E8F0] bg-[#F5F7FB] px-2.5 text-xs font-medium text-[#334155] hover:border-[#1652A8] hover:text-[#1652A8] transition-colors whitespace-nowrap cursor-pointer"
+                className="min-h-[32px] shrink-0 rounded-lg border border-[#DCEAE6] bg-[#F4FAF8] px-2.5 text-xs font-medium text-[#344B5E] hover:border-[#0D6E6E] hover:text-[#0D6E6E] transition-colors whitespace-nowrap cursor-pointer"
               >
                 + {phrase.label}
               </button>
@@ -693,7 +693,7 @@ export function FamilyCareJournal({
           <div
             role="group"
             aria-label="Journal entry type"
-            className="inline-flex shrink-0 rounded-lg border border-[#E2E8F0] bg-[#F5F7FB] p-0.5"
+            className="inline-flex shrink-0 rounded-lg border border-[#DCEAE6] bg-[#F4FAF8] p-0.5"
           >
             <button
               type="button"
@@ -701,8 +701,8 @@ export function FamilyCareJournal({
               aria-pressed={composerMode === 'care-note'}
               className={`inline-flex min-h-[34px] items-center gap-1 rounded-md px-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 composerMode === 'care-note'
-                  ? 'bg-[#1652A8] text-[#FFFFFF]'
-                  : 'text-[#334155] hover:text-[#0F172A]'
+                  ? 'bg-[#0D6E6E] text-[#FFFFFF]'
+                  : 'text-[#344B5E] hover:text-[#0F2537]'
               }`}
             >
               <MessageSquareText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -715,7 +715,7 @@ export function FamilyCareJournal({
               className={`inline-flex min-h-[34px] items-center gap-1 rounded-md px-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 composerMode === 'shift-handover'
                   ? 'bg-[#B45309] text-[#FFFFFF]'
-                  : 'text-[#334155] hover:text-[#0F172A]'
+                  : 'text-[#344B5E] hover:text-[#0F2537]'
               }`}
             >
               <ArrowRightLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -735,8 +735,8 @@ export function FamilyCareJournal({
                     aria-pressed={selected}
                     className={`min-h-[34px] shrink-0 rounded-lg px-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                       selected
-                        ? 'border border-[#1652A8] bg-[#EAF2FC] text-[#1652A8]'
-                        : 'border border-[#E2E8F0] bg-[#FFFFFF] text-[#334155] hover:border-[#1652A8]'
+                        ? 'border border-[#0D6E6E] bg-[#E6F5F3] text-[#0D6E6E]'
+                        : 'border border-[#DCEAE6] bg-[#FFFFFF] text-[#344B5E] hover:border-[#0D6E6E]'
                     }`}
                   >
                     {item}
@@ -749,7 +749,7 @@ export function FamilyCareJournal({
 
         {/* Shift Handover Details Strip */}
         {composerMode === 'shift-handover' && (
-          <div className="rounded-xl border border-[#FDE68A] bg-[#FEF7E6] px-3 py-2.5 space-y-2">
+          <div className="rounded-xl border border-[#FDE68A] bg-[#FEF8EC] px-3 py-2.5 space-y-2">
             <div className="flex items-center gap-1.5 overflow-x-auto">
               <span className="text-xs font-semibold text-[#B45309] shrink-0 mr-0.5">Shift:</span>
               {SHIFT_WINDOWS.map((win) => (
@@ -761,7 +761,7 @@ export function FamilyCareJournal({
                   className={`min-h-[32px] shrink-0 rounded-md px-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     shiftWindow === win
                       ? 'bg-[#B45309] text-[#FFFFFF]'
-                      : 'border border-[#FDE68A] bg-[#FFFFFF] text-[#334155] hover:border-[#B45309]'
+                      : 'border border-[#FDE68A] bg-[#FFFFFF] text-[#344B5E] hover:border-[#B45309]'
                   }`}
                 >
                   {win}
@@ -769,12 +769,12 @@ export function FamilyCareJournal({
               ))}
             </div>
 
-            <label className="flex items-start gap-2 text-xs text-[#334155] cursor-pointer">
+            <label className="flex items-start gap-2 text-xs text-[#344B5E] cursor-pointer">
               <input
                 type="checkbox"
                 checked={includeProgressSnapshot}
                 onChange={(e) => setIncludeProgressSnapshot(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] accent-[#1652A8]"
+                className="mt-0.5 h-4 w-4 rounded border-[#C2D9D3] accent-[#0D6E6E]"
               />
               <span>Include today&apos;s progress ({progressSnapshot})</span>
             </label>
@@ -802,7 +802,7 @@ export function FamilyCareJournal({
                   ? `${shiftWindow} handover: medicines given, meals, what to watch next...`
                   : 'Write a quick update for family...'
               }
-              className="block w-full min-h-[44px] max-h-[112px] resize-none rounded-xl border border-[#CBD5E1] bg-[#F5F7FB] px-3.5 py-2.5 text-sm leading-snug text-[#0F172A] placeholder:text-[#64748B] focus:bg-[#FFFFFF]"
+              className="block w-full min-h-[44px] max-h-[112px] resize-none rounded-xl border border-[#C2D9D3] bg-[#F4FAF8] px-3.5 py-2.5 text-sm leading-snug text-[#0F2537] placeholder:text-[#5B7083] focus:bg-[#FFFFFF]"
             />
           </div>
 
@@ -815,7 +815,7 @@ export function FamilyCareJournal({
             className={`inline-flex h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl px-3.5 text-sm font-semibold text-[#FFFFFF] transition-colors disabled:opacity-45 whitespace-nowrap cursor-pointer ${
               composerMode === 'shift-handover'
                 ? 'bg-[#B45309] hover:bg-[#7D4F11]'
-                : 'bg-[#1652A8] hover:bg-[#103F85]'
+                : 'bg-[#0D6E6E] hover:bg-[#095555]'
             }`}
           >
             {sending ? (

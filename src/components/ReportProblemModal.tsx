@@ -161,16 +161,16 @@ export function ReportProblemModal({
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 flex items-end justify-center bg-[#0F172A]/60 backdrop-blur-[2px] p-0 sm:items-center sm:p-4"
+      className="no-print fixed inset-0 z-50 flex items-end justify-center bg-[#0F2537]/60 backdrop-blur-[2px] p-0 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="report-problem-title"
     >
-      <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 shadow-2xl sm:rounded-xl sm:p-7">
-        <div className="flex items-start justify-between gap-4 border-b border-[#E2E8F0] pb-4">
+      <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 shadow-2xl sm:rounded-xl sm:p-7">
+        <div className="flex items-start justify-between gap-4 border-b border-[#DCEAE6] pb-4">
           <h2
             id="report-problem-title"
-            className="font-display text-2xl font-bold text-[#0F172A]"
+            className="font-display text-2xl font-bold text-[#0F2537]"
           >
             {copy.title}
           </h2>
@@ -178,7 +178,7 @@ export function ReportProblemModal({
             type="button"
             onClick={onClose}
             aria-label={copy.doneBtn}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#E2E8F0] hover:text-[#0F172A] cursor-pointer"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#5B7083] hover:bg-[#DCEAE6] hover:text-[#0F2537] cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -188,21 +188,21 @@ export function ReportProblemModal({
           <div className="mt-5 space-y-5">
             <div
               role="status"
-              className="rounded-xl border border-[#E2E8F0] bg-[#F5F7FB] p-5 space-y-3"
+              className="rounded-xl border border-[#DCEAE6] bg-[#F4FAF8] p-5 space-y-3"
             >
               <div className="flex items-start gap-3">
                 <CheckCircle2
-                  className="mt-0.5 h-6 w-6 shrink-0 text-[#1652A8]"
+                  className="mt-0.5 h-6 w-6 shrink-0 text-[#0D6E6E]"
                   aria-hidden="true"
                 />
                 <div className="space-y-1.5">
-                  <p className="font-display text-xl font-bold text-[#0F172A]">
+                  <p className="font-display text-xl font-bold text-[#0F2537]">
                     {copy.guidanceHeading}
                   </p>
-                  <p className="text-[0.98rem] leading-relaxed text-[#334155]">
+                  <p className="text-[0.98rem] leading-relaxed text-[#344B5E]">
                     {copy.guidanceBody}
                   </p>
-                  <p className="text-sm font-semibold text-[#1652A8]">
+                  <p className="text-sm font-semibold text-[#0D6E6E]">
                     {copy.alertSentNote}
                   </p>
                 </div>
@@ -212,7 +212,7 @@ export function ReportProblemModal({
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
                 href="tel:108"
-                className="inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#DC2626] px-5 text-base font-semibold text-white hover:bg-[#9E2F2A] transition-colors"
+                className="inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#D14338] px-5 text-base font-semibold text-white hover:bg-[#9E2F2A] transition-colors"
               >
                 <PhoneCall className="h-5 w-5" aria-hidden="true" />
                 {copy.call108}
@@ -220,7 +220,7 @@ export function ReportProblemModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex min-h-[50px] items-center justify-center rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-6 text-base font-semibold text-[#0F172A] hover:border-[#0F172A] transition-colors cursor-pointer"
+                className="inline-flex min-h-[50px] items-center justify-center rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-6 text-base font-semibold text-[#0F2537] hover:border-[#0F2537] transition-colors cursor-pointer"
               >
                 {copy.doneBtn}
               </button>
@@ -228,12 +228,12 @@ export function ReportProblemModal({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-4 space-y-5">
-            <p className="text-[0.98rem] leading-relaxed text-[#334155]">
+            <p className="text-[0.98rem] leading-relaxed text-[#344B5E]">
               {copy.subtitle}
             </p>
 
             {warningSigns.length === 0 && (
-              <p className="rounded-lg border border-[#E2E8F0] bg-[#F5F7FB] px-4 py-3 text-sm text-[#334155]">
+              <p className="rounded-lg border border-[#DCEAE6] bg-[#F4FAF8] px-4 py-3 text-sm text-[#344B5E]">
                 {copy.noWarningsNote}
               </p>
             )}
@@ -248,8 +248,8 @@ export function ReportProblemModal({
                     key={sign.id}
                     className={`flex min-h-[58px] cursor-pointer items-start gap-3.5 rounded-lg border-2 px-4 py-3.5 transition-colors ${
                       selected
-                        ? 'border-[#1652A8] bg-[#EDF2F8]'
-                        : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#64748B]'
+                        ? 'border-[#0D6E6E] bg-[#EBF5F2]'
+                        : 'border-[#DCEAE6] bg-[#FFFFFF] hover:border-[#5B7083]'
                     }`}
                   >
                     <input
@@ -258,14 +258,14 @@ export function ReportProblemModal({
                       value={sign.id}
                       checked={selected}
                       onChange={() => setSelectedId(sign.id)}
-                      className="mt-1 h-5 w-5 shrink-0 accent-[#1652A8]"
+                      className="mt-1 h-5 w-5 shrink-0 accent-[#0D6E6E]"
                     />
                     <div className="min-w-0 flex-1">
-                      <p lang="en" className="text-[0.98rem] font-bold leading-snug text-[#0F172A] break-words">
+                      <p lang="en" className="text-[0.98rem] font-bold leading-snug text-[#0F2537] break-words">
                         {sign.symptom}
                       </p>
                       {sign.sourceLine && (
-                        <p lang="en" className="mt-1 text-xs text-[#64748B] break-words">
+                        <p lang="en" className="mt-1 text-xs text-[#5B7083] break-words">
                           {copy.sourceLineLabel}: &ldquo;{sign.sourceLine}&rdquo;
                         </p>
                       )}
@@ -277,8 +277,8 @@ export function ReportProblemModal({
               <label
                 className={`flex min-h-[58px] cursor-pointer items-start gap-3.5 rounded-lg border-2 px-4 py-3.5 transition-colors ${
                   isSomethingElse
-                    ? 'border-[#1652A8] bg-[#EDF2F8]'
-                    : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#64748B]'
+                    ? 'border-[#0D6E6E] bg-[#EBF5F2]'
+                    : 'border-[#DCEAE6] bg-[#FFFFFF] hover:border-[#5B7083]'
                 }`}
               >
                 <input
@@ -287,13 +287,13 @@ export function ReportProblemModal({
                   value="__something_else__"
                   checked={isSomethingElse}
                   onChange={() => setSelectedId('__something_else__')}
-                  className="mt-1 h-5 w-5 shrink-0 accent-[#1652A8]"
+                  className="mt-1 h-5 w-5 shrink-0 accent-[#0D6E6E]"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[0.98rem] font-bold text-[#0F172A]">
+                  <p className="text-[0.98rem] font-bold text-[#0F2537]">
                     {copy.somethingElse}
                   </p>
-                  <p className="mt-0.5 text-sm text-[#64748B]">
+                  <p className="mt-0.5 text-sm text-[#5B7083]">
                     {copy.somethingElseDesc}
                   </p>
                 </div>
@@ -303,7 +303,7 @@ export function ReportProblemModal({
             <div>
               <label
                 htmlFor="report-problem-details"
-                className="block text-sm font-semibold text-[#0F172A]"
+                className="block text-sm font-semibold text-[#0F2537]"
               >
                 {copy.detailsLabel}
               </label>
@@ -314,14 +314,14 @@ export function ReportProblemModal({
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
                 placeholder={copy.detailsPlaceholder}
-                className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] p-3 text-[0.96rem] text-[#0F172A]"
+                className="mt-1.5 w-full rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] p-3 text-[0.96rem] text-[#0F2537]"
               />
             </div>
 
             {error && (
               <p
                 role="alert"
-                className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm font-semibold text-[#9E2F2A]"
+                className="rounded-lg border border-[#F9C9C4] bg-[#FFF2F0] px-4 py-3 text-sm font-semibold text-[#9E2F2A]"
               >
                 {error}
               </p>
@@ -331,14 +331,14 @@ export function ReportProblemModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[48px] rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-5 text-sm font-semibold text-[#0F172A] hover:border-[#0F172A] transition-colors cursor-pointer"
+                className="min-h-[48px] rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-5 text-sm font-semibold text-[#0F2537] hover:border-[#0F2537] transition-colors cursor-pointer"
               >
                 {copy.cancelBtn}
               </button>
               <button
                 type="submit"
                 disabled={!selectedId || busy}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#0F172A] px-6 text-sm font-semibold text-white hover:bg-[#1652A8] disabled:bg-[#CBD5E1] disabled:text-[#64748B] disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#0F2537] px-6 text-sm font-semibold text-white hover:bg-[#0D6E6E] disabled:bg-[#C2D9D3] disabled:text-[#5B7083] disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 {busy && <Loader2 className="h-4 w-4 animate-spin shrink-0" strokeWidth={2} aria-hidden="true" />}
                 {busy ? copy.submittingBtn : copy.submitBtn}

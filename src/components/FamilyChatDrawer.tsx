@@ -98,7 +98,7 @@ export function FamilyChatDrawer({
         role="dialog"
         aria-modal={open ? 'true' : undefined}
         aria-labelledby="family-chat-drawer-title"
-        className={`relative z-10 flex w-full h-[86dvh] max-h-[86dvh] md:h-full md:max-h-none md:max-w-[440px] flex-col overflow-hidden rounded-t-3xl md:rounded-none md:rounded-l-2xl border-t md:border-t-0 md:border-l border-[#E2E8F0] bg-[#FFFFFF] shadow-2xl transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`relative z-10 flex w-full h-[86dvh] max-h-[86dvh] md:h-full md:max-h-none md:max-w-[440px] flex-col overflow-hidden rounded-t-3xl md:rounded-none md:rounded-l-2xl border-t md:border-t-0 md:border-l border-[#DCEAE6] bg-[#FFFFFF] shadow-2xl transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           open
             ? 'translate-y-0 md:translate-x-0'
             : 'translate-y-full md:translate-y-0 md:translate-x-full'
@@ -111,7 +111,7 @@ export function FamilyChatDrawer({
           </div>
           <div className="flex items-center justify-between gap-3 px-4 py-3">
             <div className="flex min-w-0 items-center gap-2.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1B3252] text-[#60A5FA]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1B3252] text-[#5EEAD4]">
                 <MessageSquareText className="h-[18px] w-[18px]" strokeWidth={2.1} aria-hidden="true" />
               </span>
               <div className="min-w-0">
@@ -121,7 +121,7 @@ export function FamilyChatDrawer({
                 >
                   {voiceCopy.familyChatLabel}
                 </h2>
-                <p className="text-xs text-[#CBD5E1] truncate">
+                <p className="text-xs text-[#C2D9D3] truncate">
                   {activePatientId
                     ? drawerCopy.liveSubtitle(patientName)
                     : drawerCopy.defaultSubtitle}
@@ -157,14 +157,14 @@ export function FamilyChatDrawer({
         <div className="flex-1 min-h-0 flex flex-col">
           {!authSignedIn || !userProfile ? (
             <div className="flex flex-1 flex-col items-center justify-center p-6 text-center space-y-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF2FC] text-[#1652A8]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F5F3] text-[#0D6E6E]">
                 <MessageSquareText className="h-6 w-6" aria-hidden="true" />
               </div>
               <div className="space-y-1.5 max-w-xs">
-                <h3 className="font-display text-lg font-semibold text-[#0F172A]">
+                <h3 className="font-display text-lg font-semibold text-[#0F2537]">
                   {drawerCopy.signInTitle}
                 </h3>
-                <p className="text-sm text-[#334155]">
+                <p className="text-sm text-[#344B5E]">
                   {drawerCopy.signInBody}
                 </p>
               </div>
@@ -174,7 +174,7 @@ export function FamilyChatDrawer({
                   onClose();
                   onSignIn();
                 }}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#1652A8] px-5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#103F85] cursor-pointer"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#0D6E6E] px-5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#095555] cursor-pointer"
               >
                 <LogIn className="h-4 w-4" aria-hidden="true" />
                 {drawerCopy.signInBtn}
@@ -182,14 +182,14 @@ export function FamilyChatDrawer({
             </div>
           ) : !activePatientId ? (
             <div className="flex flex-1 flex-col items-center justify-center p-6 text-center space-y-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FEF7E6] text-[#B45309]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FEF8EC] text-[#B45309]">
                 <Users className="h-6 w-6" aria-hidden="true" />
               </div>
               <div className="space-y-1.5 max-w-xs">
-                <h3 className="font-display text-lg font-semibold text-[#0F172A]">
+                <h3 className="font-display text-lg font-semibold text-[#0F2537]">
                   {drawerCopy.linkTitle}
                 </h3>
-                <p className="text-sm text-[#334155]">
+                <p className="text-sm text-[#344B5E]">
                   {drawerCopy.linkBody}
                 </p>
               </div>
@@ -199,7 +199,7 @@ export function FamilyChatDrawer({
                   onClose();
                   onOpenCaregiverHub();
                 }}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#1652A8] px-5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#103F85] cursor-pointer"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#0D6E6E] px-5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#095555] cursor-pointer"
               >
                 {drawerCopy.openCaregiverHub}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

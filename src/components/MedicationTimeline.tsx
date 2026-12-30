@@ -71,31 +71,31 @@ function FrequencyIcon({
 }) {
   const pattern: FrequencyPattern = row.pattern;
   if (pattern === 'unclear') {
-    return <HelpCircle className={`${className} text-[#DC2626] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
+    return <HelpCircle className={`${className} text-[#D14338] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
   }
   if (pattern === 'as-needed') {
     return <ShieldAlert className={`${className} text-[#92400E] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
   }
   if (pattern === 'continuous') {
-    return <Droplets className={`${className} text-[#1652A8] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
+    return <Droplets className={`${className} text-[#0D6E6E] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
   }
   if (pattern === 'twice-daily') {
-    return <Repeat className={`${className} text-[#1652A8] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
+    return <Repeat className={`${className} text-[#0D6E6E] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
   }
   if (pattern === 'three-daily') {
-    return <Clock3 className={`${className} text-[#1652A8] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
+    return <Clock3 className={`${className} text-[#0D6E6E] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
   }
   if (pattern === 'four-daily') {
-    return <Clock4 className={`${className} text-[#1652A8] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
+    return <Clock4 className={`${className} text-[#0D6E6E] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
   }
   if (pattern === 'every-n-hours') {
-    return <Timer className={`${className} text-[#1652A8] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
+    return <Timer className={`${className} text-[#0D6E6E] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
   }
 
   // Once daily — pick time-of-day icon from scheduled hour
   const firstHour = row.doses[0]?.hour ?? 8;
   if (firstHour >= 19 || firstHour < 5) {
-    return <Moon className={`${className} text-[#0F172A] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
+    return <Moon className={`${className} text-[#0F2537] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
   }
   if (firstHour >= 12 && firstHour < 17) {
     return <Sun className={`${className} text-[#92400E] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
@@ -103,7 +103,7 @@ function FrequencyIcon({
   if (firstHour >= 17 && firstHour < 19) {
     return <Sunset className={`${className} text-[#92400E] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
   }
-  return <Sunrise className={`${className} text-[#1652A8] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
+  return <Sunrise className={`${className} text-[#0D6E6E] shrink-0`} strokeWidth={1.9} aria-hidden="true" />;
 }
 
 export function MedicationTimeline({
@@ -223,11 +223,11 @@ export function MedicationTimeline({
 
   if (summary.medications.length === 0) {
     return (
-      <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6">
-        <h2 className="font-display text-lg font-semibold text-[#0F172A]">
+      <section className="rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-6">
+        <h2 className="font-display text-lg font-semibold text-[#0F2537]">
           {copy.timelineHeading}
         </h2>
-        <p className="mt-2 text-sm text-[#64748B]">{copy.timelineEmpty}</p>
+        <p className="mt-2 text-sm text-[#5B7083]">{copy.timelineEmpty}</p>
       </section>
     );
   }
@@ -240,11 +240,11 @@ export function MedicationTimeline({
           <div className="max-w-2xl">
             <h2
               id="med-timeline-heading"
-              className="font-display text-lg sm:text-xl font-semibold text-[#0F172A]"
+              className="font-display text-lg sm:text-xl font-semibold text-[#0F2537]"
             >
               {copy.timelineHeading}
             </h2>
-            <p className="mt-1 text-sm text-[#334155]">{copy.timelineSub}</p>
+            <p className="mt-1 text-sm text-[#344B5E]">{copy.timelineSub}</p>
           </div>
 
           <div className="no-print flex flex-wrap items-center gap-2">
@@ -252,7 +252,7 @@ export function MedicationTimeline({
             <div
               role="group"
               aria-label="Filter prescriptions"
-              className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#EDF2F8] p-1"
+              className="inline-flex rounded-lg border border-[#DCEAE6] bg-[#EBF5F2] p-1"
             >
               {(
                 [
@@ -268,8 +268,8 @@ export function MedicationTimeline({
                   aria-pressed={filterMode === opt.id}
                   className={`min-h-[34px] rounded-md px-3 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     filterMode === opt.id
-                      ? 'bg-[#FFFFFF] text-[#0F172A] shadow-xs'
-                      : 'text-[#334155] hover:text-[#0F172A]'
+                      ? 'bg-[#FFFFFF] text-[#0F2537] shadow-xs'
+                      : 'text-[#344B5E] hover:text-[#0F2537]'
                   }`}
                 >
                   {opt.label}
@@ -281,7 +281,7 @@ export function MedicationTimeline({
             <div
               role="group"
               aria-label={copy.timelineClockLabel}
-              className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#EDF2F8] p-1"
+              className="inline-flex rounded-lg border border-[#DCEAE6] bg-[#EBF5F2] p-1"
             >
               <button
                 type="button"
@@ -289,8 +289,8 @@ export function MedicationTimeline({
                 aria-pressed={!use24Hour}
                 className={`min-h-[34px] rounded-md px-2.5 font-mono text-xs font-semibold tabular-nums transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   !use24Hour
-                    ? 'bg-[#FFFFFF] text-[#0F172A] shadow-xs'
-                    : 'text-[#334155] hover:text-[#0F172A]'
+                    ? 'bg-[#FFFFFF] text-[#0F2537] shadow-xs'
+                    : 'text-[#344B5E] hover:text-[#0F2537]'
                 }`}
               >
                 12h
@@ -301,8 +301,8 @@ export function MedicationTimeline({
                 aria-pressed={use24Hour}
                 className={`min-h-[34px] rounded-md px-2.5 font-mono text-xs font-semibold tabular-nums transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   use24Hour
-                    ? 'bg-[#FFFFFF] text-[#0F172A] shadow-xs'
-                    : 'text-[#334155] hover:text-[#0F172A]'
+                    ? 'bg-[#FFFFFF] text-[#0F2537] shadow-xs'
+                    : 'text-[#344B5E] hover:text-[#0F2537]'
                 }`}
               >
                 24h
@@ -328,12 +328,12 @@ export function MedicationTimeline({
                 onClick={() => onSelectDay(day.dayNumber)}
                 className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg border px-3.5 py-2 text-left transition-colors whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'border-[#1652A8] bg-[#EAF2FC] text-[#0F172A]'
-                    : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#334155] hover:border-[#94A3B8] hover:text-[#0F172A]'
+                    ? 'border-[#0D6E6E] bg-[#E6F5F3] text-[#0F2537]'
+                    : 'border-[#DCEAE6] bg-[#FFFFFF] text-[#344B5E] hover:border-[#94A3B8] hover:text-[#0F2537]'
                 }`}
               >
                 <span className="text-xs font-bold">{copy.dayLabel(day.dayNumber)}</span>
-                <span lang="en" className="font-mono text-xs text-[#64748B] tabular-nums">
+                <span lang="en" className="font-mono text-xs text-[#5B7083] tabular-nums">
                   {day.dateLabel}
                 </span>
               </button>
@@ -342,16 +342,16 @@ export function MedicationTimeline({
         </div>
 
         {/* Wake-Time / First Morning Dose Anchor Control */}
-        <div className="no-print flex flex-col gap-2.5 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="no-print flex flex-col gap-2.5 rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#334155]">
-              <Clock className="h-3.5 w-3.5 text-[#1652A8]" strokeWidth={2} aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#344B5E]">
+              <Clock className="h-3.5 w-3.5 text-[#0D6E6E]" strokeWidth={2} aria-hidden="true" />
               {copy.timelineStartLabel}
             </span>
             <div
               role="group"
               aria-label={copy.timelineStartLabel}
-              className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[#EDF2F8] p-1"
+              className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[#EBF5F2] p-1"
             >
               {START_ANCHOR_OPTIONS.map((hr) => {
                 const active = morningStartHour === hr;
@@ -363,8 +363,8 @@ export function MedicationTimeline({
                     aria-pressed={active}
                     className={`min-h-[32px] rounded-md px-2.5 font-mono text-xs font-semibold tabular-nums transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
-                        ? 'bg-[#0F172A] text-white'
-                        : 'text-[#334155] hover:text-[#0F172A]'
+                        ? 'bg-[#0F2537] text-white'
+                        : 'text-[#344B5E] hover:text-[#0F2537]'
                     }`}
                   >
                     {formatHourLabel(hr, use24Hour)}
@@ -374,7 +374,7 @@ export function MedicationTimeline({
             </div>
           </div>
 
-          <p className="font-mono text-xs font-semibold text-[#334155] tabular-nums">
+          <p className="font-mono text-xs font-semibold text-[#344B5E] tabular-nums">
             {activeDay ? `${copy.dayLabel(activeDay.dayNumber)} · ` : ''}
             {copy.checkedOf(
               scheduledDoseStats.done,
@@ -387,44 +387,44 @@ export function MedicationTimeline({
 
       {/* SECTION 1: SCHEDULED 24-HOUR VISUAL TIMELINE */}
       {showScheduled && (
-        <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FFFFFF]">
+        <div className="overflow-hidden rounded-xl border border-[#DCEAE6] bg-[#FFFFFF]">
           {/* Top Summary Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F5F7FB] px-5 py-3">
-            <h3 className="font-display text-sm font-semibold text-[#0F172A]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCEAE6] bg-[#F4FAF8] px-5 py-3">
+            <h3 className="font-display text-sm font-semibold text-[#0F2537]">
               {copy.timelineScheduledHeading} ({activeScheduledRows.length})
             </h3>
-            <p className="font-mono text-xs text-[#64748B] tabular-nums">
+            <p className="font-mono text-xs text-[#5B7083] tabular-nums">
               {copy.timelineNowLabel}: {formatHourLabel(nowHour, use24Hour)}
             </p>
           </div>
 
           {activeScheduledRows.length === 0 ? (
-            <p className="p-6 text-sm text-[#64748B]">{copy.noItemsForDay}</p>
+            <p className="p-6 text-sm text-[#5B7083]">{copy.noItemsForDay}</p>
           ) : (
             <>
               {/* Desktop 24-Hour Axis Header */}
-              <div className="hidden md:grid md:grid-cols-[260px_1fr] border-b border-[#E2E8F0] bg-[#FAFBFA]">
-                <div className="flex items-end px-5 py-3 text-xs font-semibold text-[#64748B]">
+              <div className="hidden md:grid md:grid-cols-[260px_1fr] border-b border-[#DCEAE6] bg-[#FAFBFA]">
+                <div className="flex items-end px-5 py-3 text-xs font-semibold text-[#5B7083]">
                   {copy.medicinesHeading.split('(')[0].trim()}
                 </div>
 
-                <div className="relative border-l border-[#E2E8F0] px-4 pt-2.5 pb-2">
+                <div className="relative border-l border-[#DCEAE6] px-4 pt-2.5 pb-2">
                   {/* 4 Time-of-Day Zone Labels */}
-                  <div className="grid grid-cols-4 text-[11px] font-medium text-[#64748B]">
+                  <div className="grid grid-cols-4 text-[11px] font-medium text-[#5B7083]">
                     <div className="flex items-center gap-1">
-                      <Moon className="h-3 w-3 text-[#64748B]" aria-hidden="true" />
+                      <Moon className="h-3 w-3 text-[#5B7083]" aria-hidden="true" />
                       <span>{copy.timelineNightZone}</span>
                     </div>
-                    <div className="flex items-center gap-1 border-l border-[#EDF2F8] pl-2">
-                      <Sunrise className="h-3 w-3 text-[#1652A8]" aria-hidden="true" />
+                    <div className="flex items-center gap-1 border-l border-[#EBF5F2] pl-2">
+                      <Sunrise className="h-3 w-3 text-[#0D6E6E]" aria-hidden="true" />
                       <span>{copy.timelineMorningZone}</span>
                     </div>
-                    <div className="flex items-center gap-1 border-l border-[#EDF2F8] pl-2">
+                    <div className="flex items-center gap-1 border-l border-[#EBF5F2] pl-2">
                       <Sun className="h-3 w-3 text-[#92400E]" aria-hidden="true" />
                       <span>{copy.timelineAfternoonZone}</span>
                     </div>
-                    <div className="flex items-center gap-1 border-l border-[#EDF2F8] pl-2">
-                      <Sunset className="h-3 w-3 text-[#334155]" aria-hidden="true" />
+                    <div className="flex items-center gap-1 border-l border-[#EBF5F2] pl-2">
+                      <Sunset className="h-3 w-3 text-[#344B5E]" aria-hidden="true" />
                       <span>{copy.timelineEveningZone}</span>
                     </div>
                   </div>
@@ -443,7 +443,7 @@ export function MedicationTimeline({
                         <span
                           key={hr}
                           style={{ left: `${pct}%` }}
-                          className={`absolute top-0 font-mono text-[10.5px] font-medium text-[#64748B] tabular-nums whitespace-nowrap ${alignClass}`}
+                          className={`absolute top-0 font-mono text-[10.5px] font-medium text-[#5B7083] tabular-nums whitespace-nowrap ${alignClass}`}
                         >
                           {use24Hour
                             ? `${String(hr).padStart(2, '0')}:00`
@@ -461,7 +461,7 @@ export function MedicationTimeline({
                     {/* Current-Time Indicator Tag */}
                     <span
                       style={{ left: `${Math.max(4, Math.min(96, nowPercent))}%` }}
-                      className="no-print absolute -top-0.5 -translate-x-1/2 rounded bg-[#0F172A] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white tabular-nums whitespace-nowrap"
+                      className="no-print absolute -top-0.5 -translate-x-1/2 rounded bg-[#0F2537] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white tabular-nums whitespace-nowrap"
                     >
                       {copy.timelineNowLabel}
                     </span>
@@ -470,7 +470,7 @@ export function MedicationTimeline({
               </div>
 
               {/* Prescription Rows */}
-              <ul className="divide-y divide-[#EDF2F8]">
+              <ul className="divide-y divide-[#EBF5F2]">
                 {activeScheduledRows.map((row) => {
                   const med = row.medication;
                   const trMed = activeTranslation?.medications[med.id];
@@ -485,7 +485,7 @@ export function MedicationTimeline({
                           <div className="flex items-start justify-between gap-2">
                             <p
                               lang="en"
-                              className="text-sm font-semibold leading-snug text-[#0F172A] break-words"
+                              className="text-sm font-semibold leading-snug text-[#0F2537] break-words"
                             >
                               {med.name}
                             </p>
@@ -494,7 +494,7 @@ export function MedicationTimeline({
                               onClick={() => toggleDetails(med.id)}
                               aria-expanded={expanded}
                               aria-label={`${expanded ? copy.timelineDetailsHide : copy.timelineDetailsShow}: ${med.name}`}
-                              className="no-print inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#64748B] hover:bg-[#EDF2F8] hover:text-[#0F172A] transition-colors cursor-pointer"
+                              className="no-print inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#5B7083] hover:bg-[#EBF5F2] hover:text-[#0F2537] transition-colors cursor-pointer"
                             >
                               {expanded ? (
                                 <ChevronUp className="h-4 w-4" aria-hidden="true" />
@@ -504,18 +504,18 @@ export function MedicationTimeline({
                             </button>
                           </div>
 
-                          <p lang="en" className="font-mono text-xs font-medium text-[#1652A8] tabular-nums">
+                          <p lang="en" className="font-mono text-xs font-medium text-[#0D6E6E] tabular-nums">
                             {med.dose}
                           </p>
 
-                          <div className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-[#334155]">
+                          <div className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-[#344B5E]">
                             <FrequencyIcon row={row} className="h-3.5 w-3.5" />
                             <span>{getFrequencyLabel(row)}</span>
                           </div>
                         </div>
 
                         {/* Right 24-Hour Interactive Track */}
-                        <div className="relative flex items-center border-l border-[#E2E8F0] px-4 py-4">
+                        <div className="relative flex items-center border-l border-[#DCEAE6] px-4 py-4">
                           <div className="relative h-14 w-full">
                             {/* 2-hour vertical hairline gridlines */}
                             {RULER_HOURS.map((hr) => (
@@ -524,7 +524,7 @@ export function MedicationTimeline({
                                 aria-hidden="true"
                                 style={{ left: `${(hr / 24) * 100}%` }}
                                 className={`pointer-events-none absolute inset-y-0 w-px ${
-                                  hr % 6 === 0 ? 'bg-[#E2E8F0]' : 'bg-[#F1F3F0]'
+                                  hr % 6 === 0 ? 'bg-[#DCEAE6]' : 'bg-[#F1F3F0]'
                                 }`}
                               />
                             ))}
@@ -533,7 +533,7 @@ export function MedicationTimeline({
                             <span
                               aria-hidden="true"
                               style={{ left: `${nowPercent}%` }}
-                              className="no-print pointer-events-none absolute inset-y-0 z-10 w-[1.5px] bg-[#1652A8]/45"
+                              className="no-print pointer-events-none absolute inset-y-0 z-10 w-[1.5px] bg-[#0D6E6E]/45"
                             />
 
                             {/* Continuous Sip Window Bar (e.g. ORS) */}
@@ -543,9 +543,9 @@ export function MedicationTimeline({
                                   left: `${(row.continuousRange.startHour / 24) * 100}%`,
                                   width: `${((row.continuousRange.endHour - row.continuousRange.startHour) / 24) * 100}%`,
                                 }}
-                                className="absolute top-1/2 -translate-y-1/2 h-9 rounded-lg border border-[#BFDBFE] bg-[#EAF2FC]/85 flex items-center justify-center px-2"
+                                className="absolute top-1/2 -translate-y-1/2 h-9 rounded-lg border border-[#B7E1DC] bg-[#E6F5F3]/85 flex items-center justify-center px-2"
                               >
-                                <span className="font-mono text-[11px] font-semibold text-[#1652A8] tabular-nums whitespace-nowrap">
+                                <span className="font-mono text-[11px] font-semibold text-[#0D6E6E] tabular-nums whitespace-nowrap">
                                   {formatHourLabel(row.continuousRange.startHour, use24Hour)} –{' '}
                                   {formatHourLabel(row.continuousRange.endHour, use24Hour)}
                                 </span>
@@ -569,7 +569,7 @@ export function MedicationTimeline({
                                     className="pointer-events-none absolute top-1/2 -translate-y-1/2 flex items-center justify-center"
                                   >
                                     <div className="w-full border-t-2 border-dashed border-[#94A3B8]/80" />
-                                    <span className="absolute rounded bg-[#FFFFFF] px-1.5 font-mono text-[11px] font-semibold text-[#334155] tabular-nums whitespace-nowrap">
+                                    <span className="absolute rounded bg-[#FFFFFF] px-1.5 font-mono text-[11px] font-semibold text-[#344B5E] tabular-nums whitespace-nowrap">
                                       {gapHours}h
                                     </span>
                                   </div>
@@ -596,8 +596,8 @@ export function MedicationTimeline({
                                   <span
                                     className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-2.5 font-mono text-xs font-semibold tabular-nums whitespace-nowrap transition-all duration-300 ease-out group-active:scale-95 ${
                                       checked
-                                        ? 'border-[#1652A8] bg-[#1652A8] text-white shadow-[0_3px_10px_-3px_rgba(22,82,168,0.48)]'
-                                        : 'border-[#1652A8] bg-[#FFFFFF] text-[#0F172A] hover:bg-[#EAF2FC]'
+                                        ? 'border-[#0D6E6E] bg-[#0D6E6E] text-white shadow-[0_3px_10px_-3px_rgba(13,110,110,0.48)]'
+                                        : 'border-[#0D6E6E] bg-[#FFFFFF] text-[#0F2537] hover:bg-[#E6F5F3]'
                                     } ${justChecked ? 'dose-marker-pop' : ''}`}
                                   >
                                     {checked ? (
@@ -609,7 +609,7 @@ export function MedicationTimeline({
                                     ) : (
                                       <span
                                         aria-hidden="true"
-                                        className="h-2 w-2 rounded-full border border-[#1652A8] transition-transform duration-200 group-hover:scale-110"
+                                        className="h-2 w-2 rounded-full border border-[#0D6E6E] transition-transform duration-200 group-hover:scale-110"
                                       />
                                     )}
                                     <span>{timeLabel}</span>
@@ -625,14 +625,14 @@ export function MedicationTimeline({
                       <div className="block md:hidden px-4 py-4 space-y-3">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0 space-y-0.5">
-                            <p lang="en" className="text-sm font-semibold text-[#0F172A] break-words">
+                            <p lang="en" className="text-sm font-semibold text-[#0F2537] break-words">
                               {med.name}
                             </p>
-                            <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#334155]">
-                              <span lang="en" className="font-mono font-medium text-[#1652A8] tabular-nums">
+                            <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#344B5E]">
+                              <span lang="en" className="font-mono font-medium text-[#0D6E6E] tabular-nums">
                                 {med.dose}
                               </span>
-                              <span aria-hidden="true" className="text-[#CBD5E1]">·</span>
+                              <span aria-hidden="true" className="text-[#C2D9D3]">·</span>
                               <span className="inline-flex items-center gap-1 font-medium">
                                 <FrequencyIcon row={row} className="h-3.5 w-3.5" />
                                 {getFrequencyLabel(row)}
@@ -644,7 +644,7 @@ export function MedicationTimeline({
                             type="button"
                             onClick={() => toggleDetails(med.id)}
                             aria-expanded={expanded}
-                            className="no-print inline-flex min-h-[36px] items-center gap-1 rounded-md px-2 text-xs font-semibold text-[#334155] hover:bg-[#EDF2F8] whitespace-nowrap shrink-0 cursor-pointer"
+                            className="no-print inline-flex min-h-[36px] items-center gap-1 rounded-md px-2 text-xs font-semibold text-[#344B5E] hover:bg-[#EBF5F2] whitespace-nowrap shrink-0 cursor-pointer"
                           >
                             {expanded ? copy.timelineDetailsHide : copy.timelineDetailsShow}
                             {expanded ? (
@@ -657,19 +657,19 @@ export function MedicationTimeline({
 
                         {/* Mobile 24h Mini Proportional Track */}
                         <div className="space-y-1">
-                          <div className="relative h-6 w-full rounded-md bg-[#F5F7FB] border border-[#E2E8F0]">
+                          <div className="relative h-6 w-full rounded-md bg-[#F4FAF8] border border-[#DCEAE6]">
                             {[6, 12, 18].map((hr) => (
                               <span
                                 key={hr}
                                 aria-hidden="true"
                                 style={{ left: `${(hr / 24) * 100}%` }}
-                                className="absolute inset-y-0 w-px bg-[#E2E8F0]"
+                                className="absolute inset-y-0 w-px bg-[#DCEAE6]"
                               />
                             ))}
                             <span
                               aria-hidden="true"
                               style={{ left: `${nowPercent}%` }}
-                              className="no-print absolute inset-y-0 w-[1.5px] bg-[#1652A8]/50"
+                              className="no-print absolute inset-y-0 w-[1.5px] bg-[#0D6E6E]/50"
                             />
                             {row.isContinuous && row.continuousRange && (
                               <span
@@ -678,7 +678,7 @@ export function MedicationTimeline({
                                   left: `${(row.continuousRange.startHour / 24) * 100}%`,
                                   width: `${((row.continuousRange.endHour - row.continuousRange.startHour) / 24) * 100}%`,
                                 }}
-                                className="absolute inset-y-1 rounded bg-[#BFDBFE]/70"
+                                className="absolute inset-y-1 rounded bg-[#B7E1DC]/70"
                               />
                             )}
                             {!row.isContinuous && row.doses.length >= 2 && (
@@ -704,15 +704,15 @@ export function MedicationTimeline({
                                   <span
                                     className={`block h-3 w-3 rounded-full border-2 transition-all duration-300 ${
                                       checked
-                                        ? 'border-[#1652A8] bg-[#1652A8]'
-                                        : 'border-[#1652A8] bg-[#FFFFFF]'
+                                        ? 'border-[#0D6E6E] bg-[#0D6E6E]'
+                                        : 'border-[#0D6E6E] bg-[#FFFFFF]'
                                     } ${justChecked ? 'dose-check-pop' : ''}`}
                                   />
                                 </span>
                               );
                             })}
                           </div>
-                          <div className="flex justify-between font-mono text-[10px] text-[#64748B] tabular-nums">
+                          <div className="flex justify-between font-mono text-[10px] text-[#5B7083] tabular-nums">
                             <span>{use24Hour ? '00:00' : '12a'}</span>
                             <span>{use24Hour ? '06:00' : '6a'}</span>
                             <span>{use24Hour ? '12:00' : '12p'}</span>
@@ -735,8 +735,8 @@ export function MedicationTimeline({
                                 aria-pressed={checked}
                                 className={`relative overflow-hidden inline-flex min-h-[44px] items-center gap-2 rounded-lg border px-3.5 font-mono text-xs font-semibold tabular-nums transition-all duration-300 ease-out active:scale-[0.97] whitespace-nowrap cursor-pointer ${
                                   checked
-                                    ? 'border-[#1652A8] bg-[#1652A8] text-white shadow-[0_3px_10px_-3px_rgba(22,82,168,0.45)]'
-                                    : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A] hover:border-[#1652A8]'
+                                    ? 'border-[#0D6E6E] bg-[#0D6E6E] text-white shadow-[0_3px_10px_-3px_rgba(13,110,110,0.45)]'
+                                    : 'border-[#C2D9D3] bg-[#FFFFFF] text-[#0F2537] hover:border-[#0D6E6E]'
                                 } ${justChecked ? 'dose-marker-pop' : ''}`}
                               >
                                 {checked ? (
@@ -746,7 +746,7 @@ export function MedicationTimeline({
                                     shape="inline"
                                   />
                                 ) : (
-                                  <Clock className="h-3.5 w-3.5 text-[#1652A8]" aria-hidden="true" />
+                                  <Clock className="h-3.5 w-3.5 text-[#0D6E6E]" aria-hidden="true" />
                                 )}
                                 <span>{timeLabel}</span>
                                 {checked && (
@@ -762,22 +762,22 @@ export function MedicationTimeline({
 
                       {/* Expandable Source Line & Instructions Drawer */}
                       {expanded && (
-                        <div className="border-t border-[#EDF2F8] bg-[#F5F7FB] px-5 py-3.5 text-xs space-y-2">
+                        <div className="border-t border-[#EBF5F2] bg-[#F4FAF8] px-5 py-3.5 text-xs space-y-2">
                           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <div>
-                              <span className="font-semibold text-[#64748B]">{copy.howToTake}</span>
+                              <span className="font-semibold text-[#5B7083]">{copy.howToTake}</span>
                               <p
                                 lang={trMed?.howToTake ? language : 'en'}
-                                className="mt-0.5 text-sm text-[#0F172A]"
+                                className="mt-0.5 text-sm text-[#0F2537]"
                               >
                                 {trMed?.howToTake || med.howToTake}
                               </p>
                             </div>
                             <div>
-                              <span className="font-semibold text-[#64748B]">{copy.durationLabel}</span>
+                              <span className="font-semibold text-[#5B7083]">{copy.durationLabel}</span>
                               <p
                                 lang={trMed?.duration ? language : 'en'}
-                                className="mt-0.5 text-sm text-[#0F172A]"
+                                className="mt-0.5 text-sm text-[#0F2537]"
                               >
                                 {trMed?.duration || med.duration}
                               </p>
@@ -785,7 +785,7 @@ export function MedicationTimeline({
                           </div>
 
                           {med.caution && (
-                            <p className="rounded-lg border border-[#F3D8A8] bg-[#FEF7E8] px-3 py-2 text-xs text-[#78350F]">
+                            <p className="rounded-lg border border-[#F3D8A8] bg-[#FEF8EC] px-3 py-2 text-xs text-[#78350F]">
                               <strong className="font-semibold">{copy.importantNote}:</strong>{' '}
                               <span lang={trMed?.caution ? language : 'en'}>
                                 {trMed?.caution || med.caution}
@@ -794,8 +794,8 @@ export function MedicationTimeline({
                           )}
 
                           {med.sourceLine && (
-                            <p className="text-xs text-[#64748B]">
-                              <strong className="font-semibold text-[#0F172A]">
+                            <p className="text-xs text-[#5B7083]">
+                              <strong className="font-semibold text-[#0F2537]">
                                 {copy.sourceLineLabel}:
                               </strong>{' '}
                               <span lang="en">&ldquo;{med.sourceLine}&rdquo;</span>
@@ -809,30 +809,30 @@ export function MedicationTimeline({
               </ul>
 
               {/* Frequency Icon Key + Calculated Spacing Footnote */}
-              <div className="border-t border-[#E2E8F0] bg-[#FAFBFA] px-5 py-3 space-y-2">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#64748B]">
+              <div className="border-t border-[#DCEAE6] bg-[#FAFBFA] px-5 py-3 space-y-2">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#5B7083]">
                   <span className="inline-flex items-center gap-1.5">
-                    <Sunrise className="h-3.5 w-3.5 text-[#1652A8]" aria-hidden="true" />
+                    <Sunrise className="h-3.5 w-3.5 text-[#0D6E6E]" aria-hidden="true" />
                     <span>{copy.timelineOnceDaily}</span>
                   </span>
-                  <span aria-hidden="true" className="text-[#CBD5E1]">·</span>
+                  <span aria-hidden="true" className="text-[#C2D9D3]">·</span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Repeat className="h-3.5 w-3.5 text-[#1652A8]" aria-hidden="true" />
+                    <Repeat className="h-3.5 w-3.5 text-[#0D6E6E]" aria-hidden="true" />
                     <span>{copy.timelineTwiceDaily}</span>
                   </span>
-                  <span aria-hidden="true" className="text-[#CBD5E1]">·</span>
+                  <span aria-hidden="true" className="text-[#C2D9D3]">·</span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock3 className="h-3.5 w-3.5 text-[#1652A8]" aria-hidden="true" />
+                    <Clock3 className="h-3.5 w-3.5 text-[#0D6E6E]" aria-hidden="true" />
                     <span>{copy.timelineThreeDaily}</span>
                   </span>
-                  <span aria-hidden="true" className="text-[#CBD5E1]">·</span>
+                  <span aria-hidden="true" className="text-[#C2D9D3]">·</span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Droplets className="h-3.5 w-3.5 text-[#1652A8]" aria-hidden="true" />
+                    <Droplets className="h-3.5 w-3.5 text-[#0D6E6E]" aria-hidden="true" />
                     <span>{copy.timelineSipWindow}</span>
                   </span>
                 </div>
                 {anyCalculatedTimes && (
-                  <p className="text-xs text-[#64748B]">{copy.timelineCalculatedNote}</p>
+                  <p className="text-xs text-[#5B7083]">{copy.timelineCalculatedNote}</p>
                 )}
               </div>
             </>
@@ -842,14 +842,14 @@ export function MedicationTimeline({
 
       {/* SECTION 2: AS-NEEDED (PRN) MINIMUM SAFE SPACING */}
       {showPrn && activePrnRows.length > 0 && (
-        <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FFFFFF]">
-          <div className="border-b border-[#E2E8F0] bg-[#F5F7FB] px-5 py-3">
-            <h3 className="font-display text-sm font-semibold text-[#0F172A]">
+        <div className="overflow-hidden rounded-xl border border-[#DCEAE6] bg-[#FFFFFF]">
+          <div className="border-b border-[#DCEAE6] bg-[#F4FAF8] px-5 py-3">
+            <h3 className="font-display text-sm font-semibold text-[#0F2537]">
               {copy.timelinePrnHeading} ({activePrnRows.length})
             </h3>
           </div>
 
-          <ul className="divide-y divide-[#EDF2F8]">
+          <ul className="divide-y divide-[#EBF5F2]">
             {activePrnRows.map((row) => {
               const med = row.medication;
               const trMed = activeTranslation?.medications[med.id];
@@ -865,10 +865,10 @@ export function MedicationTimeline({
                   className="print-break-inside-avoid grid grid-cols-1 gap-4 px-5 py-4 md:grid-cols-[260px_1fr] md:items-center"
                 >
                   <div className="space-y-1">
-                    <p lang="en" className="text-sm font-semibold text-[#0F172A]">
+                    <p lang="en" className="text-sm font-semibold text-[#0F2537]">
                       {med.name}
                     </p>
-                    <p lang="en" className="font-mono text-xs font-medium text-[#1652A8] tabular-nums">
+                    <p lang="en" className="font-mono text-xs font-medium text-[#0D6E6E] tabular-nums">
                       {med.dose}
                     </p>
                     <div className="flex items-center gap-1.5 text-xs font-medium text-[#92400E]">
@@ -877,7 +877,7 @@ export function MedicationTimeline({
                     </div>
                   </div>
 
-                  <div className="space-y-2.5 md:border-l md:border-[#EDF2F8] md:pl-5">
+                  <div className="space-y-2.5 md:border-l md:border-[#EBF5F2] md:pl-5">
                     {/* Visual Minimum-Spacing Bar */}
                     {row.intervalHours ? (
                       <div className="space-y-1">
@@ -887,7 +887,7 @@ export function MedicationTimeline({
                             {copy.timelineMinSpacingLabel(row.intervalHours)}
                           </span>
                           {row.maxDailyNote && (
-                            <span lang="en" className="font-mono text-xs text-[#64748B] tabular-nums">
+                            <span lang="en" className="font-mono text-xs text-[#5B7083] tabular-nums">
                               {row.maxDailyNote}
                             </span>
                           )}
@@ -904,7 +904,7 @@ export function MedicationTimeline({
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                       <p
                         lang={trMed?.howToTake ? language : 'en'}
-                        className="text-sm text-[#334155]"
+                        className="text-sm text-[#344B5E]"
                       >
                         {trMed?.howToTake || med.howToTake}
                       </p>
@@ -914,8 +914,8 @@ export function MedicationTimeline({
                         aria-pressed={checked}
                         className={`no-print inline-flex min-h-[38px] self-start sm:self-auto shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-all duration-300 ease-out active:scale-[0.97] whitespace-nowrap cursor-pointer ${
                           checked
-                            ? 'border-[#1652A8] bg-[#1652A8] text-white shadow-[0_3px_10px_-3px_rgba(22,82,168,0.45)]'
-                            : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#334155] hover:border-[#0F172A]'
+                            ? 'border-[#0D6E6E] bg-[#0D6E6E] text-white shadow-[0_3px_10px_-3px_rgba(13,110,110,0.45)]'
+                            : 'border-[#C2D9D3] bg-[#FFFFFF] text-[#344B5E] hover:border-[#0F2537]'
                         } ${justCheckedKeys[prnKey] ? 'dose-marker-pop' : ''}`}
                       >
                         {checked && (
@@ -930,8 +930,8 @@ export function MedicationTimeline({
                     </div>
 
                     {med.sourceLine && (
-                      <p className="text-xs text-[#64748B]">
-                        <strong className="font-semibold text-[#0F172A]">
+                      <p className="text-xs text-[#5B7083]">
+                        <strong className="font-semibold text-[#0F2537]">
                           {copy.sourceLineLabel}:
                         </strong>{' '}
                         <span lang="en">&ldquo;{med.sourceLine}&rdquo;</span>
@@ -947,7 +947,7 @@ export function MedicationTimeline({
 
       {/* SECTION 3: UNCLEAR TIMING ("Ask your doctor") */}
       {activeUnclearRows.length > 0 && (
-        <div className="overflow-hidden rounded-xl border border-[#F3D8A8] bg-[#FEF7E8]">
+        <div className="overflow-hidden rounded-xl border border-[#F3D8A8] bg-[#FEF8EC]">
           <div className="border-b border-[#F3D8A8] px-5 py-3">
             <h3 className="font-display text-sm font-semibold text-[#78350F]">
               {copy.timelineUnclearHeading} ({activeUnclearRows.length})
@@ -965,7 +965,7 @@ export function MedicationTimeline({
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <FrequencyIcon row={row} className="h-4 w-4" />
-                      <p lang="en" className="text-sm font-semibold text-[#0F172A]">
+                      <p lang="en" className="text-sm font-semibold text-[#0F2537]">
                         {med.name}
                       </p>
                       <span aria-hidden="true" className="text-[#D97706]">·</span>
@@ -997,7 +997,7 @@ export function MedicationTimeline({
                       }
                       className={`no-print inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg border px-3.5 text-xs font-semibold whitespace-nowrap transition-colors ${
                         alreadyAdded
-                          ? 'border-[#D1D5DB] bg-[#FFFFFF]/70 text-[#64748B] cursor-default'
+                          ? 'border-[#D1D5DB] bg-[#FFFFFF]/70 text-[#5B7083] cursor-default'
                           : 'border-[#92400E] bg-[#FFFFFF] text-[#78350F] hover:bg-[#78350F] hover:text-white cursor-pointer'
                       }`}
                     >
@@ -1018,17 +1018,17 @@ export function MedicationTimeline({
 
       {/* SECTION 4: FINISHED SHORT COURSES FOR SELECTED DAY */}
       {finishedCourseRows.length > 0 && (
-        <div className="rounded-xl border border-[#E2E8F0] bg-[#F5F7FB] px-5 py-4 space-y-2">
-          <h3 className="text-xs font-semibold text-[#64748B]">
+        <div className="rounded-xl border border-[#DCEAE6] bg-[#F4FAF8] px-5 py-4 space-y-2">
+          <h3 className="text-xs font-semibold text-[#5B7083]">
             {copy.timelineCompletedCourseHeading}
           </h3>
           <ul className="space-y-1.5">
             {finishedCourseRows.map((row) => (
               <li
                 key={row.medication.id}
-                className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#64748B]"
+                className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#5B7083]"
               >
-                <span lang="en" className="font-semibold text-[#334155]">
+                <span lang="en" className="font-semibold text-[#344B5E]">
                   {row.medication.name}
                 </span>
                 <span aria-hidden="true">·</span>

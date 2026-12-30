@@ -28,15 +28,20 @@ const ASK_DOCTOR = 'Ask your doctor';
 const PARENTAL_CONSENT_SECRET =
   process.env.PARENTAL_CONSENT_SECRET?.trim() || crypto.randomBytes(32).toString('hex');
 
-// Read Firebase project ID from firebase-applet-config.json (public web config)
+// Read Firebase project & database ID from firebase-applet-config.json (public web config)
 let firebaseProjectId = '';
+let firestoreDatabaseId = '(default)';
 try {
   const cfgPath = path.resolve(__dirname, 'firebase-applet-config.json');
   if (fs.existsSync(cfgPath)) {
     const parsed = JSON.parse(fs.readFileSync(cfgPath, 'utf8')) as {
       projectId?: string;
+      firestoreDatabaseId?: string;
     };
     firebaseProjectId = typeof parsed.projectId === 'string' ? parsed.projectId : '';
+    if (typeof parsed.firestoreDatabaseId === 'string' && parsed.firestoreDatabaseId.trim()) {
+      firestoreDatabaseId = parsed.firestoreDatabaseId.trim();
+    }
   }
 } catch (err) {
   console.warn('Could not read firebase-applet-config.json:', err);
@@ -228,6 +233,7 @@ interface VerifiedAuthUser {
 
 interface AuthenticatedRequest extends Request {
   authUser?: VerifiedAuthUser;
+  authToken?: string;
 }
 
 let cachedCerts: Record<string, string> = {};
@@ -334,6 +340,7 @@ function requireAuth(errorMessage: string) {
         return;
       }
       (req as AuthenticatedRequest).authUser = authUser;
+      (req as AuthenticatedRequest).authToken = idToken;
       next();
     } catch (authErr) {
       console.warn(
@@ -345,6 +352,75 @@ function requireAuth(errorMessage: string) {
       });
     }
   };
+}
+
+const SAFE_WORKSPACE_ID_REGEX = /^[a-zA-Z0-9_-]{1,128}$/;
+
+// Verifies that the authenticated user is either the patient owner or an active linked caregiver
+// by delegating to Firestore's deployed security rules with the caller's verified Firebase ID token.
+async function verifyPatientWorkspaceAccess(
+  patientId: string,
+  uid: string,
+  idToken: string
+): Promise<boolean> {
+  if (!SAFE_WORKSPACE_ID_REGEX.test(patientId)) {
+    return false;
+  }
+  if (patientId === uid) {
+    return true;
+  }
+  if (!firebaseProjectId || !idToken) {
+    return false;
+  }
+  try {
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+      firebaseProjectId
+    )}/databases/${encodeURIComponent(
+      firestoreDatabaseId
+    )}/documents/patients/${encodeURIComponent(patientId)}`;
+    const resp = await fetch(url, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${idToken}`,
+      },
+      signal: AbortSignal.timeout(5000),
+    });
+    return resp.status === 200;
+  } catch (err) {
+    console.warn(
+      'Workspace access verification failed:',
+      err instanceof Error ? err.message : err
+    );
+    return false;
+  }
+}
+
+// Rejects non-HTTPS, credentialed, non-443, localhost, internal, or raw IP push endpoints (SSRF protection).
+function isSafeWebPushEndpoint(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'https:') return false;
+    if (parsed.username || parsed.password) return false;
+    if (parsed.port && parsed.port !== '443') return false;
+    const host = parsed.hostname.toLowerCase();
+    if (!host || !host.includes('.')) return false;
+    if (
+      host === 'localhost' ||
+      host.endsWith('.localhost') ||
+      host.endsWith('.local') ||
+      host.endsWith('.internal') ||
+      host.endsWith('.arpa')
+    ) {
+      return false;
+    }
+    // Disallow raw IPv4 or IPv6 literals (browser push services always use public HTTPS hostnames)
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.includes(':')) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 // Soft auth for public-accessible translation & native Read Aloud endpoints (rate-limited by UID or IP)
@@ -619,6 +695,15 @@ const EXTRACTION_SCHEMA = {
           dose: { type: 'string', description: 'Exact dose/strength/amount, or "Ask your doctor" if unclear/missing.' },
           timing: { type: 'string', description: 'Exact frequency/timing/duration as written, or "Ask your doctor" if unclear/missing.' },
           sourceLine: { type: 'string', description: 'Exact verbatim line quoted from the summary.' },
+          confidence: {
+            type: 'string',
+            enum: ['high', 'medium', 'needs-review'],
+            description: 'Use "high" only if name, dose, and timing are clearly legible and explicitly written; "medium" if an abbreviation is copied verbatim; "needs-review" if any part is unclear, cut off, handwritten, or marked Ask your doctor.',
+          },
+          reviewWarning: {
+            type: 'string',
+            description: 'Short plain-English warning explaining what the patient/caregiver must double-check, or empty string if completely clear.',
+          },
         },
         required: ['name', 'dose', 'timing', 'sourceLine'],
       },
@@ -633,6 +718,8 @@ const EXTRACTION_SCHEMA = {
           providerOrClinic: { type: 'string', description: 'Exact doctor or clinic name, or "Ask your doctor" if missing/unclear.' },
           notes: { type: 'string', description: 'Explicit reason or what to bring, or "Ask your doctor" if not stated.' },
           sourceLine: { type: 'string', description: 'Exact verbatim line quoted from the summary.' },
+          confidence: { type: 'string', enum: ['high', 'medium', 'needs-review'] },
+          reviewWarning: { type: 'string' },
         },
         required: ['dateOrTimeframe', 'providerOrClinic', 'notes', 'sourceLine'],
       },
@@ -645,6 +732,8 @@ const EXTRACTION_SCHEMA = {
         properties: {
           instruction: { type: 'string', description: 'Exact restriction or care limit written in the summary, or "Ask your doctor" if unclear.' },
           sourceLine: { type: 'string', description: 'Exact verbatim line quoted from the summary.' },
+          confidence: { type: 'string', enum: ['high', 'medium', 'needs-review'] },
+          reviewWarning: { type: 'string' },
         },
         required: ['instruction', 'sourceLine'],
       },
@@ -663,6 +752,8 @@ const EXTRACTION_SCHEMA = {
           },
           action: { type: 'string', description: 'Exact action instructed in the summary, or "Ask your doctor" if missing.' },
           sourceLine: { type: 'string', description: 'Exact verbatim line quoted from the summary.' },
+          confidence: { type: 'string', enum: ['high', 'medium', 'needs-review'] },
+          reviewWarning: { type: 'string' },
         },
         required: ['sign', 'level', 'action', 'sourceLine'],
       },
@@ -695,9 +786,13 @@ app.use((req: Request, res: Response, next: NextFunction) => {
     if (strictFrameDeny) {
       res.setHeader('X-Frame-Options', 'DENY');
     }
+    const isProdEnv = process.env.NODE_ENV === 'production';
+    const scriptSrc = isProdEnv
+      ? "script-src 'self' 'unsafe-inline' https://apis.google.com https://accounts.google.com https://www.gstatic.com"
+      : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://accounts.google.com https://www.gstatic.com";
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://accounts.google.com https://www.gstatic.com",
+      scriptSrc,
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' data: https://fonts.gstatic.com",
       "img-src 'self' data: blob: https://*.googleusercontent.com",
@@ -1092,45 +1187,139 @@ app.post(
       const rawRestrictions = Array.isArray(parsed.restrictions) ? parsed.restrictions : [];
       const rawWarnings = Array.isArray(parsed.warningSigns) ? parsed.warningSigns : [];
 
+      const normalizedRawText = rawText.replace(/\s+/g, ' ').toLowerCase();
+      const assessConfidence = (
+        fields: string[],
+        sourceLine: string,
+        rawConfidence: unknown,
+        rawWarning: unknown
+      ): { confidence: 'high' | 'medium' | 'needs-review'; reviewWarning: string } => {
+        const hasAskDoctor = fields.some(
+          (f) => f.trim().toLowerCase() === 'ask your doctor' || !f.trim()
+        );
+        const warningText =
+          typeof rawWarning === 'string' ? rawWarning.trim().slice(0, 260) : '';
+        const cleanSource = sourceLine.replace(/\s+/g, ' ').trim();
+        const isBinaryOnly = Boolean(filePart) && normalizedRawText.length < 15;
+        const sourceMatchedInText =
+          !isBinaryOnly &&
+          cleanSource.length >= 6 &&
+          normalizedRawText.includes(cleanSource.slice(0, 32).toLowerCase());
+
+        if (hasAskDoctor) {
+          return {
+            confidence: 'needs-review',
+            reviewWarning:
+              warningText ||
+              'One or more details were missing or unclear in the summary. Confirm with your doctor or original hospital paper.',
+          };
+        }
+        if (cleanSource.toLowerCase() === 'ask your doctor' || cleanSource.length < 4) {
+          return {
+            confidence: 'needs-review',
+            reviewWarning:
+              warningText ||
+              'Exact source line could not be quoted. Verify carefully against your discharge paper.',
+          };
+        }
+        if (!isBinaryOnly && !sourceMatchedInText) {
+          return {
+            confidence: 'medium',
+            reviewWarning:
+              warningText ||
+              'Quoted line differed slightly from raw text formatting. Double-check wording against original document.',
+          };
+        }
+        if (rawConfidence === 'needs-review') {
+          return {
+            confidence: 'needs-review',
+            reviewWarning:
+              warningText || 'Flagged for careful verification against original hospital instructions.',
+          };
+        }
+        if (rawConfidence === 'medium' || isBinaryOnly) {
+          return {
+            confidence: 'medium',
+            reviewWarning:
+              warningText ||
+              (isBinaryOnly
+                ? 'Extracted from uploaded document image/PDF. Compare visually with the original page before confirming.'
+                : 'Contains medical abbreviations or phrasing to double-check against your discharge sheet.'),
+          };
+        }
+        return { confidence: 'high', reviewWarning: warningText };
+      };
+
       const medicines = rawMeds.slice(0, 40).map((item, idx) => {
         const m = (item || {}) as Record<string, unknown>;
+        const name = strictField(m.name, 160);
+        const dose = strictField(m.dose, 160);
+        const timing = strictField(m.timing, 240);
+        const sourceLine = strictField(m.sourceLine, 600);
+        const safety = assessConfidence([name, dose, timing], sourceLine, m.confidence, m.reviewWarning);
         return {
           id: `ext-med-${idx + 1}`,
-          name: strictField(m.name, 160),
-          dose: strictField(m.dose, 160),
-          timing: strictField(m.timing, 240),
-          sourceLine: strictField(m.sourceLine, 600),
+          name,
+          dose,
+          timing,
+          sourceLine,
+          confidence: safety.confidence,
+          reviewWarning: safety.reviewWarning,
         };
       });
 
       const followUps = rawFollowUps.slice(0, 15).map((item, idx) => {
         const f = (item || {}) as Record<string, unknown>;
+        const dateOrTimeframe = strictField(f.dateOrTimeframe, 160);
+        const providerOrClinic = strictField(f.providerOrClinic, 200);
+        const notes = strictField(f.notes, 400);
+        const sourceLine = strictField(f.sourceLine, 600);
+        const safety = assessConfidence(
+          [dateOrTimeframe, providerOrClinic],
+          sourceLine,
+          f.confidence,
+          f.reviewWarning
+        );
         return {
           id: `ext-fu-${idx + 1}`,
-          dateOrTimeframe: strictField(f.dateOrTimeframe, 160),
-          providerOrClinic: strictField(f.providerOrClinic, 200),
-          notes: strictField(f.notes, 400),
-          sourceLine: strictField(f.sourceLine, 600),
+          dateOrTimeframe,
+          providerOrClinic,
+          notes,
+          sourceLine,
+          confidence: safety.confidence,
+          reviewWarning: safety.reviewWarning,
         };
       });
 
       const restrictions = rawRestrictions.slice(0, 25).map((item, idx) => {
         const r = (item || {}) as Record<string, unknown>;
+        const instruction = strictField(r.instruction, 400);
+        const sourceLine = strictField(r.sourceLine, 600);
+        const safety = assessConfidence([instruction], sourceLine, r.confidence, r.reviewWarning);
         return {
           id: `ext-res-${idx + 1}`,
-          instruction: strictField(r.instruction, 400),
-          sourceLine: strictField(r.sourceLine, 600),
+          instruction,
+          sourceLine,
+          confidence: safety.confidence,
+          reviewWarning: safety.reviewWarning,
         };
       });
 
       const warningSigns = rawWarnings.slice(0, 30).map((item, idx) => {
         const w = (item || {}) as Record<string, unknown>;
+        const sign = strictField(w.sign, 300);
+        const level = strictWarningLevel(w.level);
+        const action = strictField(w.action, 300);
+        const sourceLine = strictField(w.sourceLine, 600);
+        const safety = assessConfidence([sign, level, action], sourceLine, w.confidence, w.reviewWarning);
         return {
           id: `ext-warn-${idx + 1}`,
-          sign: strictField(w.sign, 300),
-          level: strictWarningLevel(w.level),
-          action: strictField(w.action, 300),
-          sourceLine: strictField(w.sourceLine, 600),
+          sign,
+          level,
+          action,
+          sourceLine,
+          confidence: safety.confidence,
+          reviewWarning: safety.reviewWarning,
         };
       });
 
@@ -2278,9 +2467,13 @@ async function dispatchDueServerPushes(): Promise<{
 
 const PushSubscribeSchema = z
   .object({
-    patientId: z.string().trim().min(1).max(128),
+    patientId: z.string().trim().regex(SAFE_WORKSPACE_ID_REGEX),
     subscription: z.object({
-      endpoint: z.string().url().max(2048),
+      endpoint: z
+        .string()
+        .url()
+        .max(2048)
+        .refine(isSafeWebPushEndpoint, 'Push endpoint must be a public HTTPS service URL.'),
       keys: z.object({
         p256dh: z.string().min(10).max(512),
         auth: z.string().min(8).max(256),
@@ -2297,7 +2490,7 @@ const PushUnsubscribeSchema = z
 
 const PushSyncScheduleSchema = z
   .object({
-    patientId: z.string().trim().min(1).max(128),
+    patientId: z.string().trim().regex(SAFE_WORKSPACE_ID_REGEX),
     medicineReminders: z
       .array(
         z.object({
@@ -2332,7 +2525,7 @@ const PushSyncScheduleSchema = z
 
 const PushTestSchema = z
   .object({
-    patientId: z.string().trim().min(1).max(128),
+    patientId: z.string().trim().regex(SAFE_WORKSPACE_ID_REGEX),
     title: z.string().trim().min(1).max(160),
     sourceLine: z.string().max(320).optional().default(''),
     immediate: z.boolean().optional().default(false),
@@ -2341,7 +2534,7 @@ const PushTestSchema = z
 
 const PushChatNotifySchema = z
   .object({
-    patientId: z.string().trim().min(1).max(128),
+    patientId: z.string().trim().regex(SAFE_WORKSPACE_ID_REGEX),
     authorName: z.string().trim().min(1).max(100),
     category: z.string().trim().min(1).max(40),
     text: z.string().trim().min(1).max(300),
@@ -2360,14 +2553,25 @@ app.post(
   '/api/push/subscribe',
   requireAuth('Please sign in to enable closed-tab push notifications.'),
   pushLimiter,
-  (req: Request, res: Response) => {
+  async (req: Request, res: Response) => {
     const parsed = PushSubscribeSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: 'Invalid push subscription payload.' });
       return;
     }
-    const authUser = (req as AuthenticatedRequest).authUser!;
+    const authReq = req as AuthenticatedRequest;
+    const authUser = authReq.authUser!;
     const { patientId, subscription } = parsed.data;
+
+    const allowed = await verifyPatientWorkspaceAccess(
+      patientId,
+      authUser.uid,
+      authReq.authToken || ''
+    );
+    if (!allowed) {
+      res.status(403).json({ error: 'You do not have permission to access this patient workspace.' });
+      return;
+    }
 
     pushStore.subscriptions = pushStore.subscriptions.filter(
       (s) => s.endpoint !== subscription.endpoint
@@ -2410,13 +2614,26 @@ app.post(
   '/api/push/sync-schedule',
   requireAuth('Please sign in to sync reminder schedule for closed-tab alerts.'),
   pushLimiter,
-  (req: Request, res: Response) => {
+  async (req: Request, res: Response) => {
     const parsed = PushSyncScheduleSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: 'Invalid reminder schedule sync payload.' });
       return;
     }
+    const authReq = req as AuthenticatedRequest;
+    const authUser = authReq.authUser!;
     const data = parsed.data;
+
+    const allowed = await verifyPatientWorkspaceAccess(
+      data.patientId,
+      authUser.uid,
+      authReq.authToken || ''
+    );
+    if (!allowed) {
+      res.status(403).json({ error: 'You do not have permission to update this patient reminder schedule.' });
+      return;
+    }
+
     pushStore.schedules[data.patientId] = {
       patientId: data.patientId,
       medicineReminders: data.medicineReminders,
@@ -2443,8 +2660,19 @@ app.post(
       res.status(400).json({ error: 'Invalid test notification request.' });
       return;
     }
-    const authUser = (req as AuthenticatedRequest).authUser!;
+    const authReq = req as AuthenticatedRequest;
+    const authUser = authReq.authUser!;
     const { patientId, title, sourceLine, immediate } = parsed.data;
+
+    const allowed = await verifyPatientWorkspaceAccess(
+      patientId,
+      authUser.uid,
+      authReq.authToken || ''
+    );
+    if (!allowed) {
+      res.status(403).json({ error: 'You do not have permission to test notifications for this workspace.' });
+      return;
+    }
 
     const targets = pushStore.subscriptions.filter((s) => s.uid === authUser.uid);
     if (targets.length === 0) {
@@ -2516,8 +2744,19 @@ app.post(
       res.status(400).json({ error: 'Invalid chat notification payload.' });
       return;
     }
-    const authUser = (req as AuthenticatedRequest).authUser!;
+    const authReq = req as AuthenticatedRequest;
+    const authUser = authReq.authUser!;
     const { patientId, authorName, category, text, isHandover } = parsed.data;
+
+    const allowed = await verifyPatientWorkspaceAccess(
+      patientId,
+      authUser.uid,
+      authReq.authToken || ''
+    );
+    if (!allowed) {
+      res.status(403).json({ error: 'You do not have permission to send notifications to this patient workspace.' });
+      return;
+    }
 
     // Notify other linked family devices in the same workspace
     const targets = pushStore.subscriptions.filter(
@@ -2544,21 +2783,23 @@ app.post(
   }
 );
 
-app.post('/api/push/dispatch-due', async (req: Request, res: Response) => {
+app.post('/api/push/dispatch-due', pushLimiter, async (req: Request, res: Response) => {
   const configuredSecret = process.env.REMINDER_CRON_SECRET?.trim();
-  if (configuredSecret) {
-    const headerSecret =
-      (typeof req.headers['x-cron-secret'] === 'string' && req.headers['x-cron-secret'].trim()) ||
-      (typeof req.headers.authorization === 'string' &&
-      req.headers.authorization.startsWith('Bearer ')
-        ? req.headers.authorization.slice('Bearer '.length).trim()
-        : '');
-    const actualBuf = Buffer.from(headerSecret, 'utf8');
-    const expectedBuf = Buffer.from(configuredSecret, 'utf8');
-    if (actualBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(actualBuf, expectedBuf)) {
-      res.status(401).json({ error: 'Invalid cron authorization secret.' });
-      return;
-    }
+  if (!configuredSecret) {
+    res.status(503).json({ error: 'External reminder cron trigger is not configured.' });
+    return;
+  }
+  const headerSecret =
+    (typeof req.headers['x-cron-secret'] === 'string' && req.headers['x-cron-secret'].trim()) ||
+    (typeof req.headers.authorization === 'string' &&
+    req.headers.authorization.startsWith('Bearer ')
+      ? req.headers.authorization.slice('Bearer '.length).trim()
+      : '');
+  const actualBuf = Buffer.from(headerSecret, 'utf8');
+  const expectedBuf = Buffer.from(configuredSecret, 'utf8');
+  if (actualBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(actualBuf, expectedBuf)) {
+    res.status(401).json({ error: 'Invalid cron authorization secret.' });
+    return;
   }
   const summary = await dispatchDueServerPushes();
   res.json({ ok: true, timezone: 'Asia/Kolkata', ...summary });

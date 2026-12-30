@@ -40,15 +40,15 @@ export function GharCareLogo({
     <span className="inline-flex items-center gap-2.5 min-w-0">
       <span
         aria-hidden="true"
-        className={`inline-flex shrink-0 items-center justify-center shadow-[0_2px_10px_rgba(22,82,168,0.22)] ${iconBoxClass} ${
+        className={`inline-flex shrink-0 items-center justify-center shadow-[0_2px_10px_rgba(13,110,110,0.2)] ${iconBoxClass} ${
           nightMode
-            ? 'bg-[#132F47] text-[#F1F8FA] ring-1 ring-[#234B6B]'
+            ? 'bg-[#103239] text-[#F1F8FA] ring-1 ring-[#1D585E]'
             : darkSurface
-            ? 'bg-[#1B3252] text-[#FFFFFF] ring-1 ring-[#2A4870]'
-            : 'bg-[#1652A8] text-[#FFFFFF]'
+            ? 'bg-[#0D6E6E] text-[#FFFFFF] ring-1 ring-[#2DD4BF]/30'
+            : 'bg-[#0D6E6E] text-[#FFFFFF]'
         }`}
       >
-        {/* Clean flat geometric House + Sky Blue Care Cross mark */}
+        {/* Geometric Home + Clinical Care Cross mark */}
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -71,7 +71,7 @@ export function GharCareLogo({
           />
           <path
             d="M12 11.75V17.25M9.25 14.5H14.75"
-            stroke={nightMode ? '#2DD4BF' : '#60A5FA'}
+            stroke={onDark ? '#5EEAD4' : '#A7F3D0'}
             strokeWidth="2.3"
             strokeLinecap="round"
           />
@@ -81,18 +81,14 @@ export function GharCareLogo({
       {showWordmark && (
         <span className="min-w-0 flex flex-col leading-tight">
           <span
-            className={`font-display font-semibold tracking-tight whitespace-nowrap ${wordmarkClass} ${
-              onDark ? 'text-[#F8FAFC]' : 'text-[#0F172A]'
+            className={`font-display font-bold tracking-tight whitespace-nowrap ${wordmarkClass} ${
+              onDark ? 'text-[#F2F8F9]' : 'text-[#0F2537]'
             }`}
           >
             Ghar
             <span
               className={
-                nightMode
-                  ? 'text-[#2DD4BF]'
-                  : darkSurface
-                  ? 'text-[#60A5FA]'
-                  : 'text-[#1652A8]'
+                onDark ? 'text-[#5EEAD4]' : 'text-[#0D6E6E]'
               }
             >
               Care
@@ -101,7 +97,7 @@ export function GharCareLogo({
           {subtitle && (
             <span
               className={`text-xs font-medium truncate ${
-                onDark ? 'text-[#94A3B8]' : 'text-[#64748B]'
+                onDark ? 'text-[#8BA3B5]' : 'text-[#5B7083]'
               }`}
             >
               {subtitle}

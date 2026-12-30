@@ -31,23 +31,23 @@ export function ReminderAlertBanner({
         return (
           <div
             key={item.alertKey}
-            className={`rounded-2xl border p-4 sm:p-5 shadow-[0_8px_24px_-14px_rgba(17,42,38,0.18)] ${
+            className={`rounded-2xl border p-4 sm:p-5 shadow-[0_6px_20px_-14px_rgba(15,37,55,0.16)] ${
               isPre
-                ? 'border-[#BFDBFE] bg-[#EAF2FC]'
-                : 'border-[#FDE68A] bg-[#FEF7E6]'
+                ? 'border-[#B7E1DC] bg-[#E6F5F3]'
+                : 'border-[#F9C9C4] bg-[#FFF2F0]'
             }`}
           >
             <div className="space-y-4">
               <div className="flex min-w-0 items-start gap-3">
                 {isPre ? (
                   <Clock
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#1652A8]"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#0D6E6E]"
                     strokeWidth={2}
                     aria-hidden="true"
                   />
                 ) : (
                   <BellRing
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#B45309]"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#D14338]"
                     strokeWidth={2}
                     aria-hidden="true"
                   />
@@ -55,19 +55,19 @@ export function ReminderAlertBanner({
                 <div className="min-w-0 space-y-1">
                   <p
                     className={`text-xs font-semibold ${
-                      isPre ? 'text-[#1652A8]' : 'text-[#B45309]'
+                      isPre ? 'text-[#0D6E6E]' : 'text-[#D14338]'
                     }`}
                   >
                     {badgeLabel}
                   </p>
-                  <h2 className="font-display text-base font-semibold text-[#0F172A] break-words">
+                  <h2 className="font-display text-base font-semibold text-[#0F2537] break-words">
                     {item.title}
                   </h2>
-                  <p className="text-sm text-[#334155] break-words">
+                  <p className="text-sm text-[#344B5E] break-words">
                     {item.subtitle}
                   </p>
                   {item.sourceLine && (
-                    <p className="text-xs text-[#64748B] break-words">
+                    <p className="text-xs text-[#5B7083] break-words">
                       Confirmed instruction: &ldquo;{item.sourceLine}&rdquo;
                     </p>
                   )}
@@ -87,7 +87,7 @@ export function ReminderAlertBanner({
                   <button
                     type="button"
                     onClick={() => onAction(item, 'snoozed')}
-                    className="inline-flex min-h-[44px] flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-xl border border-[#BFDBFE] bg-[#FFFFFF] px-3.5 text-sm font-semibold text-[#1652A8] transition-colors hover:bg-[#F5F7FB] whitespace-nowrap cursor-pointer"
+                    className="inline-flex min-h-[44px] flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-xl border border-[#B7E1DC] bg-[#FFFFFF] px-3.5 text-sm font-semibold text-[#0D6E6E] transition-colors hover:bg-[#F4FAF8] whitespace-nowrap cursor-pointer"
                   >
                     <AlarmClock className="h-4 w-4" aria-hidden="true" />
                     Snooze
@@ -95,7 +95,7 @@ export function ReminderAlertBanner({
                   <button
                     type="button"
                     onClick={() => onAction(item, 'skipped')}
-                    className="inline-flex min-h-[44px] flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-sm font-semibold text-[#334155] transition-colors hover:border-[#0F172A] hover:text-[#0F172A] whitespace-nowrap cursor-pointer"
+                    className="inline-flex min-h-[44px] flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-xl border border-[#C2D9D3] bg-[#FFFFFF] px-3.5 text-sm font-semibold text-[#344B5E] transition-colors hover:border-[#0F2537] hover:text-[#0F2537] whitespace-nowrap cursor-pointer"
                   >
                     <SkipForward className="h-4 w-4" aria-hidden="true" />
                     Skipped

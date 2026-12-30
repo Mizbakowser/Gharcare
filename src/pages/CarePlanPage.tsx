@@ -398,7 +398,7 @@ export function CarePlanPage({
           onClick={() => onToggleTask(item.key)}
           aria-pressed={checked}
           className={`group relative overflow-hidden flex min-h-[64px] w-full items-start gap-3.5 px-5 py-3.5 text-left transition-all duration-300 ease-out active:scale-[0.992] cursor-pointer ${
-            checked ? 'bg-[#EAF2FC]/75' : 'hover:bg-[#F5F7FB]'
+            checked ? 'bg-[#E6F5F3]/75' : 'hover:bg-[#F4FAF8]'
           }`}
         >
           {justChecked && (
@@ -418,8 +418,8 @@ export function CarePlanPage({
               lang={display.titleLang}
               className={`text-[0.98rem] font-semibold leading-snug transition-colors duration-300 ${
                 checked
-                  ? 'text-[#1652A8] line-through decoration-[#1652A8]/55'
-                  : 'text-[#0F172A]'
+                  ? 'text-[#0D6E6E] line-through decoration-[#0D6E6E]/55'
+                  : 'text-[#0F2537]'
               }`}
             >
               {display.title}
@@ -427,17 +427,17 @@ export function CarePlanPage({
             <p
               lang={display.detailLang}
               className={`mt-0.5 text-sm leading-snug transition-opacity duration-300 ${
-                checked ? 'text-[#334155]/80' : 'text-[#334155]'
+                checked ? 'text-[#344B5E]/80' : 'text-[#344B5E]'
               }`}
             >
               {display.detail}
             </p>
-            <p className="mt-1 text-xs font-medium text-[#64748B]">
+            <p className="mt-1 text-xs font-medium text-[#5B7083]">
               {slotLabels[item.slot]}
               {kindLabel ? ` · ${kindLabel}` : ''}
               {checked ? (
                 <span
-                  className={`font-semibold text-[#1652A8] ${
+                  className={`font-semibold text-[#0D6E6E] ${
                     justChecked ? 'inline-block dose-badge-enter' : ''
                   }`}
                 >
@@ -448,8 +448,8 @@ export function CarePlanPage({
               )}
             </p>
             {item.sourceLine && item.kind !== 'restriction' && (
-              <p lang="en" className="mt-1 text-xs text-[#64748B]">
-                <strong className="font-semibold text-[#0F172A]">
+              <p lang="en" className="mt-1 text-xs text-[#5B7083]">
+                <strong className="font-semibold text-[#0F2537]">
                   {copy.sourceLineLabel}:
                 </strong>{' '}
                 &ldquo;{item.sourceLine}&rdquo;
@@ -464,16 +464,16 @@ export function CarePlanPage({
   return (
     <div lang={language} className="space-y-8">
       {/* 1. Clean Structured Page Header */}
-      <header className="border-b border-[#E2E8F0] pb-6 space-y-4">
+      <header className="border-b border-[#DCEAE6] pb-6 space-y-4">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="min-w-0 max-w-2xl">
-            <p className="text-xs font-medium text-[#64748B]">
+            <p className="text-xs font-medium text-[#5B7083]">
               {summary.dischargeDate} · {summary.hospitalName}
             </p>
-            <h1 className="mt-1.5 font-display text-balance text-[clamp(1.6rem,4vw,2.15rem)] font-semibold leading-tight tracking-tight text-[#0F172A] break-words">
+            <h1 className="mt-1.5 font-display text-balance text-[clamp(1.6rem,4vw,2.15rem)] font-semibold leading-tight tracking-tight text-[#0F2537] break-words">
               {copy.carePlanTitle}: <span lang="en">{summary.patientName}</span>
             </h1>
-            <p lang="en" className="mt-1.5 text-sm sm:text-base text-[#334155] break-words">
+            <p lang="en" className="mt-1.5 text-sm sm:text-base text-[#344B5E] break-words">
               {summary.reasonForStay}
             </p>
           </div>
@@ -492,16 +492,16 @@ export function CarePlanPage({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#0F172A] whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#0F2537] transition-colors hover:border-[#0F2537] whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Printer className="h-4 w-4 text-[#1652A8]" strokeWidth={1.9} aria-hidden="true" />
+              <Printer className="h-4 w-4 text-[#0D6E6E]" strokeWidth={1.9} aria-hidden="true" />
               {copy.printBtn}
             </button>
             {onOpenReportProblem && (
               <button
                 type="button"
                 onClick={onOpenReportProblem}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0F172A] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1652A8] whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0F2537] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#0D6E6E] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Flag className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
                 {copy.reportProblemBtn}
@@ -511,14 +511,14 @@ export function CarePlanPage({
         </div>
 
         {/* Exact-values safety note for Care Plan translation */}
-        <p className="no-print text-xs font-medium text-[#64748B]">
+        <p className="no-print text-xs font-medium text-[#5B7083]">
           {language === 'en' ? copy.exactValuesNote : copy.translatedNotice}
         </p>
 
         {language !== 'en' && translating && (
           <p
             role="status"
-            className="no-print flex items-center gap-2 rounded-lg bg-[#EAF2FC] px-3.5 py-2 text-sm font-semibold text-[#1652A8]"
+            className="no-print flex items-center gap-2 rounded-lg bg-[#E6F5F3] px-3.5 py-2 text-sm font-semibold text-[#0D6E6E]"
           >
             <Loader2 className="h-4 w-4 animate-spin shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>{copy.translatingInstructions}</span>
@@ -543,7 +543,7 @@ export function CarePlanPage({
       <div
         role="tablist"
         aria-label="Care plan sections"
-        className="no-print flex gap-1 overflow-x-auto border-b border-[#E2E8F0]"
+        className="no-print flex gap-1 overflow-x-auto border-b border-[#DCEAE6]"
       >
         {sectionTabs.map((tab) => {
           const active = activeTab === tab.id;
@@ -556,8 +556,8 @@ export function CarePlanPage({
               onClick={() => setActiveTab(tab.id)}
               className={`min-h-[44px] shrink-0 border-b-2 px-4 text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 active
-                  ? 'border-[#1652A8] text-[#0F172A]'
-                  : 'border-transparent text-[#64748B] hover:border-[#CBD5E1] hover:text-[#0F172A]'
+                  ? 'border-[#0D6E6E] text-[#0F2537]'
+                  : 'border-transparent text-[#5B7083] hover:border-[#C2D9D3] hover:text-[#0F2537]'
               }`}
             >
               {tab.label}
@@ -569,23 +569,23 @@ export function CarePlanPage({
       {/* TAB 1: SCHEDULE (Overview + 7-Day Checklist + Next Practice Step) */}
       <div className={activeTab === 'schedule' ? 'space-y-6' : 'hidden print-show space-y-6'}>
         {/* Plain-Language Overview */}
-        <section className="print-break-inside-avoid print-border rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6">
-          <h2 className="font-display text-lg font-semibold text-[#0F172A]">
+        <section className="print-break-inside-avoid print-border rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 sm:p-6">
+          <h2 className="font-display text-lg font-semibold text-[#0F2537]">
             {copy.overviewHeading}
           </h2>
           <p
             lang={activeTranslation ? language : 'en'}
-            className="mt-2.5 max-w-3xl text-base leading-relaxed text-[#334155]"
+            className="mt-2.5 max-w-3xl text-base leading-relaxed text-[#344B5E]"
           >
             {activeTranslation?.plainOverview || summary.plainOverview}
           </p>
 
           {(summary.fileName || summary.imagePreviewDataUrl) && (
-            <div className="mt-4 border-t border-[#EDF2F8] pt-3.5">
+            <div className="mt-4 border-t border-[#EBF5F2] pt-3.5">
               {summary.fileName && (
-                <p className="font-mono text-xs text-[#64748B]">
+                <p className="font-mono text-xs text-[#5B7083]">
                   {copy.attachedFile}:{' '}
-                  <span lang="en" className="font-semibold text-[#0F172A]">
+                  <span lang="en" className="font-semibold text-[#0F2537]">
                     {summary.fileName}
                   </span>
                   {summary.fileSizeBytes
@@ -601,7 +601,7 @@ export function CarePlanPage({
                 <img
                   src={summary.imagePreviewDataUrl}
                   alt={`Uploaded discharge summary: ${summary.fileName || 'image'}`}
-                  className="mt-3 max-h-64 rounded-lg border border-[#E2E8F0] bg-[#F5F7FB] object-contain"
+                  className="mt-3 max-h-64 rounded-lg border border-[#DCEAE6] bg-[#F4FAF8] object-contain"
                 />
               )}
             </div>
@@ -610,7 +610,7 @@ export function CarePlanPage({
 
         {/* Subtle Low-Supply Refill Cue when any medicine is running low */}
         {lowSupplyCount > 0 && (
-          <div className="no-print flex flex-col gap-3 rounded-xl border border-[#F3D8A8] bg-[#FEF7E8] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="no-print flex flex-col gap-3 rounded-xl border border-[#F3D8A8] bg-[#FEF8EC] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-2.5 text-sm text-[#78350F]">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309]" aria-hidden="true" />
               <p>
@@ -623,7 +623,7 @@ export function CarePlanPage({
             <button
               type="button"
               onClick={() => setActiveTab('medicines')}
-              className="inline-flex min-h-[38px] self-start sm:self-auto items-center gap-1.5 rounded-lg bg-[#1652A8] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#103F85] whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex min-h-[38px] self-start sm:self-auto items-center gap-1.5 rounded-lg bg-[#0D6E6E] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#095555] whitespace-nowrap shrink-0 cursor-pointer"
             >
               Open Refill Tracker
               <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -637,17 +637,17 @@ export function CarePlanPage({
             <div>
               <h2
                 id="day-by-day-heading"
-                className="font-display text-lg sm:text-xl font-semibold text-[#0F172A]"
+                className="font-display text-lg sm:text-xl font-semibold text-[#0F2537]"
               >
                 {copy.dayByDayHeading}
               </h2>
-              <p className="mt-0.5 text-sm text-[#334155]">{copy.dayByDaySub}</p>
+              <p className="mt-0.5 text-sm text-[#344B5E]">{copy.dayByDaySub}</p>
             </div>
 
             <div
               role="group"
               aria-label="Care plan view mode"
-              className="no-print grid w-full grid-cols-2 rounded-lg border border-[#E2E8F0] bg-[#EDF2F8] p-1 sm:inline-flex sm:w-auto"
+              className="no-print grid w-full grid-cols-2 rounded-lg border border-[#DCEAE6] bg-[#EBF5F2] p-1 sm:inline-flex sm:w-auto"
             >
               <button
                 type="button"
@@ -655,8 +655,8 @@ export function CarePlanPage({
                 aria-pressed={viewMode === 'single'}
                 className={`min-h-[38px] rounded-md px-3 text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   viewMode === 'single'
-                    ? 'bg-[#FFFFFF] text-[#0F172A] shadow-xs'
-                    : 'text-[#334155] hover:text-[#0F172A]'
+                    ? 'bg-[#FFFFFF] text-[#0F2537] shadow-xs'
+                    : 'text-[#344B5E] hover:text-[#0F2537]'
                 }`}
               >
                 {copy.showSingleDay}
@@ -667,8 +667,8 @@ export function CarePlanPage({
                 aria-pressed={viewMode === 'all'}
                 className={`min-h-[38px] rounded-md px-3 text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   viewMode === 'all'
-                    ? 'bg-[#FFFFFF] text-[#0F172A] shadow-xs'
-                    : 'text-[#334155] hover:text-[#0F172A]'
+                    ? 'bg-[#FFFFFF] text-[#0F2537] shadow-xs'
+                    : 'text-[#344B5E] hover:text-[#0F2537]'
                 }`}
               >
                 {copy.showAllDays}
@@ -695,17 +695,17 @@ export function CarePlanPage({
                     onClick={() => setSelectedDay(day.dayNumber)}
                     className={`flex min-h-[64px] min-w-[100px] shrink-0 flex-col items-start justify-between rounded-lg border px-3 py-2 text-left transition-colors cursor-pointer ${
                       active
-                        ? 'border-[#1652A8] bg-[#EAF2FC] text-[#0F172A]'
-                        : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A] hover:border-[#94A3B8]'
+                        ? 'border-[#0D6E6E] bg-[#E6F5F3] text-[#0F2537]'
+                        : 'border-[#DCEAE6] bg-[#FFFFFF] text-[#0F2537] hover:border-[#94A3B8]'
                     }`}
                   >
                     <span className="text-sm font-bold whitespace-nowrap">
                       {copy.dayLabel(day.dayNumber)}
                     </span>
-                    <span lang="en" className="text-xs text-[#64748B] whitespace-nowrap">
+                    <span lang="en" className="text-xs text-[#5B7083] whitespace-nowrap">
                       {day.dateLabel}
                     </span>
-                    <span className="mt-0.5 font-mono text-xs font-semibold tabular-nums text-[#1652A8] whitespace-nowrap">
+                    <span className="mt-0.5 font-mono text-xs font-semibold tabular-nums text-[#0D6E6E] whitespace-nowrap">
                       {done}/{total}
                     </span>
                   </button>
@@ -715,17 +715,17 @@ export function CarePlanPage({
           )}
 
           {viewMode === 'single' && activeDay ? (
-            <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FFFFFF]">
-              <div className="border-b border-[#E2E8F0] bg-[#F5F7FB] p-4 sm:p-5">
+            <div className="overflow-hidden rounded-xl border border-[#DCEAE6] bg-[#FFFFFF]">
+              <div className="border-b border-[#DCEAE6] bg-[#F4FAF8] p-4 sm:p-5">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <h3 className="font-display text-base font-semibold text-[#0F172A]">
+                    <h3 className="font-display text-base font-semibold text-[#0F2537]">
                       {copy.dayLabel(activeDay.dayNumber)} ·{' '}
-                      <span lang="en" className="font-semibold text-[#334155]">
+                      <span lang="en" className="font-semibold text-[#344B5E]">
                         {activeDay.dateLabel}
                       </span>
                     </h3>
-                    <p className="mt-0.5 font-mono text-xs text-[#334155] tabular-nums">
+                    <p className="mt-0.5 font-mono text-xs text-[#344B5E] tabular-nums">
                       {copy.checkedOf(activeDayCompleted, activeDayTotal, activeDayPct)}
                     </p>
                   </div>
@@ -736,7 +736,7 @@ export function CarePlanPage({
                       onClick={() =>
                         onResetDayTasks(activeDay.items.map((item) => item.key))
                       }
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#334155] hover:border-[#0F172A] hover:text-[#0F172A] whitespace-nowrap cursor-pointer"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#344B5E] hover:border-[#0F2537] hover:text-[#0F2537] whitespace-nowrap cursor-pointer"
                     >
                       <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                       {copy.resetDayChecks}
@@ -744,7 +744,7 @@ export function CarePlanPage({
                     <button
                       type="button"
                       onClick={onResetTasks}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#64748B] hover:border-[#0F172A] hover:text-[#0F172A] whitespace-nowrap cursor-pointer"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#DCEAE6] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#5B7083] hover:border-[#0F2537] hover:text-[#0F2537] whitespace-nowrap cursor-pointer"
                     >
                       {copy.resetAllChecks}
                     </button>
@@ -752,7 +752,7 @@ export function CarePlanPage({
                 </div>
 
                 <div
-                  className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]"
+                  className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-[#DCEAE6]"
                   role="progressbar"
                   aria-valuenow={activeDayPct}
                   aria-valuemin={0}
@@ -760,7 +760,7 @@ export function CarePlanPage({
                   aria-label={copy.dayLabel(activeDay.dayNumber)}
                 >
                   <div
-                    className="h-full rounded-full bg-[#1652A8] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    className="h-full rounded-full bg-[#0D6E6E] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     style={{ width: `${activeDayPct}%` }}
                   />
                 </div>
@@ -780,8 +780,8 @@ export function CarePlanPage({
                         aria-pressed={active}
                         className={`min-h-[36px] rounded-md px-3 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           active
-                            ? 'bg-[#0F172A] text-white'
-                            : 'border border-[#E2E8F0] bg-[#FFFFFF] text-[#334155] hover:border-[#0F172A]'
+                            ? 'bg-[#0F2537] text-white'
+                            : 'border border-[#DCEAE6] bg-[#FFFFFF] text-[#344B5E] hover:border-[#0F2537]'
                         }`}
                       >
                         {tab.label}
@@ -791,9 +791,9 @@ export function CarePlanPage({
                 </div>
               </div>
 
-              <ul className="divide-y divide-[#EDF2F8]">
+              <ul className="divide-y divide-[#EBF5F2]">
                 {visibleDayItems.length === 0 ? (
-                  <li className="p-5 text-sm text-[#64748B]">
+                  <li className="p-5 text-sm text-[#5B7083]">
                     {copy.noItemsForDay}
                   </li>
                 ) : (
@@ -803,23 +803,23 @@ export function CarePlanPage({
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-4 sm:p-5">
+              <div className="rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-4 sm:p-5">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="font-mono text-sm font-semibold text-[#0F172A] tabular-nums">
+                  <p className="font-mono text-sm font-semibold text-[#0F2537] tabular-nums">
                     {copy.showAllDays}:{' '}
                     {copy.checkedOf(allDaysCompleted, allDaysTotal, allDaysPct)}
                   </p>
                   <button
                     type="button"
                     onClick={onResetTasks}
-                    className="no-print inline-flex min-h-[38px] self-start sm:self-auto items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#334155] hover:border-[#0F172A] hover:text-[#0F172A] whitespace-nowrap cursor-pointer"
+                    className="no-print inline-flex min-h-[38px] self-start sm:self-auto items-center gap-1.5 rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#344B5E] hover:border-[#0F2537] hover:text-[#0F2537] whitespace-nowrap cursor-pointer"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     {copy.resetAllChecks}
                   </button>
                 </div>
                 <div
-                  className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]"
+                  className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#DCEAE6]"
                   role="progressbar"
                   aria-valuenow={allDaysPct}
                   aria-valuemin={0}
@@ -827,7 +827,7 @@ export function CarePlanPage({
                   aria-label={copy.showAllDays}
                 >
                   <div
-                    className="h-full rounded-full bg-[#1652A8] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    className="h-full rounded-full bg-[#0D6E6E] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     style={{ width: `${allDaysPct}%` }}
                   />
                 </div>
@@ -841,17 +841,17 @@ export function CarePlanPage({
                 return (
                   <div
                     key={day.dayNumber}
-                    className="print-break-inside-avoid overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FFFFFF]"
+                    className="print-break-inside-avoid overflow-hidden rounded-xl border border-[#DCEAE6] bg-[#FFFFFF]"
                   >
-                    <div className="flex flex-col gap-2 border-b border-[#E2E8F0] bg-[#F5F7FB] px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-col gap-2 border-b border-[#DCEAE6] bg-[#F4FAF8] px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
                       <div>
-                        <h3 className="font-display text-base font-semibold text-[#0F172A]">
+                        <h3 className="font-display text-base font-semibold text-[#0F2537]">
                           {copy.dayLabel(day.dayNumber)} ·{' '}
-                          <span lang="en" className="font-semibold text-[#334155]">
+                          <span lang="en" className="font-semibold text-[#344B5E]">
                             {day.dateLabel}
                           </span>
                         </h3>
-                        <p className="font-mono text-xs text-[#64748B] tabular-nums">
+                        <p className="font-mono text-xs text-[#5B7083] tabular-nums">
                           {copy.checkedOf(done, total, pct)}
                         </p>
                       </div>
@@ -860,15 +860,15 @@ export function CarePlanPage({
                         onClick={() =>
                           onResetDayTasks(day.items.map((item) => item.key))
                         }
-                        className="no-print inline-flex min-h-[36px] self-start sm:self-auto items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#334155] hover:border-[#0F172A] whitespace-nowrap cursor-pointer"
+                        className="no-print inline-flex min-h-[36px] self-start sm:self-auto items-center gap-1.5 rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#344B5E] hover:border-[#0F2537] whitespace-nowrap cursor-pointer"
                       >
                         <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                         {copy.resetDayChecks}
                       </button>
                     </div>
-                    <ul className="divide-y divide-[#EDF2F8]">
+                    <ul className="divide-y divide-[#EBF5F2]">
                       {day.items.length === 0 ? (
-                        <li className="p-5 text-sm text-[#64748B]">
+                        <li className="p-5 text-sm text-[#5B7083]">
                           {copy.noItemsForDay}
                         </li>
                       ) : (
@@ -883,12 +883,12 @@ export function CarePlanPage({
         </section>
 
         {/* Clean Practice & Food Guide Next-Step Bar */}
-        <div className="no-print flex flex-col gap-4 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="no-print flex flex-col gap-4 rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="font-display text-base font-semibold text-[#0F172A]">
+            <h3 className="font-display text-base font-semibold text-[#0F2537]">
               Practice night-time steps or review your confirmed Food Guide
             </h3>
-            <p className="mt-0.5 text-sm text-[#334155]">
+            <p className="mt-0.5 text-sm text-[#344B5E]">
               Run the 2 AM Drill one situation at a time, or check confirmed eat and avoid instructions.
             </p>
           </div>
@@ -896,7 +896,7 @@ export function CarePlanPage({
             <button
               type="button"
               onClick={() => onNavigate('drill')}
-              className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#0F172A] px-4 text-sm font-semibold text-white hover:bg-[#1E293B] whitespace-nowrap transition-colors cursor-pointer"
+              className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#0F2537] px-4 text-sm font-semibold text-white hover:bg-[#1E293B] whitespace-nowrap transition-colors cursor-pointer"
             >
               <Moon className="h-4 w-4 shrink-0 text-[#2DD4BF]" strokeWidth={2} aria-hidden="true" />
               {copy.startDrillBtn}
@@ -904,7 +904,7 @@ export function CarePlanPage({
             <button
               type="button"
               onClick={() => onNavigate('food-guide')}
-              className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#1652A8] px-5 text-sm font-semibold text-white hover:bg-[#103F85] whitespace-nowrap transition-colors cursor-pointer"
+              className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#0D6E6E] px-5 text-sm font-semibold text-white hover:bg-[#095555] whitespace-nowrap transition-colors cursor-pointer"
             >
               Food Guide
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -934,24 +934,24 @@ export function CarePlanPage({
         <section aria-labelledby="meds-heading" className="print-break-inside-avoid space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 id="meds-heading" className="font-display text-lg sm:text-xl font-semibold text-[#0F172A]">
+              <h2 id="meds-heading" className="font-display text-lg sm:text-xl font-semibold text-[#0F2537]">
                 {copy.medicinesHeading}
               </h2>
-              <p className="mt-1 text-sm text-[#334155]">{copy.medicinesNote}</p>
+              <p className="mt-1 text-sm text-[#344B5E]">{copy.medicinesNote}</p>
             </div>
             <button
               type="button"
               onClick={() => setActiveTab('timeline')}
-              className="no-print inline-flex min-h-[40px] self-start sm:self-auto items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#0F172A] hover:border-[#1652A8] hover:text-[#1652A8] whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+              className="no-print inline-flex min-h-[40px] self-start sm:self-auto items-center gap-1.5 rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#0F2537] hover:border-[#0D6E6E] hover:text-[#0D6E6E] whitespace-nowrap shrink-0 transition-colors cursor-pointer"
             >
               {copy.timelineHeading}
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0] bg-[#FFFFFF]">
+          <div className="divide-y divide-[#DCEAE6] rounded-xl border border-[#DCEAE6] bg-[#FFFFFF]">
             {summary.medications.length === 0 ? (
-              <p className="p-6 text-sm text-[#64748B]">{copy.noItemsForDay}</p>
+              <p className="p-6 text-sm text-[#5B7083]">{copy.noItemsForDay}</p>
             ) : (
               summary.medications.map((med) => {
                 const trMed = activeTranslation?.medications[med.id];
@@ -961,47 +961,47 @@ export function CarePlanPage({
                     className="grid grid-cols-1 gap-5 p-5 sm:p-6 md:grid-cols-3"
                   >
                     <div className="md:col-span-1 space-y-1">
-                      <h3 lang="en" className="font-display text-base font-semibold text-[#0F172A]">
+                      <h3 lang="en" className="font-display text-base font-semibold text-[#0F2537]">
                         {med.name}
                       </h3>
-                      <p lang="en" className="font-mono text-sm font-medium text-[#1652A8]">
+                      <p lang="en" className="font-mono text-sm font-medium text-[#0D6E6E]">
                         {med.dose}
                       </p>
                       <p
                         lang={trMed?.timingLabel ? language : 'en'}
-                        className="text-sm text-[#334155]"
+                        className="text-sm text-[#344B5E]"
                       >
                         {trMed?.timingLabel || med.timingLabel}
                       </p>
                     </div>
 
-                    <div className="md:col-span-2 space-y-3 md:border-l md:border-[#EDF2F8] md:pl-6">
+                    <div className="md:col-span-2 space-y-3 md:border-l md:border-[#EBF5F2] md:pl-6">
                       <p
                         lang={trMed?.plainPurpose ? language : 'en'}
-                        className="text-sm font-medium text-[#0F172A]"
+                        className="text-sm font-medium text-[#0F2537]"
                       >
                         {trMed?.plainPurpose || med.plainPurpose}
                       </p>
 
                       <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
                         <div>
-                          <dt className="text-xs font-medium text-[#64748B]">
+                          <dt className="text-xs font-medium text-[#5B7083]">
                             {copy.howToTake}
                           </dt>
                           <dd
                             lang={trMed?.howToTake ? language : 'en'}
-                            className="mt-0.5 leading-relaxed text-[#0F172A]"
+                            className="mt-0.5 leading-relaxed text-[#0F2537]"
                           >
                             {trMed?.howToTake || med.howToTake}
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-xs font-medium text-[#64748B]">
+                          <dt className="text-xs font-medium text-[#5B7083]">
                             {copy.durationLabel}
                           </dt>
                           <dd
                             lang={trMed?.duration ? language : 'en'}
-                            className="mt-0.5 leading-relaxed text-[#0F172A]"
+                            className="mt-0.5 leading-relaxed text-[#0F2537]"
                           >
                             {trMed?.duration || med.duration}
                           </dd>
@@ -1009,7 +1009,7 @@ export function CarePlanPage({
                       </dl>
 
                       {med.caution && (
-                        <p className="rounded-lg border border-[#F3D8A8] bg-[#FEF7E8] px-3.5 py-2 text-sm text-[#78350F]">
+                        <p className="rounded-lg border border-[#F3D8A8] bg-[#FEF8EC] px-3.5 py-2 text-sm text-[#78350F]">
                           <strong className="font-bold">{copy.importantNote}:</strong>{' '}
                           <span lang={trMed?.caution ? language : 'en'}>
                             {trMed?.caution || med.caution}
@@ -1018,8 +1018,8 @@ export function CarePlanPage({
                       )}
 
                       {med.sourceLine && (
-                        <p className="text-xs text-[#64748B]">
-                          <strong className="font-semibold text-[#0F172A]">
+                        <p className="text-xs text-[#5B7083]">
+                          <strong className="font-semibold text-[#0F2537]">
                             {copy.sourceLineLabel}:
                           </strong>{' '}
                           <span lang="en">&ldquo;{med.sourceLine}&rdquo;</span>
@@ -1047,31 +1047,31 @@ export function CarePlanPage({
 
         {summary.glossary.length > 0 && (
           <section aria-labelledby="glossary-heading" className="print-break-inside-avoid space-y-3">
-            <h2 id="glossary-heading" className="font-display text-lg font-semibold text-[#0F172A]">
+            <h2 id="glossary-heading" className="font-display text-lg font-semibold text-[#0F2537]">
               {copy.glossaryHeading}
             </h2>
-            <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FFFFFF]">
+            <div className="overflow-hidden rounded-xl border border-[#DCEAE6] bg-[#FFFFFF]">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-[#E2E8F0] bg-[#F5F7FB] text-xs font-medium text-[#64748B]">
+                  <thead className="border-b border-[#DCEAE6] bg-[#F4FAF8] text-xs font-medium text-[#5B7083]">
                     <tr>
                       <th className="px-5 py-3">{copy.termCol}</th>
                       <th className="px-5 py-3">{copy.meaningCol}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#EDF2F8]">
+                  <tbody className="divide-y divide-[#EBF5F2]">
                     {summary.glossary.map((entry, idx) => (
                       <tr key={`${entry.term}-${idx}`}>
                         <td
                           lang="en"
-                          className="px-5 py-3 align-top font-mono text-sm font-semibold text-[#1652A8] whitespace-nowrap"
+                          className="px-5 py-3 align-top font-mono text-sm font-semibold text-[#0D6E6E] whitespace-nowrap"
                         >
                           {entry.term}
                         </td>
-                        <td lang="en" className="px-5 py-3 text-[#0F172A]">
+                        <td lang="en" className="px-5 py-3 text-[#0F2537]">
                           <p>{entry.plainMeaning}</p>
                           {entry.exampleInNote && (
-                            <p className="mt-0.5 text-xs text-[#64748B]">
+                            <p className="mt-0.5 text-xs text-[#5B7083]">
                               {copy.sourceLineLabel}: &ldquo;{entry.exampleInNote}&rdquo;
                             </p>
                           )}
@@ -1091,16 +1091,16 @@ export function CarePlanPage({
         <section aria-labelledby="warning-heading" className="print-break-inside-avoid space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 id="warning-heading" className="font-display text-lg sm:text-xl font-semibold text-[#0F172A]">
+              <h2 id="warning-heading" className="font-display text-lg sm:text-xl font-semibold text-[#0F2537]">
                 {copy.whenToGetHelpHeading}
               </h2>
-              <p className="mt-1 text-sm text-[#334155]">{copy.whenToGetHelpSub}</p>
+              <p className="mt-1 text-sm text-[#344B5E]">{copy.whenToGetHelpSub}</p>
             </div>
             {onOpenReportProblem && (
               <button
                 type="button"
                 onClick={onOpenReportProblem}
-                className="no-print inline-flex min-h-[44px] self-start sm:self-auto items-center justify-center gap-2 rounded-lg bg-[#0F172A] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1652A8] whitespace-nowrap shrink-0 cursor-pointer"
+                className="no-print inline-flex min-h-[44px] self-start sm:self-auto items-center justify-center gap-2 rounded-lg bg-[#0F2537] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#0D6E6E] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Flag className="h-4 w-4" aria-hidden="true" />
                 {copy.reportProblemBtn}
@@ -1109,7 +1109,7 @@ export function CarePlanPage({
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div className="rounded-xl border border-[#F3D8A8] bg-[#FEF7E8] p-5 sm:p-6">
+            <div className="rounded-xl border border-[#F3D8A8] bg-[#FEF8EC] p-5 sm:p-6">
               <div className="flex items-center gap-2 text-[#92400E]">
                 <PhoneCall className="h-5 w-5 shrink-0" aria-hidden="true" />
                 <h3 className="font-display text-base font-semibold">
@@ -1131,7 +1131,7 @@ export function CarePlanPage({
                       >
                         <p
                           lang={trWarn?.symptom ? language : 'en'}
-                          className="font-bold text-[#0F172A]"
+                          className="font-bold text-[#0F2537]"
                         >
                           {trWarn?.symptom || sign.symptom}
                         </p>
@@ -1154,8 +1154,8 @@ export function CarePlanPage({
               </ul>
             </div>
 
-            <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-5 sm:p-6">
-              <div className="flex items-center gap-2 text-[#DC2626]">
+            <div className="rounded-xl border border-[#F9C9C4] bg-[#FFF2F0] p-5 sm:p-6">
+              <div className="flex items-center gap-2 text-[#D14338]">
                 <AlertTriangle className="h-5 w-5 shrink-0" strokeWidth={1.9} aria-hidden="true" />
                 <h3 className="font-display text-base font-semibold">
                   {copy.emergencyHeading}
@@ -1163,7 +1163,7 @@ export function CarePlanPage({
               </div>
               <ul className="mt-3.5 space-y-3 text-sm text-[#7F1D1D]">
                 {emergencySigns.length === 0 ? (
-                  <li className="text-[#B91C1C]">
+                  <li className="text-[#B8352B]">
                     None listed specifically under this group. Call 108 in an emergency.
                   </li>
                 ) : (
@@ -1172,11 +1172,11 @@ export function CarePlanPage({
                     return (
                       <li
                         key={sign.id}
-                        className="border-t border-[#FECACA] pt-3 first:border-t-0 first:pt-0 break-words"
+                        className="border-t border-[#F9C9C4] pt-3 first:border-t-0 first:pt-0 break-words"
                       >
                         <p
                           lang={trWarn?.symptom ? language : 'en'}
-                          className="font-bold text-[#0F172A]"
+                          className="font-bold text-[#0F2537]"
                         >
                           {trWarn?.symptom || sign.symptom}
                         </p>
@@ -1187,7 +1187,7 @@ export function CarePlanPage({
                           {trWarn?.action || sign.action}
                         </p>
                         {sign.sourceLine && (
-                          <p className="mt-1 text-xs text-[#B91C1C]">
+                          <p className="mt-1 text-xs text-[#B8352B]">
                             {copy.sourceLineLabel}:{' '}
                             <span lang="en">&ldquo;{sign.sourceLine}&rdquo;</span>
                           </p>
@@ -1201,8 +1201,8 @@ export function CarePlanPage({
           </div>
 
           {askDoctorSigns.length > 0 && (
-            <div className="rounded-xl border border-[#C7D8FC] bg-[#EAF2FC] p-5 sm:p-6">
-              <h3 className="font-display text-base font-semibold text-[#0F172A]">
+            <div className="rounded-xl border border-[#C7D8FC] bg-[#E6F5F3] p-5 sm:p-6">
+              <h3 className="font-display text-base font-semibold text-[#0F2537]">
                 {copy.unclearWarningHeading}
               </h3>
               <ul className="mt-3 space-y-3 text-sm text-[#0A544F]">
@@ -1215,7 +1215,7 @@ export function CarePlanPage({
                     >
                       <p
                         lang={trWarn?.symptom ? language : 'en'}
-                        className="font-bold text-[#0F172A]"
+                        className="font-bold text-[#0F2537]"
                       >
                         {trWarn?.symptom || sign.symptom}
                       </p>
@@ -1226,7 +1226,7 @@ export function CarePlanPage({
                         {trWarn?.action || sign.action}
                       </p>
                       {sign.sourceLine && (
-                        <p className="mt-1 text-xs text-[#334155]">
+                        <p className="mt-1 text-xs text-[#344B5E]">
                           {copy.sourceLineLabel}:{' '}
                           <span lang="en">&ldquo;{sign.sourceLine}&rdquo;</span>
                         </p>
@@ -1240,28 +1240,28 @@ export function CarePlanPage({
         </section>
 
         {/* Diet, Fluids & Daily Restrictions */}
-        <section className="print-break-inside-avoid rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6">
-          <h2 className="font-display text-lg font-semibold text-[#0F172A]">
+        <section className="print-break-inside-avoid rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 sm:p-6">
+          <h2 className="font-display text-lg font-semibold text-[#0F2537]">
             {copy.restrictionsHeading}
           </h2>
           {summary.restrictions && summary.restrictions.length > 0 ? (
-            <ul className="mt-4 divide-y divide-[#EDF2F8] text-sm text-[#334155]">
+            <ul className="mt-4 divide-y divide-[#EBF5F2] text-sm text-[#344B5E]">
               {summary.restrictions.map((item) => {
                 const trRes = activeTranslation?.restrictions[item.id];
                 return (
                   <li key={item.id} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
                     <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#1652A8]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#0D6E6E]"
                       aria-hidden="true"
                     />
                     <div>
                       <p
                         lang={trRes?.instruction ? language : 'en'}
-                        className="font-semibold text-[#0F172A]"
+                        className="font-semibold text-[#0F2537]"
                       >
                         {trRes?.instruction || item.instruction}
                       </p>
-                      <p className="mt-0.5 text-xs text-[#64748B]">
+                      <p className="mt-0.5 text-xs text-[#5B7083]">
                         {copy.sourceLineLabel}:{' '}
                         <span lang="en">&ldquo;{item.sourceLine}&rdquo;</span>
                       </p>
@@ -1271,11 +1271,11 @@ export function CarePlanPage({
               })}
             </ul>
           ) : (
-            <ul className="mt-4 space-y-2.5 text-sm text-[#334155]">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#344B5E]">
               {summary.dietAndActivity.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
                   <Check
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#1652A8]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#0D6E6E]"
                     aria-hidden="true"
                   />
                   <span lang="en">{item}</span>
@@ -1292,12 +1292,12 @@ export function CarePlanPage({
           aria-labelledby="followup-heading"
           className="grid grid-cols-1 gap-5 lg:grid-cols-2 print-break-inside-avoid"
         >
-          <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6">
+          <div className="rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 sm:p-6">
             <div className="flex items-center gap-2">
-              <Calendar className="h-5 w-5 shrink-0 text-[#1652A8]" strokeWidth={1.9} aria-hidden="true" />
+              <Calendar className="h-5 w-5 shrink-0 text-[#0D6E6E]" strokeWidth={1.9} aria-hidden="true" />
               <h2
                 id="followup-heading"
-                className="font-display text-lg font-semibold text-[#0F172A]"
+                className="font-display text-lg font-semibold text-[#0F2537]"
               >
                 {copy.followUpHeading}
               </h2>
@@ -1305,7 +1305,7 @@ export function CarePlanPage({
 
             <div className="mt-4 space-y-4">
               {summary.followUps.length === 0 ? (
-                <p className="text-sm text-[#64748B]">
+                <p className="text-sm text-[#5B7083]">
                   No follow-up dates were listed in this summary. Ask your doctor when to schedule the next check-up.
                 </p>
               ) : (
@@ -1318,34 +1318,34 @@ export function CarePlanPage({
                   return (
                     <div
                       key={visit.id}
-                      className="border-t border-[#EDF2F8] pt-4 first:border-t-0 first:pt-0"
+                      className="border-t border-[#EBF5F2] pt-4 first:border-t-0 first:pt-0"
                     >
                       <p
                         lang={trFu?.when ? language : 'en'}
-                        className="text-xs font-medium text-[#1652A8]"
+                        className="text-xs font-medium text-[#0D6E6E]"
                       >
                         {trFu?.when || visit.when}
                       </p>
-                      <h3 lang="en" className="mt-1 font-display text-base font-semibold text-[#0F172A]">
+                      <h3 lang="en" className="mt-1 font-display text-base font-semibold text-[#0F2537]">
                         {visit.provider}
                       </h3>
                       <p
                         lang={trFu?.location ? language : 'en'}
-                        className="mt-0.5 text-sm text-[#334155]"
+                        className="mt-0.5 text-sm text-[#344B5E]"
                       >
                         {trFu?.location || visit.location}
                       </p>
                       {visit.sourceLine && (
-                        <p className="mt-1 text-xs text-[#64748B]">
+                        <p className="mt-1 text-xs text-[#5B7083]">
                           {copy.sourceLineLabel}:{' '}
                           <span lang="en">&ldquo;{visit.sourceLine}&rdquo;</span>
                         </p>
                       )}
 
-                      <p className="mt-3 text-xs font-medium text-[#334155]">
+                      <p className="mt-3 text-xs font-medium text-[#344B5E]">
                         {copy.whatToBring}
                       </p>
-                      <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-[#334155]">
+                      <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-[#344B5E]">
                         {bringItems.map((item, i) => (
                           <li key={i} lang={trFu?.whatToBring?.length ? language : 'en'}>
                             {item}
@@ -1359,11 +1359,11 @@ export function CarePlanPage({
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6">
-            <h3 className="font-display text-lg font-semibold text-[#0F172A]">
+          <div className="rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 sm:p-6">
+            <h3 className="font-display text-lg font-semibold text-[#0F2537]">
               {copy.questionsHeading}
             </h3>
-            <p className="mt-1 text-sm text-[#64748B]">{copy.questionsSub}</p>
+            <p className="mt-1 text-sm text-[#5B7083]">{copy.questionsSub}</p>
 
             <form onSubmit={handleQuestionSubmit} className="no-print mt-4 flex flex-col gap-2 sm:flex-row">
               <label htmlFor="new-doc-question" className="sr-only">
@@ -1375,40 +1375,40 @@ export function CarePlanPage({
                 value={newQuestion}
                 onChange={(e) => setNewQuestion(e.target.value)}
                 placeholder={copy.addQuestionPlaceholder}
-                className="min-h-[44px] min-w-0 flex-1 rounded-lg border border-[#CBD5E1] bg-[#F5F7FB] px-3.5 text-sm text-[#0F172A] focus:bg-[#FFFFFF]"
+                className="min-h-[44px] min-w-0 flex-1 rounded-lg border border-[#C2D9D3] bg-[#F4FAF8] px-3.5 text-sm text-[#0F2537] focus:bg-[#FFFFFF]"
               />
               <button
                 type="submit"
-                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1 rounded-lg bg-[#0F172A] px-4 text-sm font-semibold text-white hover:bg-[#1652A8] whitespace-nowrap transition-colors cursor-pointer"
+                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1 rounded-lg bg-[#0F2537] px-4 text-sm font-semibold text-white hover:bg-[#0D6E6E] whitespace-nowrap transition-colors cursor-pointer"
               >
                 <Plus className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
                 {copy.addBtn}
               </button>
             </form>
 
-            <ul className="mt-4 divide-y divide-[#EDF2F8] text-sm">
+            <ul className="mt-4 divide-y divide-[#EBF5F2] text-sm">
               {(summary.followUps[0]?.questionsToAsk ?? []).length === 0 &&
                 doctorQuestions.length === 0 && (
-                  <li className="py-3 text-[#64748B]">
+                  <li className="py-3 text-[#5B7083]">
                     No questions added yet. Write any question you want to ask at the next visit.
                   </li>
                 )}
               {(summary.followUps[0]?.questionsToAsk ?? []).map((q, idx) => (
-                <li key={`preset-${idx}`} lang="en" className="py-2.5 text-[#334155] break-words">
+                <li key={`preset-${idx}`} lang="en" className="py-2.5 text-[#344B5E] break-words">
                   {q}
                 </li>
               ))}
               {doctorQuestions.map((q, idx) => (
                 <li
                   key={`custom-${idx}`}
-                  className="flex items-start justify-between gap-3 py-2.5 font-semibold text-[#0F172A]"
+                  className="flex items-start justify-between gap-3 py-2.5 font-semibold text-[#0F2537]"
                 >
                   <span lang="en" className="min-w-0 break-words">{q}</span>
                   <button
                     type="button"
                     onClick={() => onRemoveDoctorQuestion(idx)}
                     aria-label={`Remove question: ${q}`}
-                    className="no-print flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#FEF2F2] hover:text-[#DC2626] cursor-pointer"
+                    className="no-print flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#5B7083] hover:bg-[#FFF2F0] hover:text-[#D14338] cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
                   </button>

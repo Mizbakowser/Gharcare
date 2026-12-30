@@ -248,6 +248,38 @@ export async function createUserAccount(
   }
 }
 
+export async function updateUserDisplayName(
+  uid: string,
+  role: UserRole,
+  nextName: string
+): Promise<string> {
+  const safeName = nextName.trim().slice(0, 120);
+  if (!safeName) {
+    throw new Error('Please enter a valid display name.');
+  }
+  const path = `users/${uid}`;
+  try {
+    const batch = writeBatch(db);
+    batch.update(doc(db, 'users', uid), {
+      displayName: safeName,
+      updatedAt: serverTimestamp(),
+    });
+    if (role === 'patient') {
+      const patientSnap = await getDoc(doc(db, 'patients', uid));
+      if (patientSnap.exists()) {
+        batch.update(doc(db, 'patients', uid), {
+          displayName: safeName,
+          updatedAt: serverTimestamp(),
+        });
+      }
+    }
+    await batch.commit();
+    return safeName;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
 export interface PatientWorkspaceSnapshot {
   displayName: string;
   textScale: TextScale;
@@ -456,6 +488,7 @@ export async function saveSummaryToFirestore(
     });
     await batch.commit();
 
+    const nowMs = Date.now();
     return {
       ...summary,
       id: summaryId,
@@ -464,9 +497,58 @@ export async function saveSummaryToFirestore(
       fileSizeBytes: payload.fileSizeBytes,
       mimeType: payload.mimeType,
       imagePreviewDataUrl: payload.imagePreviewDataUrl,
+      createdAtMs: summary.createdAtMs ?? nowMs,
+      updatedAtMs: nowMs,
     };
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+export async function fetchPatientSummaries(
+  patientId: string,
+  maxCount = 25
+): Promise<DischargeSummary[]> {
+  const colPath = `patients/${patientId}/summaries`;
+  try {
+    const q = query(
+      collection(db, 'patients', patientId, 'summaries'),
+      orderBy('updatedAt', 'desc'),
+      limit(Math.min(Math.max(1, maxCount), 40))
+    );
+    const snap = await getDocs(q);
+    return snap.docs.map((d) => mapDocToSummary(d.id, d.data()));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, colPath);
+  }
+}
+
+export async function selectActivePatientSummary(
+  patientId: string,
+  summaryId: string
+): Promise<void> {
+  const safeSummaryId = safeId(summaryId, 'sum');
+  const path = `patients/${patientId}`;
+  try {
+    await updateDoc(doc(db, 'patients', patientId), {
+      activeSummaryId: safeSummaryId,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+export async function deletePatientSummary(
+  patientId: string,
+  summaryId: string
+): Promise<void> {
+  const safeSummaryId = safeId(summaryId, 'sum');
+  const path = `patients/${patientId}/summaries/${safeSummaryId}`;
+  try {
+    await deleteDoc(doc(db, 'patients', patientId, 'summaries', safeSummaryId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
   }
 }
 
@@ -571,6 +653,8 @@ function mapDocToSummary(id: string, data: Record<string, unknown>): DischargeSu
       : undefined,
     shiftChecklist: Array.isArray(data.shiftChecklist) ? (data.shiftChecklist as DischargeSummary['shiftChecklist']) : [],
     contacts: [],
+    createdAtMs: data.createdAt instanceof Timestamp ? data.createdAt.toMillis() : undefined,
+    updatedAtMs: data.updatedAt instanceof Timestamp ? data.updatedAt.toMillis() : undefined,
   };
 }
 

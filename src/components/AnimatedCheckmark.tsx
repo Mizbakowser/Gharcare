@@ -121,7 +121,7 @@ export function AnimatedCheckmark({
       className={`relative flex ${boxSizeClass} shrink-0 items-center justify-center ${radiusClass} border-2 transition-all duration-250 ease-out ${
         checked
           ? 'border-[#0D9488] bg-[#0D9488] text-[#FFFFFF] shadow-[0_2px_8px_-2px_rgba(13,148,136,0.45)]'
-          : 'border-[#CBD5E1] bg-[#FFFFFF] group-hover:border-[#0D9488] group-active:scale-95'
+          : 'border-[#C2D9D3] bg-[#FFFFFF] group-hover:border-[#0D9488] group-active:scale-95'
       } ${justChecked ? 'dose-check-pop' : ''} ${className}`}
     >
       {justChecked && (

@@ -340,18 +340,18 @@ export function RemindersPage({
       {pushEnabled ? (
         <div
           role="status"
-          className="flex items-start gap-3 rounded-xl border border-[#BFE3D0] bg-[#EAF2FC] p-4"
+          className="flex items-start gap-3 rounded-xl border border-[#BFE3D0] bg-[#E6F5F3] p-4"
         >
           <BellRing
-            className="mt-0.5 h-5 w-5 shrink-0 text-[#1652A8]"
+            className="mt-0.5 h-5 w-5 shrink-0 text-[#0D6E6E]"
             strokeWidth={2}
             aria-hidden="true"
           />
-          <div className="text-sm text-[#0F172A]">
-            <p className="font-semibold text-[#1652A8]">
+          <div className="text-sm text-[#0F2537]">
+            <p className="font-semibold text-[#0D6E6E]">
               Closed-tab pop notifications are active on this device
             </p>
-            <p className="mt-0.5 text-xs leading-relaxed text-[#334155]">
+            <p className="mt-0.5 text-xs leading-relaxed text-[#344B5E]">
               Confirmed medicine reminders and family chat messages will arrive with a pop notification sound even when this browser tab is closed. Make sure your device is not on silent or Do Not Disturb.
             </p>
           </div>
@@ -359,7 +359,7 @@ export function RemindersPage({
       ) : (
         <div
           role="note"
-          className="flex items-start gap-3 rounded-xl border border-[#F3D8A8] bg-[#FEF7E8] p-4"
+          className="flex items-start gap-3 rounded-xl border border-[#F3D8A8] bg-[#FEF8EC] p-4"
         >
           <AlertTriangle
             className="mt-0.5 h-5 w-5 shrink-0 text-[#92400E]"
@@ -378,15 +378,15 @@ export function RemindersPage({
       )}
 
       {/* Page Header */}
-      <header className="border-b border-[#E2E8F0] pb-6">
+      <header className="border-b border-[#DCEAE6] pb-6">
         <div className="max-w-2xl">
-          <p className="text-xs font-medium text-[#64748B]">
+          <p className="text-xs font-medium text-[#5B7083]">
             Confirmed Instructions Only · {summary.patientName}
           </p>
-          <h1 className="mt-1.5 font-display text-balance text-[clamp(1.6rem,4vw,2.15rem)] font-semibold leading-tight tracking-tight text-[#0F172A]">
+          <h1 className="mt-1.5 font-display text-balance text-[clamp(1.6rem,4vw,2.15rem)] font-semibold leading-tight tracking-tight text-[#0F2537]">
             Medicine &amp; Follow-Up Reminders
           </h1>
-          <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#334155]">
+          <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#344B5E]">
             Set exact times for each confirmed medicine and follow-up visit, and keep a consultation checklist of questions to ask your doctor.
           </p>
         </div>
@@ -395,24 +395,24 @@ export function RemindersPage({
       {/* Consultation Questions Checklist */}
       <section
         aria-labelledby="doctor-questions-heading"
-        className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6 space-y-5"
+        className="rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 sm:p-6 space-y-5"
       >
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <Stethoscope className="h-5 w-5 shrink-0 text-[#1652A8]" aria-hidden="true" />
+              <Stethoscope className="h-5 w-5 shrink-0 text-[#0D6E6E]" aria-hidden="true" />
               <h2
                 id="doctor-questions-heading"
-                className="font-display text-base font-semibold text-[#0F172A]"
+                className="font-display text-base font-semibold text-[#0F2537]"
               >
                 Things to Ask Your Doctor
               </h2>
             </div>
-            <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#64748B]">
+            <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#5B7083]">
               Write down symptoms, medication doubts, or recovery questions so nothing gets forgotten during your next consultation.
             </p>
           </div>
-          <span className="font-mono text-xs font-semibold tabular-nums text-[#64748B] shrink-0 sm:pt-0.5">
+          <span className="font-mono text-xs font-semibold tabular-nums text-[#5B7083] shrink-0 sm:pt-0.5">
             {doctorQuestions.length} / {MAX_DOCTOR_QUESTIONS}
           </span>
         </div>
@@ -443,12 +443,12 @@ export function RemindersPage({
                   ? 'List limit reached (30 questions)'
                   : 'e.g., Should I continue this medicine after my follow-up?'
               }
-              className="min-h-[44px] flex-1 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] transition-colors focus:border-[#1652A8] focus:outline-none focus:ring-2 focus:ring-[#1652A8]/15 disabled:bg-[#F8FAFC] disabled:text-[#64748B]"
+              className="min-h-[44px] flex-1 rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3.5 text-sm text-[#0F2537] placeholder:text-[#94A3B8] transition-colors focus:border-[#0D6E6E] focus:outline-none focus:ring-2 focus:ring-[#0D6E6E]/15 disabled:bg-[#F8FAFC] disabled:text-[#5B7083]"
             />
             <button
               type="submit"
               disabled={atQuestionLimit || addingQuestion || !questionInput.trim()}
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#1652A8] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#103F85] disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap cursor-pointer"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#0D6E6E] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#095555] disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap cursor-pointer"
             >
               {addingQuestion ? (
                 <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />
@@ -462,14 +462,14 @@ export function RemindersPage({
           {(questionFeedback || questionInput.length >= 180) && (
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               {questionFeedback ? (
-                <p role="alert" className="font-medium text-[#B91C1C]">
+                <p role="alert" className="font-medium text-[#B8352B]">
                   {questionFeedback}
                 </p>
               ) : (
                 <span />
               )}
               {questionInput.length >= 180 && (
-                <span className="font-mono tabular-nums text-[#64748B]">
+                <span className="font-mono tabular-nums text-[#5B7083]">
                   {questionInput.length} / {MAX_DOCTOR_QUESTION_LENGTH}
                 </span>
               )}
@@ -478,8 +478,8 @@ export function RemindersPage({
         </form>
 
         {doctorQuestions.length === 0 ? (
-          <div className="border-t border-[#EDF2F8] pt-4 space-y-3">
-            <p className="text-sm text-[#64748B]">
+          <div className="border-t border-[#EBF5F2] pt-4 space-y-3">
+            <p className="text-sm text-[#5B7083]">
               Your consultation list is empty. Type a question above or add a common prompt:
             </p>
             <div className="flex flex-wrap gap-2">
@@ -489,26 +489,26 @@ export function RemindersPage({
                   type="button"
                   disabled={addingQuestion}
                   onClick={() => void submitDoctorQuestion(suggestion)}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-left text-xs font-medium text-[#334155] transition-colors hover:border-[#1652A8] hover:bg-[#EAF2FC] hover:text-[#1652A8] disabled:opacity-50 cursor-pointer"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#DCEAE6] bg-[#F8FAFC] px-3 py-1.5 text-left text-xs font-medium text-[#344B5E] transition-colors hover:border-[#0D6E6E] hover:bg-[#E6F5F3] hover:text-[#0D6E6E] disabled:opacity-50 cursor-pointer"
                 >
-                  <Plus className="h-3.5 w-3.5 shrink-0 text-[#1652A8]" aria-hidden="true" />
+                  <Plus className="h-3.5 w-3.5 shrink-0 text-[#0D6E6E]" aria-hidden="true" />
                   <span>{suggestion}</span>
                 </button>
               ))}
             </div>
           </div>
         ) : (
-          <ul className="divide-y divide-[#EDF2F8] border-t border-[#EDF2F8]">
+          <ul className="divide-y divide-[#EBF5F2] border-t border-[#EBF5F2]">
             {doctorQuestions.map((question, idx) => (
               <li
                 key={`${idx}-${question.slice(0, 24)}`}
                 className="flex items-start justify-between gap-3 py-3 first:pt-3.5 last:pb-0"
               >
                 <div className="flex min-w-0 items-start gap-3">
-                  <span className="font-mono text-xs font-semibold tabular-nums text-[#64748B] pt-0.5 shrink-0">
+                  <span className="font-mono text-xs font-semibold tabular-nums text-[#5B7083] pt-0.5 shrink-0">
                     {String(idx + 1).padStart(2, '0')}.
                   </span>
-                  <p className="text-sm leading-relaxed text-[#0F172A] break-words">
+                  <p className="text-sm leading-relaxed text-[#0F2537] break-words">
                     {question}
                   </p>
                 </div>
@@ -517,7 +517,7 @@ export function RemindersPage({
                   disabled={removingQuestionIdx === idx}
                   onClick={() => void handleRemoveQuestionClick(idx)}
                   aria-label={`Delete question: ${question}`}
-                  className="inline-flex min-h-[38px] min-w-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[#64748B] transition-colors hover:bg-[#FEF2F2] hover:text-[#DC2626] disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                  className="inline-flex min-h-[38px] min-w-[38px] shrink-0 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[#5B7083] transition-colors hover:bg-[#FFF2F0] hover:text-[#D14338] disabled:opacity-50 whitespace-nowrap cursor-pointer"
                 >
                   {removingQuestionIdx === idx ? (
                     <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />
@@ -545,14 +545,14 @@ export function RemindersPage({
 
       {/* Confirmed Summary Gate */}
       {!hasConfirmedSummary || !draft ? (
-        <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 space-y-4">
+        <section className="rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-6 space-y-4">
           <div className="flex items-start gap-3">
-            <BellOff className="mt-0.5 h-5 w-5 shrink-0 text-[#64748B]" aria-hidden="true" />
+            <BellOff className="mt-0.5 h-5 w-5 shrink-0 text-[#5B7083]" aria-hidden="true" />
             <div className="space-y-1">
-              <h2 className="font-display text-base font-semibold text-[#0F172A]">
+              <h2 className="font-display text-base font-semibold text-[#0F2537]">
                 Confirm a discharge summary first
               </h2>
-              <p className="text-sm leading-relaxed text-[#334155]">
+              <p className="text-sm leading-relaxed text-[#344B5E]">
                 GharCare creates medicine and follow-up reminders strictly from confirmed discharge instructions so no unverified doses are ever scheduled. Upload and confirm your discharge paper (or load the sample care plan) to set up reminders.
               </p>
             </div>
@@ -561,14 +561,14 @@ export function RemindersPage({
             <button
               type="button"
               onClick={() => onNavigate('upload')}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#1652A8] px-4 text-sm font-semibold text-white hover:bg-[#103F85] cursor-pointer"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#0D6E6E] px-4 text-sm font-semibold text-white hover:bg-[#095555] cursor-pointer"
             >
               Upload &amp; Confirm Summary
             </button>
             <button
               type="button"
               onClick={() => onNavigate('care-plan')}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#0F2537] hover:border-[#0F2537] cursor-pointer"
             >
               Open Care Plan
             </button>
@@ -577,22 +577,22 @@ export function RemindersPage({
       ) : (
         <div className="space-y-6">
           {/* Notification Controls, Pre-Reminder Default & 1-Minute Test */}
-          <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6 space-y-5">
+          <section className="rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 sm:p-6 space-y-5">
             <div className="grid gap-4 md:grid-cols-2">
               {/* Closed-Tab Pop Push Alerts + Sound */}
-              <div className="rounded-lg border border-[#E2E8F0] bg-[#FAFBFA] p-4 space-y-3">
+              <div className="rounded-lg border border-[#DCEAE6] bg-[#FAFBFA] p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
-                    <BellRing className="h-4 w-4 text-[#1652A8]" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F2537]">
+                    <BellRing className="h-4 w-4 text-[#0D6E6E]" aria-hidden="true" />
                     Closed-Tab Pop Alerts
                   </span>
                   <span
                     className={`rounded border px-2 py-0.5 text-xs font-semibold ${
                       pushEnabled
-                        ? 'border-[#BFE3D0] bg-[#ECFDF5] text-[#1652A8]'
+                        ? 'border-[#BFE3D0] bg-[#ECFDF5] text-[#0D6E6E]'
                         : notifPermission === 'denied'
-                          ? 'border-[#FECACA] bg-[#FEF2F2] text-[#DC2626]'
-                          : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#334155]'
+                          ? 'border-[#F9C9C4] bg-[#FFF2F0] text-[#D14338]'
+                          : 'border-[#C2D9D3] bg-[#FFFFFF] text-[#344B5E]'
                     }`}
                   >
                     {pushEnabled
@@ -604,7 +604,7 @@ export function RemindersPage({
                           : 'Off'}
                   </span>
                 </div>
-                <p className="text-xs leading-relaxed text-[#334155]">
+                <p className="text-xs leading-relaxed text-[#344B5E]">
                   {pushEnabled
                     ? 'Background push is enabled. You will receive a pop notification alert even when GharCare is closed, plus a crisp pop chime while open.'
                     : notifPermission === 'denied'
@@ -612,7 +612,7 @@ export function RemindersPage({
                       : 'Enable background push so medicine reminders and family chat messages trigger a pop sound notification even when the tab is closed.'}
                 </p>
                 {pushError && (
-                  <p role="alert" className="text-xs font-semibold text-[#DC2626]">
+                  <p role="alert" className="text-xs font-semibold text-[#D14338]">
                     {pushError}
                   </p>
                 )}
@@ -623,7 +623,7 @@ export function RemindersPage({
                         type="button"
                         disabled={pushBusy}
                         onClick={() => void onDisablePush()}
-                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#0F172A] hover:border-[#DC2626] hover:text-[#DC2626] disabled:opacity-60 cursor-pointer"
+                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#0F2537] hover:border-[#D14338] hover:text-[#D14338] disabled:opacity-60 cursor-pointer"
                       >
                         {pushBusy ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -637,7 +637,7 @@ export function RemindersPage({
                         type="button"
                         disabled={pushBusy}
                         onClick={() => void onEnablePush()}
-                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[#1652A8] px-3.5 text-xs font-semibold text-white hover:bg-[#103F85] disabled:opacity-60 cursor-pointer"
+                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[#0D6E6E] px-3.5 text-xs font-semibold text-white hover:bg-[#095555] disabled:opacity-60 cursor-pointer"
                       >
                         {pushBusy ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -651,7 +651,7 @@ export function RemindersPage({
                     <button
                       type="button"
                       onClick={() => void onRequestNotifPermission()}
-                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[#1652A8] px-3.5 text-xs font-semibold text-white hover:bg-[#103F85] cursor-pointer"
+                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[#0D6E6E] px-3.5 text-xs font-semibold text-white hover:bg-[#095555] cursor-pointer"
                     >
                       <Bell className="h-3.5 w-3.5" aria-hidden="true" />
                       Allow Browser Notifications
@@ -661,16 +661,16 @@ export function RemindersPage({
                   <button
                     type="button"
                     onClick={() => void handleToggleSound()}
-                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#0F2537] hover:border-[#0F2537] cursor-pointer"
                   >
                     {draft.soundEnabled ? (
                       <>
-                        <Volume2 className="h-3.5 w-3.5 text-[#1652A8]" aria-hidden="true" />
+                        <Volume2 className="h-3.5 w-3.5 text-[#0D6E6E]" aria-hidden="true" />
                         Pop sound: On
                       </>
                     ) : (
                       <>
-                        <VolumeX className="h-3.5 w-3.5 text-[#64748B]" aria-hidden="true" />
+                        <VolumeX className="h-3.5 w-3.5 text-[#5B7083]" aria-hidden="true" />
                         Pop sound: Off
                       </>
                     )}
@@ -684,7 +684,7 @@ export function RemindersPage({
                         void onSendInstantPopTest();
                       }
                     }}
-                    className="inline-flex min-h-[40px] items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#334155] hover:text-[#0F172A] cursor-pointer"
+                    className="inline-flex min-h-[40px] items-center justify-center rounded-lg border border-[#DCEAE6] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#344B5E] hover:text-[#0F2537] cursor-pointer"
                   >
                     Test pop sound
                   </button>
@@ -692,13 +692,13 @@ export function RemindersPage({
               </div>
 
               {/* Pre-Reminder Timing + Test Reminder in 1 Minute */}
-              <div className="rounded-lg border border-[#E2E8F0] bg-[#FAFBFA] p-4 space-y-3">
+              <div className="rounded-lg border border-[#DCEAE6] bg-[#FAFBFA] p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <label
                     htmlFor="default-pre-reminder-min"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F172A]"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F2537]"
                   >
-                    <Clock className="h-4 w-4 text-[#1652A8]" aria-hidden="true" />
+                    <Clock className="h-4 w-4 text-[#0D6E6E]" aria-hidden="true" />
                     Pre-reminder before exact time
                   </label>
                 </div>
@@ -717,9 +717,9 @@ export function RemindersPage({
                         defaultPreReminderMinutes: val,
                       }));
                     }}
-                    className="min-h-[40px] w-20 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-2.5 text-sm font-semibold text-[#0F172A]"
+                    className="min-h-[40px] w-20 rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-2.5 text-sm font-semibold text-[#0F2537]"
                   />
-                  <span className="text-xs font-medium text-[#334155]">minutes before</span>
+                  <span className="text-xs font-medium text-[#344B5E]">minutes before</span>
                   <div className="flex items-center gap-1">
                     {PRE_REMINDER_PRESETS.map((mins) => (
                       <button
@@ -733,8 +733,8 @@ export function RemindersPage({
                         }
                         className={`min-h-[34px] rounded-md px-2 text-xs font-semibold cursor-pointer ${
                           draft.defaultPreReminderMinutes === mins
-                            ? 'bg-[#0F172A] text-white'
-                            : 'border border-[#CBD5E1] bg-[#FFFFFF] text-[#334155] hover:text-[#0F172A]'
+                            ? 'bg-[#0F2537] text-white'
+                            : 'border border-[#C2D9D3] bg-[#FFFFFF] text-[#344B5E] hover:text-[#0F2537]'
                         }`}
                       >
                         {mins}m
@@ -744,24 +744,24 @@ export function RemindersPage({
                   <button
                     type="button"
                     onClick={handleApplyDefaultPreToAll}
-                    className="min-h-[34px] rounded-md border border-[#BFDBFE] bg-[#EAF2FC] px-2.5 text-xs font-semibold text-[#1652A8] hover:bg-[#D8E7FA] cursor-pointer"
+                    className="min-h-[34px] rounded-md border border-[#B7E1DC] bg-[#E6F5F3] px-2.5 text-xs font-semibold text-[#0D6E6E] hover:bg-[#D5EEEA] cursor-pointer"
                   >
                     Apply to all
                   </button>
                 </div>
 
-                <div className="border-t border-[#E2E8F0] pt-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="border-t border-[#DCEAE6] pt-3 flex flex-wrap items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={onStartTestReminder}
-                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[#0F172A] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#1652A8] cursor-pointer"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[#0F2537] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#0D6E6E] cursor-pointer"
                   >
                     <AlarmClock className="h-3.5 w-3.5" aria-hidden="true" />
                     Test reminder in 1 minute
                   </button>
 
                   {testReminderCountdownSec !== null && (
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#1652A8]">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#0D6E6E]">
                       <span>
                         Exact-time test in {testReminderCountdownSec}s
                         {testReminderCountdownSec > 15
@@ -771,7 +771,7 @@ export function RemindersPage({
                       <button
                         type="button"
                         onClick={onCancelTestReminder}
-                        className="underline text-[#DC2626] cursor-pointer"
+                        className="underline text-[#D14338] cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -782,20 +782,20 @@ export function RemindersPage({
             </div>
 
             {/* Save Bar */}
-            <div className="flex flex-col gap-2 border-t border-[#E2E8F0] pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-2 border-t border-[#DCEAE6] pt-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="text-xs">
                 {saveError && (
-                  <span role="alert" className="font-semibold text-[#DC2626]">
+                  <span role="alert" className="font-semibold text-[#D14338]">
                     {saveError}
                   </span>
                 )}
                 {!saveError && saveMessage && (
-                  <span role="status" className="font-semibold text-[#1652A8]">
+                  <span role="status" className="font-semibold text-[#0D6E6E]">
                     {saveMessage}
                   </span>
                 )}
                 {!saveError && !saveMessage && (
-                  <span className="text-[#64748B]">
+                  <span className="text-[#5B7083]">
                     {dirty
                       ? 'You have unsaved reminder time changes.'
                       : 'All reminder times are synced to your workspace.'}
@@ -807,7 +807,7 @@ export function RemindersPage({
                 type="button"
                 disabled={saving || !dirty}
                 onClick={() => void handleSave()}
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#1652A8] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#103F85] disabled:opacity-50 cursor-pointer"
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#0D6E6E] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#095555] disabled:opacity-50 cursor-pointer"
               >
                 {saving ? (
                   <>
@@ -821,13 +821,13 @@ export function RemindersPage({
             </div>
 
             {/* Calendar (.ics) Export Strip */}
-            <div className="rounded-xl border border-[#BFDBFE] bg-[#F5F7FB] p-4 space-y-3">
+            <div className="rounded-xl border border-[#B7E1DC] bg-[#F4FAF8] p-4 space-y-3">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0 space-y-1">
-                  <p className="text-sm font-semibold text-[#0F172A]">
+                  <p className="text-sm font-semibold text-[#0F2537]">
                     Phone &amp; computer calendar alerts (works even when GharCare is closed)
                   </p>
-                  <p className="text-xs leading-relaxed text-[#334155]">
+                  <p className="text-xs leading-relaxed text-[#344B5E]">
                     Downloads an <span className="font-mono font-semibold">.ics</span> file in India Standard Time (IST · Asia/Kolkata) with start and end dates and two alarms: 10 minutes before and at the exact time. {CALENDAR_REDOWNLOAD_NOTICE}
                   </p>
                 </div>
@@ -835,7 +835,7 @@ export function RemindersPage({
                   <button
                     type="button"
                     onClick={() => handleAddToCalendarClick(false)}
-                    className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#1652A8] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#103F85] whitespace-nowrap cursor-pointer"
+                    className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#0D6E6E] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#095555] whitespace-nowrap cursor-pointer"
                   >
                     <CalendarPlus className="h-4 w-4 shrink-0" aria-hidden="true" />
                     Add reminders to my calendar
@@ -843,7 +843,7 @@ export function RemindersPage({
                   <button
                     type="button"
                     onClick={() => handleAddToCalendarClick(true)}
-                    className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#0F172A] whitespace-nowrap cursor-pointer"
+                    className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#0F2537] transition-colors hover:border-[#0F2537] whitespace-nowrap cursor-pointer"
                   >
                     Review dates
                   </button>
@@ -851,14 +851,14 @@ export function RemindersPage({
               </div>
 
               {calendarError && (
-                <p role="alert" className="text-xs font-semibold text-[#B91C1C]">
+                <p role="alert" className="text-xs font-semibold text-[#B8352B]">
                   {calendarError}
                 </p>
               )}
               {calendarNotice && (
                 <p
                   role="status"
-                  className="rounded-lg border border-[#BFDBFE] bg-[#FFFFFF] px-3.5 py-2.5 text-xs font-semibold leading-relaxed text-[#1652A8]"
+                  className="rounded-lg border border-[#B7E1DC] bg-[#FFFFFF] px-3.5 py-2.5 text-xs font-semibold leading-relaxed text-[#0D6E6E]"
                 >
                   {calendarNotice}
                 </p>
@@ -867,21 +867,21 @@ export function RemindersPage({
           </section>
 
           {/* 1. Confirmed Medicine Reminders */}
-          <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6 space-y-4">
+          <section className="rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 sm:p-6 space-y-4">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2">
-                <Pill className="h-5 w-5 text-[#1652A8]" aria-hidden="true" />
-                <h2 className="font-display text-base font-semibold text-[#0F172A]">
+                <Pill className="h-5 w-5 text-[#0D6E6E]" aria-hidden="true" />
+                <h2 className="font-display text-base font-semibold text-[#0F2537]">
                   Confirmed Medicine Reminders ({draft.medicineReminders.length})
                 </h2>
               </div>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#5B7083]">
                 Set exact daily times for each confirmed medicine
               </p>
             </div>
 
             {draft.medicineReminders.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-[#CBD5E1] bg-[#FAFBFA] p-4 text-sm text-[#64748B]">
+              <p className="rounded-lg border border-dashed border-[#C2D9D3] bg-[#FAFBFA] p-4 text-sm text-[#5B7083]">
                 No confirmed scheduled medicines were found in this discharge summary.
               </p>
             ) : (
@@ -889,34 +889,34 @@ export function RemindersPage({
                 {draft.medicineReminders.map((med) => (
                   <li
                     key={med.id}
-                    className="rounded-xl border border-[#E2E8F0] bg-[#FAFBFA] p-4 space-y-3"
+                    className="rounded-xl border border-[#DCEAE6] bg-[#FAFBFA] p-4 space-y-3"
                   >
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="font-display text-base font-semibold text-[#0F172A]">
+                          <h3 className="font-display text-base font-semibold text-[#0F2537]">
                             {med.medicineName}
                           </h3>
                           {med.dose && (
-                            <span className="text-xs font-semibold text-[#1652A8]">
+                            <span className="text-xs font-semibold text-[#0D6E6E]">
                               {med.dose}
                             </span>
                           )}
                           {med.isPrn && (
-                            <span className="rounded border border-[#CBD5E1] bg-[#FFFFFF] px-2 py-0.5 text-xs font-medium text-[#334155]">
+                            <span className="rounded border border-[#C2D9D3] bg-[#FFFFFF] px-2 py-0.5 text-xs font-medium text-[#344B5E]">
                               As needed (optional)
                             </span>
                           )}
                         </div>
-                        <p className="mt-0.5 text-xs text-[#334155]">{med.timingLabel}</p>
+                        <p className="mt-0.5 text-xs text-[#344B5E]">{med.timingLabel}</p>
                         {med.sourceLine && (
-                          <p className="mt-0.5 text-xs text-[#64748B]">
+                          <p className="mt-0.5 text-xs text-[#5B7083]">
                             Confirmed line: &ldquo;{med.sourceLine}&rdquo;
                           </p>
                         )}
                       </div>
 
-                      <label className="inline-flex min-h-[38px] shrink-0 items-center gap-2 text-xs font-semibold text-[#0F172A] cursor-pointer">
+                      <label className="inline-flex min-h-[38px] shrink-0 items-center gap-2 text-xs font-semibold text-[#0F2537] cursor-pointer">
                         <input
                           type="checkbox"
                           checked={med.enabled}
@@ -930,14 +930,14 @@ export function RemindersPage({
                                   : item.times,
                             }))
                           }
-                          className="h-4 w-4 rounded border-[#CBD5E1] text-[#1652A8]"
+                          className="h-4 w-4 rounded border-[#C2D9D3] text-[#0D6E6E]"
                         />
                         {med.enabled ? 'Reminder on' : 'Reminder off'}
                       </label>
                     </div>
 
                     {/* Exact Times & Editable Pre-Reminder */}
-                    <div className="flex flex-wrap items-center gap-2.5 border-t border-[#E2E8F0] pt-3">
+                    <div className="flex flex-wrap items-center gap-2.5 border-t border-[#DCEAE6] pt-3">
                       {med.times.map((timeVal, idx) => {
                         const occKey = makeOccurrenceKey('medicine', med.id, todayIso, timeVal);
                         const todayStatus = todayStatusByOccurrence.get(occKey);
@@ -959,7 +959,7 @@ export function RemindersPage({
                         return (
                           <div
                             key={`${med.id}-t-${idx}`}
-                            className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-2.5 py-1.5"
+                            className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-2.5 py-1.5"
                           >
                             <label
                               htmlFor={`med-time-${med.id}-${idx}`}
@@ -979,7 +979,7 @@ export function RemindersPage({
                                   times: item.times.map((t, i) => (i === idx ? nextVal : t)),
                                 }));
                               }}
-                              className="min-h-[34px] text-sm font-semibold text-[#0F172A] focus:outline-none"
+                              className="min-h-[34px] text-sm font-semibold text-[#0F2537] focus:outline-none"
                             />
                             {med.times.length > 1 && (
                               <button
@@ -991,22 +991,22 @@ export function RemindersPage({
                                     times: item.times.filter((_, i) => i !== idx),
                                   }))
                                 }
-                                className="flex h-7 w-7 items-center justify-center rounded text-[#64748B] hover:bg-[#FEF2F2] hover:text-[#DC2626] cursor-pointer"
+                                className="flex h-7 w-7 items-center justify-center rounded text-[#5B7083] hover:bg-[#FFF2F0] hover:text-[#D14338] cursor-pointer"
                               >
                                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                               </button>
                             )}
 
                             {/* Inline Taken / Snooze / Skipped controls for today */}
-                            <div className="flex flex-wrap items-center gap-1 border-t sm:border-t-0 sm:border-l border-[#E2E8F0] pt-1.5 sm:pt-0 sm:pl-2">
+                            <div className="flex flex-wrap items-center gap-1 border-t sm:border-t-0 sm:border-l border-[#DCEAE6] pt-1.5 sm:pt-0 sm:pl-2">
                               {todayStatus ? (
                                 <span
                                   className={`rounded px-2 py-0.5 text-xs font-semibold capitalize ${
                                     todayStatus === 'taken'
-                                      ? 'bg-[#EAF2FC] text-[#1652A8]'
+                                      ? 'bg-[#E6F5F3] text-[#0D6E6E]'
                                       : todayStatus === 'skipped'
-                                        ? 'bg-[#F5F7FB] text-[#64748B]'
-                                        : 'bg-[#FEF7E6] text-[#B45309]'
+                                        ? 'bg-[#F4FAF8] text-[#5B7083]'
+                                        : 'bg-[#FEF8EC] text-[#B45309]'
                                   }`}
                                 >
                                   {todayStatus}
@@ -1017,7 +1017,7 @@ export function RemindersPage({
                                     type="button"
                                     onClick={() => onQuickAction(quickAlert, 'taken')}
                                     title="Mark Taken"
-                                    className="inline-flex min-h-[30px] items-center gap-1 rounded bg-[#EAF2FC] px-2 text-xs font-semibold text-[#1652A8] hover:bg-[#D8E7FA] cursor-pointer"
+                                    className="inline-flex min-h-[30px] items-center gap-1 rounded bg-[#E6F5F3] px-2 text-xs font-semibold text-[#0D6E6E] hover:bg-[#D5EEEA] cursor-pointer"
                                   >
                                     <Check className="h-3 w-3" aria-hidden="true" />
                                     Taken
@@ -1026,7 +1026,7 @@ export function RemindersPage({
                                     type="button"
                                     onClick={() => onQuickAction(quickAlert, 'snoozed')}
                                     title="Snooze 10 minutes"
-                                    className="inline-flex min-h-[30px] items-center gap-1 rounded bg-[#EAF2FC] px-2 text-xs font-semibold text-[#1652A8] hover:bg-[#D8E7FA] cursor-pointer"
+                                    className="inline-flex min-h-[30px] items-center gap-1 rounded bg-[#E6F5F3] px-2 text-xs font-semibold text-[#0D6E6E] hover:bg-[#D5EEEA] cursor-pointer"
                                   >
                                     <AlarmClock className="h-3 w-3" aria-hidden="true" />
                                     Snooze
@@ -1035,7 +1035,7 @@ export function RemindersPage({
                                     type="button"
                                     onClick={() => onQuickAction(quickAlert, 'skipped')}
                                     title="Mark Skipped"
-                                    className="inline-flex min-h-[30px] items-center gap-1 rounded bg-[#F5F7FB] px-2 text-xs font-semibold text-[#334155] hover:text-[#0F172A] cursor-pointer"
+                                    className="inline-flex min-h-[30px] items-center gap-1 rounded bg-[#F4FAF8] px-2 text-xs font-semibold text-[#344B5E] hover:text-[#0F2537] cursor-pointer"
                                   >
                                     <SkipForward className="h-3 w-3" aria-hidden="true" />
                                     Skipped
@@ -1057,7 +1057,7 @@ export function RemindersPage({
                               times: [...item.times, item.times.length === 0 ? '08:00' : '20:00'],
                             }))
                           }
-                          className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-dashed border-[#94A3B8] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#1652A8] hover:border-[#1652A8] cursor-pointer"
+                          className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-dashed border-[#94A3B8] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#0D6E6E] hover:border-[#0D6E6E] cursor-pointer"
                         >
                           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                           Add time
@@ -1066,7 +1066,7 @@ export function RemindersPage({
                     </div>
 
                     {/* Per-medicine editable pre-reminder lead time */}
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#334155]">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#344B5E]">
                       <label htmlFor={`med-pre-${med.id}`} className="font-medium">
                         Pre-reminder:
                       </label>
@@ -1082,7 +1082,7 @@ export function RemindersPage({
                             preReminderMinutes: clampPreReminderMinutes(Number(e.target.value)),
                           }))
                         }
-                        className="min-h-[32px] w-16 rounded border border-[#CBD5E1] bg-[#FFFFFF] px-2 text-xs font-semibold text-[#0F172A]"
+                        className="min-h-[32px] w-16 rounded border border-[#C2D9D3] bg-[#FFFFFF] px-2 text-xs font-semibold text-[#0F2537]"
                       />
                       <span>
                         min before each time (plus an alert at the exact time)
@@ -1094,7 +1094,7 @@ export function RemindersPage({
             )}
 
             {unconfirmedMedicines.length > 0 && (
-              <p className="rounded-lg border border-[#E2E8F0] bg-[#FAFBFA] px-3.5 py-2.5 text-xs text-[#64748B]">
+              <p className="rounded-lg border border-[#DCEAE6] bg-[#FAFBFA] px-3.5 py-2.5 text-xs text-[#5B7083]">
                 Excluded from reminders until confirmed with your doctor ({unconfirmedMedicines.length}):{' '}
                 {unconfirmedMedicines.map((m) => m.name).join(', ')}.
               </p>
@@ -1102,21 +1102,21 @@ export function RemindersPage({
           </section>
 
           {/* 2. Confirmed Follow-Up Reminders */}
-          <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6 space-y-4">
+          <section className="rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 sm:p-6 space-y-4">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2">
-                <Calendar className="h-5 w-5 text-[#1652A8]" aria-hidden="true" />
-                <h2 className="font-display text-base font-semibold text-[#0F172A]">
+                <Calendar className="h-5 w-5 text-[#0D6E6E]" aria-hidden="true" />
+                <h2 className="font-display text-base font-semibold text-[#0F2537]">
                   Confirmed Follow-Up Reminders ({draft.followUpReminders.length})
                 </h2>
               </div>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#5B7083]">
                 Set the exact appointment date and time for confirmed follow-ups
               </p>
             </div>
 
             {draft.followUpReminders.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-[#CBD5E1] bg-[#FAFBFA] p-4 text-sm text-[#64748B]">
+              <p className="rounded-lg border border-dashed border-[#C2D9D3] bg-[#FAFBFA] p-4 text-sm text-[#5B7083]">
                 No confirmed follow-up visits were listed in this discharge summary.
               </p>
             ) : (
@@ -1124,25 +1124,25 @@ export function RemindersPage({
                 {draft.followUpReminders.map((fu) => (
                   <li
                     key={fu.id}
-                    className="rounded-xl border border-[#E2E8F0] bg-[#FAFBFA] p-4 space-y-3"
+                    className="rounded-xl border border-[#DCEAE6] bg-[#FAFBFA] p-4 space-y-3"
                   >
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div>
-                        <h3 className="font-display text-base font-semibold text-[#0F172A]">
+                        <h3 className="font-display text-base font-semibold text-[#0F2537]">
                           {fu.provider}
                         </h3>
-                        <p className="mt-0.5 text-xs text-[#334155]">
+                        <p className="mt-0.5 text-xs text-[#344B5E]">
                           {fu.whenText}
                           {fu.location ? ` · ${fu.location}` : ''}
                         </p>
                         {fu.sourceLine && (
-                          <p className="mt-0.5 text-xs text-[#64748B]">
+                          <p className="mt-0.5 text-xs text-[#5B7083]">
                             Confirmed line: &ldquo;{fu.sourceLine}&rdquo;
                           </p>
                         )}
                       </div>
 
-                      <label className="inline-flex min-h-[38px] shrink-0 items-center gap-2 text-xs font-semibold text-[#0F172A] cursor-pointer">
+                      <label className="inline-flex min-h-[38px] shrink-0 items-center gap-2 text-xs font-semibold text-[#0F2537] cursor-pointer">
                         <input
                           type="checkbox"
                           checked={fu.enabled}
@@ -1152,17 +1152,17 @@ export function RemindersPage({
                               enabled: e.target.checked,
                             }))
                           }
-                          className="h-4 w-4 rounded border-[#CBD5E1] text-[#1652A8]"
+                          className="h-4 w-4 rounded border-[#C2D9D3] text-[#0D6E6E]"
                         />
                         {fu.enabled ? 'Reminder on' : 'Reminder off'}
                       </label>
                     </div>
 
-                    <div className="grid gap-3 border-t border-[#E2E8F0] pt-3 sm:grid-cols-3">
+                    <div className="grid gap-3 border-t border-[#DCEAE6] pt-3 sm:grid-cols-3">
                       <div>
                         <label
                           htmlFor={`fu-date-${fu.id}`}
-                          className="block text-xs font-semibold text-[#334155]"
+                          className="block text-xs font-semibold text-[#344B5E]"
                         >
                           Appointment date
                         </label>
@@ -1177,14 +1177,14 @@ export function RemindersPage({
                               enabled: Boolean(e.target.value) ? true : item.enabled,
                             }))
                           }
-                          className="mt-1 min-h-[40px] w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-sm text-[#0F172A]"
+                          className="mt-1 min-h-[40px] w-full rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3 text-sm text-[#0F2537]"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor={`fu-time-${fu.id}`}
-                          className="block text-xs font-semibold text-[#334155]"
+                          className="block text-xs font-semibold text-[#344B5E]"
                         >
                           Exact time
                         </label>
@@ -1198,14 +1198,14 @@ export function RemindersPage({
                               time: e.target.value || '09:00',
                             }))
                           }
-                          className="mt-1 min-h-[40px] w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-sm text-[#0F172A]"
+                          className="mt-1 min-h-[40px] w-full rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3 text-sm text-[#0F2537]"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor={`fu-pre-${fu.id}`}
-                          className="block text-xs font-semibold text-[#334155]"
+                          className="block text-xs font-semibold text-[#344B5E]"
                         >
                           Pre-reminder (min before)
                         </label>
@@ -1221,7 +1221,7 @@ export function RemindersPage({
                               preReminderMinutes: clampPreReminderMinutes(Number(e.target.value)),
                             }))
                           }
-                          className="mt-1 min-h-[40px] w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-sm text-[#0F172A]"
+                          className="mt-1 min-h-[40px] w-full rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3 text-sm text-[#0F2537]"
                         />
                       </div>
                     </div>
@@ -1237,41 +1237,41 @@ export function RemindersPage({
             )}
 
             {unconfirmedFollowUps.length > 0 && (
-              <p className="rounded-lg border border-[#E2E8F0] bg-[#FAFBFA] px-3.5 py-2.5 text-xs text-[#64748B]">
+              <p className="rounded-lg border border-[#DCEAE6] bg-[#FAFBFA] px-3.5 py-2.5 text-xs text-[#5B7083]">
                 Excluded from follow-up reminders until confirmed with your doctor ({unconfirmedFollowUps.length}).
               </p>
             )}
           </section>
 
           {/* 3. Recent Reminder Activity Log */}
-          <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6 space-y-3">
-            <h2 className="font-display text-base font-semibold text-[#0F172A]">
+          <section className="rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 sm:p-6 space-y-3">
+            <h2 className="font-display text-base font-semibold text-[#0F2537]">
               Recent reminder responses ({draft.dailyLogs.length})
             </h2>
             {draft.dailyLogs.length === 0 ? (
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#5B7083]">
                 Responses from Taken, Snooze, and Skipped buttons will appear here.
               </p>
             ) : (
-              <ul className="divide-y divide-[#EDF2F8] text-xs">
+              <ul className="divide-y divide-[#EBF5F2] text-xs">
                 {draft.dailyLogs.slice(0, 12).map((log, idx) => (
                   <li
                     key={`${log.occurrenceKey}-${log.actedAtIso}-${idx}`}
                     className="flex flex-wrap items-center justify-between gap-2 py-2.5 first:pt-0 last:pb-0"
                   >
                     <div>
-                      <span className="font-semibold text-[#0F172A]">{log.title}</span>
-                      <span className="ml-2 text-[#64748B]">
+                      <span className="font-semibold text-[#0F2537]">{log.title}</span>
+                      <span className="ml-2 text-[#5B7083]">
                         {log.scheduledDate} · {formatTime12h(log.scheduledTime)}
                       </span>
                     </div>
                     <span
                       className={`rounded px-2 py-0.5 font-semibold capitalize ${
                         log.status === 'taken'
-                          ? 'bg-[#EAF2FC] text-[#1652A8]'
+                          ? 'bg-[#E6F5F3] text-[#0D6E6E]'
                           : log.status === 'skipped'
-                            ? 'bg-[#F5F7FB] text-[#64748B]'
-                            : 'bg-[#FEF7E6] text-[#B45309]'
+                            ? 'bg-[#F4FAF8] text-[#5B7083]'
+                            : 'bg-[#FEF8EC] text-[#B45309]'
                       }`}
                     >
                       {log.status}

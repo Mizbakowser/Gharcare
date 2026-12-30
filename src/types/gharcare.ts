@@ -139,12 +139,16 @@ export interface WarningSign {
   sourceLine?: string;
 }
 
+export type ExtractionConfidence = 'high' | 'medium' | 'needs-review';
+
 export interface ExtractedMedicine {
   id: string;
   name: string;
   dose: string;
   timing: string;
   sourceLine: string;
+  confidence?: ExtractionConfidence;
+  reviewWarning?: string;
 }
 
 export interface ExtractedFollowUp {
@@ -153,12 +157,16 @@ export interface ExtractedFollowUp {
   providerOrClinic: string;
   notes: string;
   sourceLine: string;
+  confidence?: ExtractionConfidence;
+  reviewWarning?: string;
 }
 
 export interface ExtractedRestriction {
   id: string;
   instruction: string;
   sourceLine: string;
+  confidence?: ExtractionConfidence;
+  reviewWarning?: string;
 }
 
 export interface ExtractedWarningSign {
@@ -167,6 +175,8 @@ export interface ExtractedWarningSign {
   level: 'call-doctor' | 'emergency' | 'Ask your doctor';
   action: string;
   sourceLine: string;
+  confidence?: ExtractionConfidence;
+  reviewWarning?: string;
 }
 
 export interface ExtractionDraft {
@@ -434,6 +444,8 @@ export interface DischargeSummary {
   restrictions?: ExtractedRestriction[];
   contacts: EmergencyContact[];
   shiftChecklist: CaregiverShiftItem[];
+  createdAtMs?: number;
+  updatedAtMs?: number;
 }
 
 export const MANDATORY_DISCLAIMER =

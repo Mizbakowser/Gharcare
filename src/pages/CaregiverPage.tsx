@@ -235,16 +235,16 @@ export function CaregiverPage({
   return (
     <div className="space-y-8">
       {/* 1. Clean Structured Page Header */}
-      <header className="border-b border-[#E2E8F0] pb-6">
+      <header className="border-b border-[#DCEAE6] pb-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium text-[#64748B]">
+            <p className="text-xs font-medium text-[#5B7083]">
               {isPatient ? 'Family access & shared notes' : 'Caregiver workspace'}
             </p>
-            <h1 className="mt-1.5 font-display text-balance text-[clamp(1.6rem,4vw,2.15rem)] font-semibold leading-tight tracking-tight text-[#0F172A]">
+            <h1 className="mt-1.5 font-display text-balance text-[clamp(1.6rem,4vw,2.15rem)] font-semibold leading-tight tracking-tight text-[#0F2537]">
               Caregiver hub
             </h1>
-            <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#334155]">
+            <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#344B5E]">
               {isPatient
                 ? 'Coordinate care shifts, manage family invite codes, and keep shared notes and key phone numbers in one place.'
                 : 'Link to a patient using their 8-character invite code, coordinate care shifts, and write shared notes safely.'}
@@ -256,7 +256,7 @@ export function CaregiverPage({
               <button
                 type="button"
                 onClick={handleCopyHandoff}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#1652A8] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#103F85] whitespace-nowrap cursor-pointer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0D6E6E] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#095555] whitespace-nowrap cursor-pointer"
               >
                 {copied ? (
                   <>
@@ -275,7 +275,7 @@ export function CaregiverPage({
               <button
                 type="button"
                 onClick={() => setActiveTab('log')}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#1652A8] bg-[#EAF2FC] px-3.5 text-sm font-semibold text-[#1652A8] transition-colors hover:bg-[#1652A8] hover:text-white whitespace-nowrap cursor-pointer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#0D6E6E] bg-[#E6F5F3] px-3.5 text-sm font-semibold text-[#0D6E6E] transition-colors hover:bg-[#0D6E6E] hover:text-white whitespace-nowrap cursor-pointer"
               >
                 <MessageSquareText className="h-4 w-4" aria-hidden="true" />
                 Chat journal
@@ -285,32 +285,32 @@ export function CaregiverPage({
               <button
                 type="button"
                 onClick={onOpenReportProblem}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#0F172A] whitespace-nowrap cursor-pointer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3.5 text-sm font-semibold text-[#0F2537] transition-colors hover:border-[#0F2537] whitespace-nowrap cursor-pointer"
               >
-                <Flag className="h-4 w-4 text-[#DC2626]" aria-hidden="true" />
+                <Flag className="h-4 w-4 text-[#D14338]" aria-hidden="true" />
                 Report a problem
               </button>
             )}
             <button
               type="button"
               onClick={() => onNavigate('reminders')}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#0F172A] whitespace-nowrap cursor-pointer"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3.5 text-sm font-semibold text-[#0F2537] transition-colors hover:border-[#0F2537] whitespace-nowrap cursor-pointer"
             >
-              <Bell className="h-4 w-4 text-[#1652A8]" aria-hidden="true" />
+              <Bell className="h-4 w-4 text-[#0D6E6E]" aria-hidden="true" />
               Reminders
             </button>
             <button
               type="button"
               onClick={() => onNavigate('home-nurse')}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#0F172A] whitespace-nowrap cursor-pointer"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3.5 text-sm font-semibold text-[#0F2537] transition-colors hover:border-[#0F2537] whitespace-nowrap cursor-pointer"
             >
-              <Stethoscope className="h-4 w-4 text-[#1652A8]" aria-hidden="true" />
+              <Stethoscope className="h-4 w-4 text-[#0D6E6E]" aria-hidden="true" />
               Request Home Nurse
             </button>
             <button
               type="button"
               onClick={() => onNavigate('care-plan')}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#0F172A] whitespace-nowrap cursor-pointer"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3.5 text-sm font-semibold text-[#0F2537] transition-colors hover:border-[#0F2537] whitespace-nowrap cursor-pointer"
             >
               Care Plan
             </button>
@@ -333,33 +333,33 @@ export function CaregiverPage({
           <SampleNotice summary={summary} onUploadClick={() => onNavigate('upload')} />
 
           {/* Compact 3-Stat Progress Strip */}
-          <dl className="grid grid-cols-1 divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <dl className="grid grid-cols-1 divide-y divide-[#DCEAE6] rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             <div className="p-4 sm:px-5">
-              <dt className="text-xs font-medium text-[#64748B]">
+              <dt className="text-xs font-medium text-[#5B7083]">
                 Daily plan
               </dt>
-              <dd className="mt-1 font-mono text-xl font-medium text-[#0F172A] tabular-nums">
+              <dd className="mt-1 font-mono text-xl font-medium text-[#0F2537] tabular-nums">
                 {tasksDone} / {tasksTotal}
               </dd>
-              <p className="mt-0.5 text-xs text-[#64748B]">Tasks checked today</p>
+              <p className="mt-0.5 text-xs text-[#5B7083]">Tasks checked today</p>
             </div>
             <div className="p-4 sm:px-5">
-              <dt className="text-xs font-medium text-[#64748B]">
+              <dt className="text-xs font-medium text-[#5B7083]">
                 Shift checklist
               </dt>
-              <dd className="mt-1 font-mono text-xl font-medium text-[#0F172A] tabular-nums">
+              <dd className="mt-1 font-mono text-xl font-medium text-[#0F2537] tabular-nums">
                 {shiftDone} / {summary.shiftChecklist.length}
               </dd>
-              <p className="mt-0.5 text-xs text-[#64748B]">Prep steps completed</p>
+              <p className="mt-0.5 text-xs text-[#5B7083]">Prep steps completed</p>
             </div>
             <div className="p-4 sm:px-5">
-              <dt className="text-xs font-medium text-[#64748B]">
+              <dt className="text-xs font-medium text-[#5B7083]">
                 Family chat journal
               </dt>
-              <dd className="mt-1 font-mono text-xl font-medium text-[#1652A8] tabular-nums">
+              <dd className="mt-1 font-mono text-xl font-medium text-[#0D6E6E] tabular-nums">
                 {notes.length}
               </dd>
-              <p className="mt-0.5 text-xs text-[#64748B]">
+              <p className="mt-0.5 text-xs text-[#5B7083]">
                 {unseenAlertCount > 0
                   ? `${unseenAlertCount} unseen ${unseenAlertCount === 1 ? 'alert' : 'alerts'}`
                   : 'Handovers & care notes'}
@@ -371,7 +371,7 @@ export function CaregiverPage({
           <div
             role="tablist"
             aria-label="Caregiver workspace sections"
-            className="flex gap-1 overflow-x-auto border-b border-[#E2E8F0]"
+            className="flex gap-1 overflow-x-auto border-b border-[#DCEAE6]"
           >
             {tabs.map((tab) => {
               const active = activeTab === tab.id;
@@ -384,8 +384,8 @@ export function CaregiverPage({
                   onClick={() => setActiveTab(tab.id)}
                   className={`min-h-[44px] shrink-0 border-b-2 px-4 text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     active
-                      ? 'border-[#1652A8] text-[#0F172A]'
-                      : 'border-transparent text-[#64748B] hover:border-[#CBD5E1] hover:text-[#0F172A]'
+                      ? 'border-[#0D6E6E] text-[#0F2537]'
+                      : 'border-transparent text-[#5B7083] hover:border-[#C2D9D3] hover:text-[#0F2537]'
                   }`}
                 >
                   {tab.label}
@@ -401,14 +401,14 @@ export function CaregiverPage({
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
               <section
                 aria-labelledby="in-app-alerts-heading"
-                className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6"
+                className="rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 sm:p-6"
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-2">
-                    <Bell className="h-5 w-5 text-[#1652A8]" strokeWidth={1.9} aria-hidden="true" />
+                    <Bell className="h-5 w-5 text-[#0D6E6E]" strokeWidth={1.9} aria-hidden="true" />
                     <h2
                       id="in-app-alerts-heading"
-                      className="font-display text-lg font-semibold text-[#0F172A]"
+                      className="font-display text-lg font-semibold text-[#0F2537]"
                     >
                       In-app alerts
                     </h2>
@@ -416,13 +416,13 @@ export function CaregiverPage({
                   <button
                     type="button"
                     onClick={onOpenReportProblem}
-                    className="inline-flex min-h-[40px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg border border-[#0F172A] bg-[#FFFFFF] px-3.5 text-sm font-semibold text-[#0F172A] hover:bg-[#0F172A] hover:text-white whitespace-nowrap transition-colors cursor-pointer"
+                    className="inline-flex min-h-[40px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg border border-[#0F2537] bg-[#FFFFFF] px-3.5 text-sm font-semibold text-[#0F2537] hover:bg-[#0F2537] hover:text-white whitespace-nowrap transition-colors cursor-pointer"
                   >
                     <Flag className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
                     Report a problem
                   </button>
                 </div>
-                <p className="mt-1.5 text-sm text-[#334155]">
+                <p className="mt-1.5 text-sm text-[#344B5E]">
                   Any reported problem reminds the household to contact the doctor, or call 108 in an emergency. GharCare does not judge how serious it is.
                 </p>
 
@@ -433,33 +433,33 @@ export function CaregiverPage({
                 )}
 
                 {alerts.length === 0 ? (
-                  <p className="mt-4 border-t border-[#EDF2F8] pt-4 text-sm text-[#64748B]">
+                  <p className="mt-4 border-t border-[#EBF5F2] pt-4 text-sm text-[#5B7083]">
                     No problems have been reported yet.
                   </p>
                 ) : (
-                  <ul className="mt-4 divide-y divide-[#EDF2F8] border-t border-[#EDF2F8]">
+                  <ul className="mt-4 divide-y divide-[#EBF5F2] border-t border-[#EBF5F2]">
                     {alerts.map((alert) => (
                       <li
                         key={alert.id}
                         className="flex flex-col gap-3 py-4 sm:flex-row sm:items-start sm:justify-between"
                       >
                         <div className="min-w-0 space-y-1">
-                          <p lang="en" className="text-base font-bold text-[#0F172A] break-words">
+                          <p lang="en" className="text-base font-bold text-[#0F2537] break-words">
                             {alert.reportedItem}
                           </p>
                           {alert.sourceLine && (
-                            <p lang="en" className="text-xs text-[#64748B] break-words">
+                            <p lang="en" className="text-xs text-[#5B7083] break-words">
                               Source line: &ldquo;{alert.sourceLine}&rdquo;
                             </p>
                           )}
                           {alert.details && (
-                            <p className="text-sm text-[#334155] break-words">{alert.details}</p>
+                            <p className="text-sm text-[#344B5E] break-words">{alert.details}</p>
                           )}
-                          <p className="font-mono text-xs text-[#64748B]">
+                          <p className="font-mono text-xs text-[#5B7083]">
                             Reported by {alert.reportedByName} ·{' '}
                             {new Date(alert.createdAtMs).toLocaleString()}
                           </p>
-                          <p className="pt-0.5 text-sm font-semibold text-[#0F172A]">
+                          <p className="pt-0.5 text-sm font-semibold text-[#0F2537]">
                             Please contact the doctor, or call 108 in an emergency.
                           </p>
                         </div>
@@ -467,13 +467,13 @@ export function CaregiverPage({
                         <div className="flex flex-wrap items-center gap-2 shrink-0">
                           <a
                             href="tel:108"
-                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#DC2626] px-3.5 text-sm font-semibold text-white hover:bg-[#B91C1C] whitespace-nowrap transition-colors"
+                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#D14338] px-3.5 text-sm font-semibold text-white hover:bg-[#B8352B] whitespace-nowrap transition-colors"
                           >
                             <PhoneCall className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
                             Call 108
                           </a>
                           {alert.acknowledged ? (
-                            <span className="px-2 text-xs font-medium text-[#64748B] whitespace-nowrap">
+                            <span className="px-2 text-xs font-medium text-[#5B7083] whitespace-nowrap">
                               Seen
                             </span>
                           ) : (
@@ -481,12 +481,12 @@ export function CaregiverPage({
                               type="button"
                               disabled={acknowledgingId === alert.id}
                               onClick={() => void handleMarkSeen(alert.id)}
-                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-sm font-semibold text-[#0F172A] hover:border-[#0F172A] disabled:opacity-60 whitespace-nowrap cursor-pointer"
+                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3 text-sm font-semibold text-[#0F2537] hover:border-[#0F2537] disabled:opacity-60 whitespace-nowrap cursor-pointer"
                             >
                               {acknowledgingId === alert.id ? (
-                                <Loader2 className="h-4 w-4 animate-spin text-[#1652A8]" strokeWidth={2} aria-hidden="true" />
+                                <Loader2 className="h-4 w-4 animate-spin text-[#0D6E6E]" strokeWidth={2} aria-hidden="true" />
                               ) : (
-                                <Check className="h-4 w-4 text-[#1652A8]" strokeWidth={2} aria-hidden="true" />
+                                <Check className="h-4 w-4 text-[#0D6E6E]" strokeWidth={2} aria-hidden="true" />
                               )}
                               Mark as seen
                             </button>
@@ -498,11 +498,11 @@ export function CaregiverPage({
                 )}
               </section>
 
-              <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6">
-                <h2 className="font-display text-lg font-semibold text-[#0F172A]">
+              <section className="rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 sm:p-6">
+                <h2 className="font-display text-lg font-semibold text-[#0F2537]">
                   Caregiver shift checklist
                 </h2>
-                <ul className="mt-3 divide-y divide-[#EDF2F8]">
+                <ul className="mt-3 divide-y divide-[#EBF5F2]">
                   {summary.shiftChecklist.map((item) => {
                     const done = Boolean(checkedShift[item.id]);
                     return (
@@ -517,7 +517,7 @@ export function CaregiverPage({
                             aria-hidden="true"
                             className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 transition-colors ${
                               done
-                                ? 'border-[#1652A8] bg-[#1652A8] text-white'
+                                ? 'border-[#0D6E6E] bg-[#0D6E6E] text-white'
                                 : 'border-[#9CA3AF] bg-[#FFFFFF]'
                             }`}
                           >
@@ -526,12 +526,12 @@ export function CaregiverPage({
                           <div>
                             <p
                               className={`text-sm font-bold leading-snug ${
-                                done ? 'text-[#1652A8] line-through' : 'text-[#0F172A]'
+                                done ? 'text-[#0D6E6E] line-through' : 'text-[#0F2537]'
                               }`}
                             >
                               {item.label}
                             </p>
-                            <p className="mt-0.5 text-xs text-[#64748B]">{item.detail}</p>
+                            <p className="mt-0.5 text-xs text-[#5B7083]">{item.detail}</p>
                           </div>
                         </button>
                       </li>
@@ -564,11 +564,11 @@ export function CaregiverPage({
             <div className="space-y-6">
               {isPatient ? (
                 <section className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
-                  <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6">
+                  <div className="rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 sm:p-6">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex items-center gap-2">
-                        <KeyRound className="h-5 w-5 shrink-0 text-[#1652A8]" strokeWidth={1.9} aria-hidden="true" />
-                        <h2 className="font-display text-lg font-semibold text-[#0F172A]">
+                        <KeyRound className="h-5 w-5 shrink-0 text-[#0D6E6E]" strokeWidth={1.9} aria-hidden="true" />
+                        <h2 className="font-display text-lg font-semibold text-[#0F2537]">
                           Invite a caregiver with a code
                         </h2>
                       </div>
@@ -576,7 +576,7 @@ export function CaregiverPage({
                         type="button"
                         disabled={inviteBusy}
                         onClick={onCreateInvite}
-                        className="inline-flex min-h-[42px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg bg-[#0F172A] px-4 text-sm font-semibold text-white hover:bg-[#1652A8] disabled:opacity-60 whitespace-nowrap transition-colors cursor-pointer"
+                        className="inline-flex min-h-[42px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg bg-[#0F2537] px-4 text-sm font-semibold text-white hover:bg-[#0D6E6E] disabled:opacity-60 whitespace-nowrap transition-colors cursor-pointer"
                       >
                         {inviteBusy ? (
                           <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} aria-hidden="true" />
@@ -586,7 +586,7 @@ export function CaregiverPage({
                         {inviteBusy ? 'Creating...' : 'New Invite Code'}
                       </button>
                     </div>
-                    <p className="mt-1.5 text-sm text-[#334155]">
+                    <p className="mt-1.5 text-sm text-[#344B5E]">
                       Each code works once and expires in 7 days. Share it only with a family member or helper you trust.
                     </p>
 
@@ -596,15 +596,15 @@ export function CaregiverPage({
                       </div>
                     )}
                     {inviteSuccess && (
-                      <p role="status" className="mt-4 flex items-start gap-2 rounded-lg border border-[#BFDBFE] bg-[#EAF2FC] px-4 py-2.5 text-sm font-semibold text-[#1652A8]">
+                      <p role="status" className="mt-4 flex items-start gap-2 rounded-lg border border-[#B7E1DC] bg-[#E6F5F3] px-4 py-2.5 text-sm font-semibold text-[#0D6E6E]">
                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
                         <span className="break-words">{inviteSuccess}</span>
                       </p>
                     )}
 
-                    <ul className="mt-4 divide-y divide-[#EDF2F8] border-t border-[#EDF2F8]">
+                    <ul className="mt-4 divide-y divide-[#EBF5F2] border-t border-[#EBF5F2]">
                       {invites.length === 0 ? (
-                        <li className="py-4 text-sm text-[#64748B]">
+                        <li className="py-4 text-sm text-[#5B7083]">
                           No invite codes created yet. Click &ldquo;New Invite Code&rdquo; to invite a caregiver.
                         </li>
                       ) : (
@@ -616,10 +616,10 @@ export function CaregiverPage({
                               className="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between"
                             >
                               <div>
-                                <p className="font-mono text-lg font-semibold tracking-widest text-[#0F172A] tabular-nums">
+                                <p className="font-mono text-lg font-semibold tracking-widest text-[#0F2537] tabular-nums">
                                   {inv.code}
                                 </p>
-                                <p className="mt-0.5 text-xs text-[#64748B]">
+                                <p className="mt-0.5 text-xs text-[#5B7083]">
                                   {inv.status === 'used'
                                     ? `Used by ${inv.usedByName || 'a caregiver'}`
                                     : inv.status === 'revoked'
@@ -635,16 +635,16 @@ export function CaregiverPage({
                                   <button
                                     type="button"
                                     onClick={() => handleCopyCode(inv.code)}
-                                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#C2D9D3] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#0F2537] hover:border-[#0F2537] cursor-pointer"
                                   >
                                     {copiedCode === inv.code ? (
                                       <>
-                                        <Check className="h-3.5 w-3.5 text-[#1652A8]" aria-hidden="true" />
+                                        <Check className="h-3.5 w-3.5 text-[#0D6E6E]" aria-hidden="true" />
                                         Copied
                                       </>
                                     ) : (
                                       <>
-                                        <Copy className="h-3.5 w-3.5 text-[#1652A8]" aria-hidden="true" />
+                                        <Copy className="h-3.5 w-3.5 text-[#0D6E6E]" aria-hidden="true" />
                                         Copy
                                       </>
                                     )}
@@ -653,7 +653,7 @@ export function CaregiverPage({
                                     type="button"
                                     disabled={inviteBusy}
                                     onClick={() => onRevokeInvite(inv.code)}
-                                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3 text-xs font-semibold text-[#DC2626] hover:bg-[#FEE2E2] cursor-pointer"
+                                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#F9C9C4] bg-[#FFF2F0] px-3 text-xs font-semibold text-[#D14338] hover:bg-[#FFE4E0] cursor-pointer"
                                   >
                                     Cancel
                                   </button>
@@ -666,20 +666,20 @@ export function CaregiverPage({
                     </ul>
                   </div>
 
-                  <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6">
+                  <div className="rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 sm:p-6">
                     <div className="flex items-center gap-2">
-                      <Users className="h-5 w-5 text-[#1652A8]" aria-hidden="true" />
-                      <h2 className="font-display text-lg font-semibold text-[#0F172A]">
+                      <Users className="h-5 w-5 text-[#0D6E6E]" aria-hidden="true" />
+                      <h2 className="font-display text-lg font-semibold text-[#0F2537]">
                         Linked caregivers
                       </h2>
                     </div>
-                    <p className="mt-1.5 text-sm text-[#334155]">
+                    <p className="mt-1.5 text-sm text-[#344B5E]">
                       Removing a caregiver revokes their access immediately.
                     </p>
 
-                    <ul className="mt-4 divide-y divide-[#EDF2F8] border-t border-[#EDF2F8]">
+                    <ul className="mt-4 divide-y divide-[#EBF5F2] border-t border-[#EBF5F2]">
                       {linkedCaregivers.length === 0 ? (
-                        <li className="py-4 text-sm text-[#64748B]">
+                        <li className="py-4 text-sm text-[#5B7083]">
                           No caregivers are linked yet.
                         </li>
                       ) : (
@@ -689,8 +689,8 @@ export function CaregiverPage({
                             className="flex items-center justify-between gap-3 py-3.5"
                           >
                             <div>
-                              <p className="font-bold text-[#0F172A]">{cg.caregiverName}</p>
-                              <p className="font-mono text-xs text-[#64748B]">
+                              <p className="font-bold text-[#0F2537]">{cg.caregiverName}</p>
+                              <p className="font-mono text-xs text-[#5B7083]">
                                 Active · Code {cg.inviteCode}
                               </p>
                             </div>
@@ -698,7 +698,7 @@ export function CaregiverPage({
                               type="button"
                               disabled={inviteBusy}
                               onClick={() => onRevokeCaregiver(cg.caregiverId)}
-                              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#FECACA] px-3 text-xs font-semibold text-[#DC2626] hover:bg-[#FEF2F2] cursor-pointer"
+                              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#F9C9C4] px-3 text-xs font-semibold text-[#D14338] hover:bg-[#FFF2F0] cursor-pointer"
                             >
                               <UserMinus className="h-3.5 w-3.5" aria-hidden="true" />
                               Remove
@@ -720,11 +720,11 @@ export function CaregiverPage({
                     />
                   </div>
                   {linkedPatients.length > 0 && (
-                    <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6">
-                      <h2 className="font-display text-lg font-semibold text-[#0F172A]">
+                    <div className="rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 sm:p-6">
+                      <h2 className="font-display text-lg font-semibold text-[#0F2537]">
                         Your linked patients
                       </h2>
-                      <ul className="mt-4 divide-y divide-[#EDF2F8]">
+                      <ul className="mt-4 divide-y divide-[#EBF5F2]">
                         {linkedPatients.map((link) => {
                           const selected = link.patientId === activePatientId;
                           return (
@@ -733,8 +733,8 @@ export function CaregiverPage({
                               className="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between"
                             >
                               <div>
-                                <p className="font-bold text-[#0F172A]">{link.patientName}</p>
-                                <p className="text-xs text-[#64748B]">
+                                <p className="font-bold text-[#0F2537]">{link.patientName}</p>
+                                <p className="text-xs text-[#5B7083]">
                                   {selected ? 'Currently viewing' : 'Linked patient'}
                                 </p>
                               </div>
@@ -743,7 +743,7 @@ export function CaregiverPage({
                                   <button
                                     type="button"
                                     onClick={() => onSelectPatient(link.patientId)}
-                                    className="min-h-[38px] rounded-lg bg-[#1652A8] px-3.5 text-xs font-semibold text-white hover:bg-[#103F85] cursor-pointer"
+                                    className="min-h-[38px] rounded-lg bg-[#0D6E6E] px-3.5 text-xs font-semibold text-white hover:bg-[#095555] cursor-pointer"
                                   >
                                     Switch to patient
                                   </button>
@@ -752,7 +752,7 @@ export function CaregiverPage({
                                   type="button"
                                   disabled={inviteBusy}
                                   onClick={() => onUnlinkSelf(link.patientId)}
-                                  className="min-h-[38px] rounded-lg border border-[#FECACA] px-3 text-xs font-semibold text-[#DC2626] hover:bg-[#FEF2F2] cursor-pointer"
+                                  className="min-h-[38px] rounded-lg border border-[#F9C9C4] px-3 text-xs font-semibold text-[#D14338] hover:bg-[#FFF2F0] cursor-pointer"
                                 >
                                   Unlink
                                 </button>
@@ -767,15 +767,15 @@ export function CaregiverPage({
               )}
 
               {/* Key Contacts */}
-              <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6">
+              <section className="rounded-xl border border-[#DCEAE6] bg-[#FFFFFF] p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="font-display text-lg font-semibold text-[#0F172A]">
+                  <h2 className="font-display text-lg font-semibold text-[#0F2537]">
                     Key contacts
                   </h2>
                   <button
                     type="button"
                     onClick={() => setShowAddContact((prev) => !prev)}
-                    className="min-h-[40px] rounded-lg border border-[#CBD5E1] px-3.5 text-sm font-semibold text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                    className="min-h-[40px] rounded-lg border border-[#C2D9D3] px-3.5 text-sm font-semibold text-[#0F2537] hover:border-[#0F2537] cursor-pointer"
                   >
                     {showAddContact ? 'Cancel' : 'Add contact'}
                   </button>
@@ -784,7 +784,7 @@ export function CaregiverPage({
                 {showAddContact && (
                   <form
                     onSubmit={handleAddContactSubmit}
-                    className="mt-4 grid grid-cols-1 gap-3 border-t border-[#EDF2F8] pt-4 sm:grid-cols-4"
+                    className="mt-4 grid grid-cols-1 gap-3 border-t border-[#EBF5F2] pt-4 sm:grid-cols-4"
                   >
                     <input
                       type="text"
@@ -793,7 +793,7 @@ export function CaregiverPage({
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
                       placeholder="Name (e.g. Dr. Mehta)"
-                      className="min-h-[44px] rounded-lg border border-[#CBD5E1] px-3 text-sm"
+                      className="min-h-[44px] rounded-lg border border-[#C2D9D3] px-3 text-sm"
                     />
                     <input
                       type="text"
@@ -801,7 +801,7 @@ export function CaregiverPage({
                       value={contactRole}
                       onChange={(e) => setContactRole(e.target.value)}
                       placeholder="Role (e.g. Clinic)"
-                      className="min-h-[44px] rounded-lg border border-[#CBD5E1] px-3 text-sm"
+                      className="min-h-[44px] rounded-lg border border-[#C2D9D3] px-3 text-sm"
                     />
                     <input
                       type="tel"
@@ -810,12 +810,12 @@ export function CaregiverPage({
                       value={contactPhone}
                       onChange={(e) => setContactPhone(e.target.value)}
                       placeholder="Phone number"
-                      className="min-h-[44px] rounded-lg border border-[#CBD5E1] px-3 text-sm"
+                      className="min-h-[44px] rounded-lg border border-[#C2D9D3] px-3 text-sm"
                     />
                     <button
                       type="submit"
                       disabled={savingContact || !contactName.trim() || !contactPhone.trim()}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0F172A] px-4 text-sm font-semibold text-white hover:bg-[#1652A8] disabled:opacity-60 transition-colors cursor-pointer"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0F2537] px-4 text-sm font-semibold text-white hover:bg-[#0D6E6E] disabled:opacity-60 transition-colors cursor-pointer"
                     >
                       {savingContact ? (
                         <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} aria-hidden="true" />
@@ -827,7 +827,7 @@ export function CaregiverPage({
 
                 <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {contacts.length === 0 ? (
-                    <li className="py-2 text-sm text-[#64748B] sm:col-span-2">
+                    <li className="py-2 text-sm text-[#5B7083] sm:col-span-2">
                       No saved contacts yet. Add your clinic or family phone numbers above.
                     </li>
                   ) : (
@@ -837,20 +837,20 @@ export function CaregiverPage({
                       return (
                         <li
                           key={contact.id}
-                          className="flex items-start justify-between gap-3 rounded-lg border border-[#EDF2F8] bg-[#F5F7FB] p-4"
+                          className="flex items-start justify-between gap-3 rounded-lg border border-[#EBF5F2] bg-[#F4FAF8] p-4"
                         >
                           <div className="min-w-0">
-                            <p className="font-bold text-[#0F172A] truncate">{contact.name}</p>
-                            <p className="text-xs text-[#64748B]">{contact.role}</p>
+                            <p className="font-bold text-[#0F2537] truncate">{contact.name}</p>
+                            <p className="text-xs text-[#5B7083]">{contact.role}</p>
                             <a
                               href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}
-                              className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-[#1652A8] hover:underline tabular-nums"
+                              className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-[#0D6E6E] hover:underline tabular-nums"
                             >
                               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                               {contact.phone}
                             </a>
                             {contact.notes && (
-                              <p className="mt-1 text-xs text-[#64748B]">{contact.notes}</p>
+                              <p className="mt-1 text-xs text-[#5B7083]">{contact.notes}</p>
                             )}
                           </div>
                           {canDelete && (
@@ -858,7 +858,7 @@ export function CaregiverPage({
                               type="button"
                               onClick={() => void handleDeleteContactClick(contact.id)}
                               aria-label={`Remove ${contact.name}`}
-                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#FEF2F2] hover:text-[#DC2626] cursor-pointer"
+                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#5B7083] hover:bg-[#FFF2F0] hover:text-[#D14338] cursor-pointer"
                             >
                               <Trash2 className="h-4 w-4" aria-hidden="true" />
                             </button>
